@@ -3,352 +3,597 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>今晚吃什么 · 甬江公寓周边觅食地图</title>
+<title>今晚吃什么 · 甬江公寓周边觅食指南</title>
 <style>
   :root{
-    --bg:#14100e; --card:#251d19; --card2:#2e241f; --line:#3b2d26;
-    --txt:#f6ede6; --dim:#b9a79b; --accent:#ff8c42; --accent2:#ffc857;
-    --green:#7fc87f; --radius:16px;
+    --bg:#f7f2ea;
+    --bg2:#efe7dc;
+    --card:#ffffff;
+    --ink:#221b16;
+    --ink2:#5d4c41;
+    --muted:#8b7769;
+    --line:#e8ddd0;
+    --accent:#e2572b;
+    --accent-soft:#fde9df;
+    --amber:#f0a93b;
+    --green:#3f7d5a;
+    --shadow:0 1px 2px rgba(60,40,25,.05),0 8px 24px -12px rgba(60,40,25,.18);
+    --shadow-lg:0 2px 4px rgba(60,40,25,.06),0 24px 48px -18px rgba(60,40,25,.28);
+    --r:18px;
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-  html,body{margin:0;padding:0}
+  html{scroll-behavior:smooth}
   body{
-    background:
-      radial-gradient(1200px 600px at 12% -10%, #3a2216 0%, transparent 60%),
-      radial-gradient(900px 500px at 100% 0%, #33241a 0%, transparent 55%),
+    margin:0;background:
+      radial-gradient(900px 420px at 8% -8%,#fbe3cf 0%,transparent 60%),
+      radial-gradient(700px 380px at 96% 2%,#f6e8c8 0%,transparent 55%),
       var(--bg);
-    color:var(--txt); line-height:1.6; min-height:100vh;
+    color:var(--ink);
     font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    line-height:1.6;
   }
-  .wrap{max-width:1120px;margin:0 auto;padding:22px 16px 80px}
-  .locbadge{
-    display:inline-flex;align-items:center;gap:7px;font-size:12.5px;color:var(--dim);
-    background:#241b16;border:1px solid var(--line);padding:5px 12px;border-radius:999px;margin-bottom:14px;
-  }
-  .dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green)}
-  header.top{text-align:center;padding:14px 0 6px}
-  h1{
-    font-size:clamp(26px,6vw,40px);margin:0 0 8px;letter-spacing:.5px;font-weight:800;
-    background:linear-gradient(100deg,var(--accent2),var(--accent) 55%,#ff5f6d);
-    -webkit-background-clip:text;background-clip:text;color:transparent;
-  }
-  header.top p{margin:0;color:var(--dim);font-size:14px}
+  button,input,select{font-family:inherit}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 18px 90px}
 
-  .stats{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:14px 0 0}
-  .stat{background:#241b16;border:1px solid var(--line);border-radius:12px;padding:7px 12px;font-size:12.5px;color:var(--dim)}
-  .stat b{color:var(--accent2);font-size:15px}
+  /* ---------- top bar ---------- */
+  .topbar{
+    position:sticky;top:0;z-index:40;
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    background:rgba(247,242,234,.82);
+    border-bottom:1px solid rgba(232,221,208,.9);
+  }
+  .topbar-inner{max-width:1180px;margin:0 auto;padding:12px 18px;display:flex;align-items:center;gap:14px}
+  .brand{font-weight:800;font-size:16px;letter-spacing:.3px;white-space:nowrap}
+  .brand span{color:var(--accent)}
+  .topmeta{margin-left:auto;color:var(--muted);font-size:12.5px;white-space:nowrap}
+  .searchbox{flex:1;max-width:420px;position:relative;margin-left:auto}
+  .searchbox input{
+    width:100%;padding:9px 14px 9px 36px;border-radius:999px;border:1px solid var(--line);
+    background:#fff;color:var(--ink);font-size:14px;outline:none;transition:border-color .15s,box-shadow .15s;
+  }
+  .searchbox input:focus{border-color:#d8b9a2;box-shadow:0 0 0 4px #f6e6da}
+  .searchbox .ico{position:absolute;left:13px;top:50%;transform:translateY(-50%);font-size:14px;opacity:.55}
+  .topmeta .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--green);margin-right:6px;vertical-align:1px}
 
-  .machine{
-    margin:20px 0 18px;padding:20px;text-align:center;position:relative;overflow:hidden;
-    background:linear-gradient(180deg,var(--card2),var(--card));
-    border:1px solid var(--line);border-radius:22px;box-shadow:0 18px 40px -22px #000;
+  /* ---------- hero ---------- */
+  .hero{display:grid;grid-template-columns:1.15fr .85fr;gap:26px;padding:38px 0 24px;align-items:stretch}
+  .hero-copy h1{
+    margin:0;font-size:clamp(34px,5.2vw,58px);line-height:1.12;letter-spacing:-1px;font-weight:900;
   }
-  .machine::after{
-    content:"";position:absolute;inset:0;pointer-events:none;
-    background:radial-gradient(400px 160px at 50% 0%,rgba(255,140,66,.15),transparent 70%);
+  .hero-copy h1 em{
+    font-style:normal;color:var(--accent);
+    background:linear-gradient(180deg,transparent 62%,#f7cdb7 62%);
+    padding:0 .08em;
   }
-  .slot{
-    font-size:clamp(22px,6vw,38px);font-weight:800;min-height:1.4em;
-    display:flex;align-items:center;justify-content:center;letter-spacing:.5px;
+  .hero-copy .lede{margin:14px 0 0;color:var(--ink2);font-size:15px;max-width:520px}
+  .hero-copy .lede b{color:var(--accent);font-weight:800}
+  .hero-stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+  .fresh{
+    display:inline-flex;align-items:center;gap:7px;margin-top:16px;
+    background:#fff;border:1px solid var(--line);border-radius:999px;
+    padding:6px 13px;font-size:12.5px;color:var(--ink2);box-shadow:var(--shadow);
   }
-  .slot.rolling{color:var(--accent2);opacity:.92}
-  .slot.done{color:var(--accent);animation:pop .45s cubic-bezier(.2,1.6,.4,1)}
-  @keyframes pop{0%{transform:scale(.75);opacity:.4}60%{transform:scale(1.06)}100%{transform:scale(1)}}
-  .subline{color:var(--dim);font-size:13px;min-height:40px;margin-top:6px;white-space:pre-line}
+  .fresh b{color:var(--accent)}
+  .stat{
+    background:rgba(255,255,255,.72);border:1px solid var(--line);border-radius:14px;
+    padding:10px 16px;min-width:104px;box-shadow:var(--shadow)
+  }
+  .stat b{display:block;font-size:22px;line-height:1.2;color:var(--ink)}
+  .stat span{font-size:12px;color:var(--muted)}
+
+  /* ---------- picker ---------- */
+  .picker{
+    position:relative;background:linear-gradient(155deg,#2b211b,#3a2a1f 60%,#4a3222);
+    border-radius:26px;padding:24px;color:#fff;box-shadow:var(--shadow-lg);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;
+  }
+  .picker::before{
+    content:"";position:absolute;inset:-40% -20% auto;height:70%;
+    background:radial-gradient(closest-side,rgba(240,169,59,.35),transparent);
+    pointer-events:none;
+  }
+  .plate{
+    width:150px;height:150px;border-radius:50%;
+    background:
+      radial-gradient(circle at 50% 50%,#fff 0 31%,#f2e7d8 31% 36%,#fff 36% 100%);
+    display:flex;align-items:center;justify-content:center;font-size:64px;
+    box-shadow:0 18px 36px -16px rgba(0,0,0,.6),inset 0 0 0 10px rgba(255,255,255,.65);
+    position:relative;z-index:1;transition:transform .3s;
+  }
+  .plate::after{
+    content:"";position:absolute;inset:8px;border-radius:50%;
+    border:1px dashed rgba(120,90,60,.25);
+  }
+  .plate.spinning{animation:plate-spin 1.25s cubic-bezier(.2,.7,.2,1)}
+  @keyframes plate-spin{
+    0%{transform:rotate(0) scale(1)}
+    55%{transform:rotate(560deg) scale(1.06)}
+    100%{transform:rotate(720deg) scale(1)}
+  }
+  .pick-result{
+    position:relative;z-index:1;text-align:center;margin-top:16px;min-height:58px;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+  }
+  .pick-result .k{font-size:12px;letter-spacing:2px;color:#c9b19c;text-transform:uppercase}
+  .pick-result .v{font-size:clamp(19px,2.4vw,26px);font-weight:800;line-height:1.25;margin-top:2px}
+  .pick-result .m{font-size:12.5px;color:#d8c4b1;margin-top:3px}
   .spinbtn{
-    margin-top:14px;width:100%;max-width:460px;padding:16px 22px;font-size:17.5px;font-weight:800;
-    letter-spacing:1px;color:#2a1405;cursor:pointer;border:none;border-radius:14px;
-    background:linear-gradient(120deg,var(--accent2),var(--accent));
-    box-shadow:0 12px 26px -12px rgba(255,140,66,.9);transition:transform .12s,filter .12s;font-family:inherit;
+    position:relative;z-index:1;margin-top:16px;width:100%;max-width:320px;
+    padding:13px 20px;border:none;border-radius:999px;cursor:pointer;
+    background:linear-gradient(120deg,#ffd27a,#f39a3f);color:#3a1e0a;
+    font-size:16px;font-weight:900;letter-spacing:.5px;
+    box-shadow:0 12px 26px -12px rgba(243,154,63,.9);transition:transform .12s,filter .12s;
   }
-  .spinbtn:hover{filter:brightness(1.06)}
+  .spinbtn:hover{filter:brightness(1.05)}
   .spinbtn:active{transform:scale(.97)}
   .spinbtn:disabled{opacity:.6;cursor:wait}
-  .ghost{margin-top:10px;display:flex;gap:9px;justify-content:center;flex-wrap:wrap}
-  .ghost button{
-    background:#2c221d;color:var(--txt);border:1px solid var(--line);padding:8px 14px;
-    border-radius:10px;font-size:13px;cursor:pointer;font-family:inherit;transition:background .15s;
+  .ghost-row{position:relative;z-index:1;display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;justify-content:center}
+  .ghost-row button{
+    background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);color:#f3e7da;
+    padding:6px 12px;border-radius:999px;font-size:12.5px;cursor:pointer;transition:background .15s;
   }
-  .ghost button:hover{background:#382a23}
-  .ghost button:disabled{opacity:.45;cursor:not-allowed}
+  .ghost-row button:hover{background:rgba(255,255,255,.2)}
+  .ghost-row button:disabled{opacity:.35;cursor:not-allowed}
 
-  .panel{
-    background:rgba(37,29,25,.75);border:1px solid var(--line);
-    border-radius:var(--radius);padding:13px 15px;margin-bottom:12px;
+  /* ---------- filters ---------- */
+  .filters{
+    position:sticky;top:57px;z-index:35;background:rgba(247,242,234,.92);
+    backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+    padding:12px 0 10px;border-bottom:1px solid rgba(232,221,208,.7);margin-bottom:18px;
   }
-  .panel h3{margin:0 0 8px;font-size:12px;color:var(--dim);font-weight:600;letter-spacing:1.4px;text-transform:uppercase}
-  .row{display:flex;gap:8px;flex-wrap:wrap}
+  .filter-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .filter-row + .filter-row{margin-top:9px}
+  .seg{display:inline-flex;background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px;box-shadow:var(--shadow)}
+  .seg button{
+    border:none;background:transparent;color:var(--ink2);padding:6px 13px;border-radius:999px;
+    font-size:13px;cursor:pointer;transition:all .15s;white-space:nowrap;
+  }
+  .seg button.on{background:var(--ink);color:#fff;font-weight:700}
   .chip{
-    border:1px solid var(--line);background:#241b16;color:var(--dim);padding:6px 12px;
-    border-radius:999px;font-size:13px;cursor:pointer;transition:all .15s;user-select:none;font-family:inherit;
+    border:1px solid var(--line);background:#fff;color:var(--ink2);
+    padding:6px 12px;border-radius:999px;font-size:13px;cursor:pointer;
+    transition:all .15s;white-space:nowrap;box-shadow:0 1px 1px rgba(60,40,25,.03);
   }
-  .chip:hover{border-color:#5a4438;color:var(--txt)}
-  .chip.on{background:linear-gradient(120deg,var(--accent2),var(--accent));color:#2a1405;border-color:transparent;font-weight:700}
-  input[type=search]{
-    width:100%;padding:11px 14px;border-radius:12px;border:1px solid var(--line);
-    background:#1d1613;color:var(--txt);font-size:14.5px;font-family:inherit;outline:none;
+  .chip:hover{border-color:#d8c1ad}
+  .chip.on{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
+  .chip .n{opacity:.6;font-size:11.5px;margin-left:3px}
+  .chip.on .n{opacity:.85}
+  .toggle{
+    display:inline-flex;align-items:center;gap:7px;font-size:13px;color:var(--ink2);
+    user-select:none;cursor:pointer;padding:6px 4px;
   }
-  input[type=search]:focus{border-color:#6b4c39}
-  .count{font-size:12.5px;color:var(--dim);margin-top:9px;text-align:center}
-  .count b{color:var(--accent2)}
+  .toggle input{accent-color:var(--accent);width:15px;height:15px}
+  .sortsel{
+    margin-left:auto;border:1px solid var(--line);background:#fff;color:var(--ink2);
+    border-radius:10px;padding:7px 10px;font-size:13px;outline:none;cursor:pointer;
+  }
+  .result-count{font-size:12.5px;color:var(--muted);margin-left:2px}
 
-  .listhead{display:flex;align-items:baseline;justify-content:space-between;margin:24px 0 10px;gap:10px;flex-wrap:wrap}
-  .listhead h2{margin:0;font-size:19px}
-  .listhead span{font-size:12.5px;color:var(--dim)}
-  .group{margin-bottom:22px}
-  .grouptitle{
-    font-size:13px;color:var(--accent2);font-weight:700;letter-spacing:1px;margin:0 0 9px;
-    display:flex;align-items:center;gap:8px;
+  /* ---------- list ---------- */
+  .group{margin:26px 0 8px}
+  .group-head{display:flex;align-items:baseline;gap:10px;margin-bottom:12px}
+  .group-head h2{margin:0;font-size:19px;letter-spacing:-.2px}
+  .group-head .sub{font-size:12.5px;color:var(--muted)}
+  .group-head .line{flex:1;height:1px;background:var(--line)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:13px}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--r);
+    padding:15px 16px 14px;cursor:pointer;position:relative;
+    box-shadow:var(--shadow);transition:transform .16s,box-shadow .16s,border-color .16s;
+    display:flex;flex-direction:column;animation:rise .35s both;
   }
-  .grouptitle::after{content:"";flex:1;height:1px;background:var(--line)}
-  .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(272px,1fr));gap:11px}
-  .dish{
-    background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 14px;
-    cursor:pointer;transition:transform .14s,border-color .14s,background .14s;position:relative;
+  @keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .card:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg);border-color:#e0cbb8}
+  .card.picked{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft),var(--shadow)}
+  .card-top{display:flex;align-items:flex-start;gap:10px}
+  .ico{
+    width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center;
+    font-size:19px;flex:0 0 auto;background:var(--accent-soft);
   }
-  .dish:hover{transform:translateY(-2px);border-color:#6b4c39;background:#2b211c}
-  .dish.picked{border-color:var(--accent);background:#31241b}
-  .dish .name{font-weight:700;font-size:15.5px;padding-right:52px}
-  .dish .meta{font-size:12.5px;color:var(--dim);margin-top:4px}
-  .dish .addr{font-size:12px;color:#9c8b80;margin-top:3px}
-  .dish .note{font-size:13px;color:#d8c7bb;margin-top:8px;border-left:2px solid #4a3527;padding-left:8px}
-  .dish .tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px}
-  .tag{font-size:11px;padding:2.5px 8px;border-radius:6px;background:#33261f;color:#d6bda9;border:1px solid #43322a}
-  .tag.dist{background:#2b2a1c;color:#e2d29a;border-color:#4a452a}
-  .tag.hot{background:#3a2320;color:#ffb59c;border-color:#5a3129}
-  .pickbtn{
-    position:absolute;top:11px;right:11px;background:#2f241e;border:1px solid var(--line);color:var(--dim);
-    font-size:11.5px;padding:3px 9px;border-radius:8px;cursor:pointer;font-family:inherit;
+  .card-title{min-width:0;flex:1}
+  .card-title h3{
+    margin:0;font-size:15.5px;line-height:1.35;font-weight:800;letter-spacing:-.1px;
+    overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;
   }
-  .pickbtn:hover{color:var(--txt);border-color:#6b4c39}
-  .dish.picked .pickbtn{background:var(--accent);color:#2a1405;border-color:transparent;font-weight:700}
-  footer{margin-top:34px;padding-top:18px;border-top:1px solid var(--line);font-size:12.5px;color:#8d7c72;line-height:1.9}
-  footer b{color:var(--dim)}
+  .card-title .meta{font-size:12px;color:var(--muted);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .dist{
+    font-size:11.5px;font-weight:700;color:var(--accent);background:var(--accent-soft);
+    padding:3px 8px;border-radius:8px;white-space:nowrap;flex:0 0 auto;
+  }
+  .desc{
+    margin:10px 0 0;font-size:13px;color:var(--ink2);line-height:1.65;
+    display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;
+  }
+  .tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:11px}
+  .tag{
+    font-size:11px;padding:2px 8px;border-radius:6px;background:#f6f0e8;color:#7d6a5b;
+    border:1px solid #eee4d8;white-space:nowrap;
+  }
+  .tag.hot{background:#fdeee7;color:#b84a24;border-color:#f6d7c7}
+  .tag.green{background:#eaf4ed;color:#3f7d5a;border-color:#d5e8db}
+  .tag.blue{background:#eaf1f7;color:#4a6f8f;border-color:#d7e4ef}
+  .card-actions{display:flex;align-items:center;gap:8px;margin-top:12px}
+  .pick{
+    border:none;background:var(--ink);color:#fff;font-size:12.5px;font-weight:700;
+    padding:7px 13px;border-radius:9px;cursor:pointer;transition:background .15s;
+  }
+  .pick:hover{background:var(--accent)}
+  .card.picked .pick{background:var(--accent)}
+  .save{
+    border:1px solid var(--line);background:#fff;color:var(--muted);width:31px;height:31px;
+    border-radius:9px;cursor:pointer;font-size:14px;line-height:1;transition:all .15s;
+  }
+  .save.on{color:#d99a1f;border-color:#f0d9a6;background:#fffaf0}
+  .save:hover{border-color:#d8c1ad}
+  .empty{text-align:center;color:var(--muted);padding:60px 0;font-size:14px}
+
+  /* ---------- modal ---------- */
+  .modal{
+    position:fixed;inset:0;z-index:100;display:none;align-items:flex-end;justify-content:center;
+    background:rgba(30,20,12,.42);backdrop-filter:blur(3px);padding:0;
+  }
+  .modal.open{display:flex}
+  .modal-card{
+    background:#fff;width:100%;max-width:620px;border-radius:24px 24px 0 0;
+    padding:22px 22px 26px;box-shadow:var(--shadow-lg);position:relative;
+    animation:sheet .25s ease-out;max-height:88vh;overflow:auto;
+  }
+  @keyframes sheet{from{transform:translateY(30px);opacity:.5}to{transform:none;opacity:1}}
+  .modal-close{
+    position:absolute;right:14px;top:12px;border:none;background:#f4ece3;color:#6d5a4c;
+    width:32px;height:32px;border-radius:50%;font-size:17px;cursor:pointer;
+  }
+  .modal-head{display:flex;gap:13px;align-items:flex-start;padding-right:36px}
+  .modal-head .ico{width:48px;height:48px;font-size:24px;border-radius:14px}
+  .modal-head h2{margin:0;font-size:21px;line-height:1.3;letter-spacing:-.3px}
+  .modal-head .meta{font-size:12.5px;color:var(--muted);margin-top:4px}
+  .modal-desc{margin:16px 0 0;font-size:14px;color:var(--ink2);line-height:1.8}
+  .modal-info{
+    margin-top:16px;border:1px solid var(--line);border-radius:14px;overflow:hidden;
+  }
+  .modal-info div{display:flex;gap:10px;padding:11px 14px;font-size:13px;border-bottom:1px solid var(--line)}
+  .modal-info div:last-child{border-bottom:none}
+  .modal-info .k{color:var(--muted);flex:0 0 52px}
+  .modal-info .v{color:var(--ink);word-break:break-all}
+  .modal-actions{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+  .modal-actions .primary{
+    flex:1;min-width:150px;border:none;background:var(--accent);color:#fff;font-weight:800;
+    padding:13px 18px;border-radius:12px;font-size:15px;cursor:pointer;
+  }
+  .modal-actions .secondary{
+    flex:1;min-width:130px;border:1px solid var(--line);background:#fff;color:var(--ink2);
+    padding:13px 18px;border-radius:12px;font-size:14px;text-decoration:none;text-align:center;
+  }
+
+  /* ---------- toast ---------- */
   .toast{
-    position:fixed;left:50%;bottom:26px;transform:translate(-50%,80px);background:#2f241e;
-    border:1px solid var(--line);color:var(--txt);padding:11px 18px;border-radius:12px;font-size:14px;
-    opacity:0;transition:all .28s;pointer-events:none;box-shadow:0 12px 30px -12px #000;z-index:99;max-width:88vw;
+    position:fixed;left:50%;bottom:26px;transform:translate(-50%,90px);
+    background:#2b211b;color:#fff;padding:11px 18px;border-radius:12px;font-size:13.5px;
+    opacity:0;transition:all .28s;pointer-events:none;z-index:120;box-shadow:var(--shadow-lg);max-width:88vw;
   }
   .toast.show{transform:translate(-50%,0);opacity:1}
-  @media (max-width:520px){
-    .wrap{padding:16px 12px 70px}
-    .machine{padding:16px 13px}
-    .cards{grid-template-columns:1fr}
+
+  footer{margin-top:44px;padding-top:20px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);line-height:1.9}
+  footer b{color:var(--ink2)}
+
+  /* ---------- mobile ---------- */
+  @media (max-width:900px){
+    .hero{grid-template-columns:1fr;gap:18px;padding-top:26px}
+    .picker{padding:20px}
+    .plate{width:118px;height:118px;font-size:50px}
+    .filters{top:53px}
+    .sortsel{margin-left:0}
+  }
+  @media (max-width:560px){
+    .wrap{padding:0 12px 80px}
+    .topbar-inner{padding:10px 12px;gap:8px}
+    .topmeta{display:none}
+    .hero-copy h1{font-size:38px}
+    .grid{grid-template-columns:1fr}
+    .filters{position:static;padding:10px 0}
+    .card{padding:14px}
+    .modal-card{border-radius:20px 20px 0 0;padding:20px 16px 24px}
+    .group-head h2{font-size:17px}
   }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header class="top">
-    <div class="locbadge"><span class="dot"></span>宁波大学东校区 · 甬江公寓（29.9050°N, 121.6450°E）为圆心</div>
-    <h1>今晚吃什么？</h1>
-    <p>按真实坐标测距，从宿舍楼下到宁大步行街全覆盖</p>
-    <div class="stats" id="stats"></div>
-  </header>
 
-  <section class="machine">
-    <div class="slot" id="slot">准备好了吗</div>
-    <div class="subline" id="subline">先在上面筛一筛，再让它替你点菜</div>
-    <button class="spinbtn" id="spin">🎲 帮我决定今晚吃什么</button>
-    <div class="ghost">
-      <button id="again" disabled>再摇一次</button>
-      <button id="ban" disabled>今晚不吃这个</button>
-      <button id="where" disabled>在哪 / 电话</button>
-      <button id="reset">恢复全部选项</button>
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">🍜 今晚吃什么<span>.</span></div>
+    <div class="searchbox">
+      <span class="ico">⌕</span>
+      <input id="q" type="search" placeholder="搜店名 / 菜名，如 螺蛳粉、烧鸭、云创" />
+    </div>
+    <div class="topmeta"><span class="dot"></span>2026-10-19 更新</div>
+  </div>
+</div>
+
+<div class="wrap">
+  <section class="hero">
+    <div class="hero-copy">
+      <h1>今晚，<br /><em>吃点什么？</em></h1>
+      <p class="lede">以宁波大学东校区 <b>甬江公寓</b> 为圆心，收录周边 <b>366</b> 家餐饮点。从宿舍楼下的甬江商贸区，到云创小镇和宁大步行街，按距离和口味筛一筛，或者直接让它替你决定。</p>
+      <div class="fresh">🆕 2026-10-19 更新 · 新增 / 补全 <b>106</b> 家（≤900m）· 甬江商贸区 10+ 个档口</div>
+      <div class="hero-stats" id="heroStats"></div>
+    </div>
+
+    <div class="picker">
+      <div class="plate" id="plate">🍜</div>
+      <div class="pick-result">
+        <div class="k" id="pickKicker">TONIGHT'S PICK</div>
+        <div class="v" id="pickName">让命运替你点菜</div>
+        <div class="m" id="pickMeta">点下面的按钮，从当前筛选里随机选一家</div>
+      </div>
+      <button class="spinbtn" id="spin">🎲 摇一摇 · 帮我决定</button>
+      <div class="ghost-row">
+        <button id="again" disabled>再摇一次</button>
+        <button id="ban" disabled>今晚不吃这家</button>
+        <button id="where" disabled>看地址 / 电话</button>
+        <button id="reset">恢复全部</button>
+      </div>
     </div>
   </section>
 
-  <section class="panel">
-    <h3>搜索店名</h3>
-    <input type="search" id="q" placeholder="输入店名或关键字，如 麻辣烫 / 螺蛳粉 / 云创" />
+  <section class="filters">
+    <div class="filter-row" id="distRow"></div>
+    <div class="filter-row">
+      <div id="catRow" class="filter-row" style="gap:7px"></div>
+    </div>
+    <div class="filter-row">
+      <label class="toggle"><input type="checkbox" id="onlyCurated" /> 只看攻略推荐</label>
+      <span class="result-count" id="resultCount"></span>
+      <select class="sortsel" id="sort">
+        <option value="dist">距离最近</option>
+        <option value="curated">攻略推荐优先</option>
+        <option value="name">按名称</option>
+      </select>
+    </div>
   </section>
 
-  <section class="panel">
-    <h3>走多远</h3>
-    <div class="row" id="distRow"></div>
-  </section>
-
-  <section class="panel">
-    <h3>想吃什么</h3>
-    <div class="row" id="catRow"></div>
-    <div class="count" id="count"></div>
-  </section>
-
-  <div class="listhead">
-    <h2>候选清单</h2>
-    <span>点「选它」直接锁定 · 按距离从近到远</span>
-  </div>
   <div id="list"></div>
 
   <footer>
-    <b>数据来源与说明</b><br />
-    · <b>店铺与坐标</b>：腾讯地图位置服务 POI 检索（按甬江公寓 29.9050,121.6450 为圆心，涵盖校内食堂、甬江公寓商贸区、云创 1986 青年小镇、宁大步行街、富力广场等，共抓取 1100+ 条候选中筛选出 3 公里内的餐饮点），距离为球面直线距离，实际步行距离会更长。<br />
-    · <b>补充数据</b>：Overture Maps 开放地图数据集（连锁品牌坐标核验）。<br />
-    · <b>口碑与招牌菜</b>：宁大官方公众号《来宁大做知食分子》、学生整理的《宁波大学美食焚诀》《宁大步行街精选小吃》等公开攻略，标注为「攻略推荐」。<br />
-    · 营业时间、档口和价格会变，出门前建议打个电话或看外卖平台确认；校内食堂以校园卡/移动支付的最新规定为准。
+    <b>关于这份清单</b><br />
+    数据于 2026-10-19 重新抓取：腾讯地图位置服务 POI（以甬江公寓 29.9050,121.6450 为圆心，3 公里内 363 家餐饮点，另补 3 家外卖/稍远选项），并交叉核对 Overture Maps 开放数据。
+    店铺描述由品类、位置与公开攻略信息生成；标注「攻略推荐」的店铺来自宁波大学官方公众号与学生探店整理。<br />
+    距离为直线距离，实际步行通常多 20%–40%；营业时间、档口位置和价格可能随时变动，出发前建议电话确认。地图链接使用高德 URI，点击后可在手机地图中打开。
   </footer>
 </div>
+
+<div class="modal" id="modal">
+  <div class="modal-card">
+    <button class="modal-close" id="modalClose">×</button>
+    <div class="modal-head">
+      <div class="ico" id="mIco">🍚</div>
+      <div>
+        <h2 id="mName">店名</h2>
+        <div class="meta" id="mMeta"></div>
+      </div>
+    </div>
+    <p class="modal-desc" id="mDesc"></p>
+    <div class="modal-info">
+      <div><span class="k">地址</span><span class="v" id="mAddr"></span></div>
+      <div><span class="k">电话</span><span class="v" id="mTel"></span></div>
+      <div><span class="k">距离</span><span class="v" id="mDist"></span></div>
+    </div>
+    <div class="modal-actions">
+      <button class="primary" id="mPick">就吃这家</button>
+      <a class="secondary" id="mMap" target="_blank" rel="noopener">在高德地图打开</a>
+    </div>
+  </div>
+</div>
+
 <div class="toast" id="toast"></div>
 
 <script>
-const DISHES = [{"name":"guantou（外卖）","dist":0,"cat":"外卖","cats":["外卖"],"area":"外卖 / 稍远","addr":"可点外卖","tel":"","tags":["攻略推荐","外卖"],"note":"推荐泡菜肥牛锅 + 拌饭。"},{"name":"我们的时光沙拉（外卖）","dist":0,"cat":"外卖","cats":["外卖"],"area":"外卖 / 稍远","addr":"可点外卖","tel":"","tags":["攻略推荐","外卖"],"note":"分量大、酱汁都不踩雷，减脂期友好。"},{"name":"蜜雪冰城(甬江公寓店)","dist":94,"cat":"奶茶","cats":["外卖","奶茶"],"area":"甬江公寓楼下","addr":"浙江省宁波市镇海区庄市街道宁波大学本部校区甬江商贸区8号","tel":"15258351761","tags":["连锁"],"note":"离宿舍最近的奶茶店，就在甬江商贸区，平价解馋。"},{"name":"甬江餐厅","dist":138,"cat":"中餐","cats":["中餐","食堂"],"area":"甬江公寓楼下","addr":"浙江省宁波市镇海区风华路宁波大学东校区3楼","tel":"","tags":["攻略推荐"],"note":"甬江公寓旁，二楼小盘自取的家常菜 + 麻辣烫、面食、甜点；三楼就是笨笨熊美食广场，能点外卖送到宿舍楼下。"},{"name":"宁波大学(东校区)第二餐厅","dist":308,"cat":"中餐","cats":["中餐","食堂"],"area":"校内（东校区）","addr":"浙江省宁波市江北区风华路818宁波大学","tel":"0574-87600233","tags":["清真友好"],"note":"一楼传统大众食堂，二楼友谊餐厅（清真）有兰州拉面、刀削面、牛肉水饺、麻辣香锅，面食党友好。"},{"name":"牛哄哄大排档(外夏店)","dist":356,"cat":"快餐小吃","cats":["快餐小吃"],"area":"周边其他","addr":"浙江省宁波市镇海区庄市街道甬江村外夏70号(甬江村公交站旁)","tel":"13689639886","tags":[],"note":""},{"name":"华莱士·全鸡汉堡(宁波大学店)","dist":508,"cat":"快餐小吃","cats":["外卖","快餐小吃"],"area":"校内（东校区）","addr":"浙江省宁波市江北区孔浦街道风华路818号附属楼永欣超市入口左手一间","tel":"0574-87332812;13215698139;4008226004","tags":["连锁"],"note":""},{"name":"宁大国际餐厅(农贸步行街店)","dist":527,"cat":"中餐","cats":["中餐","食堂"],"area":"宁大步行街","addr":"浙江省宁波市江北区风华路818号宁波大学东校门","tel":"13777109922","tags":[],"note":"东校门农贸步行街的老牌餐厅，离甬江公寓步行约 10 分钟。"},{"name":"麦当劳(宁波大学留学生公寓店)","dist":547,"cat":"快餐小吃","cats":["外卖","快餐小吃"],"area":"校内（东校区）","addr":"浙江省宁波市江北区孔浦街道风华路818号留学生公寓","tel":"","tags":["连锁"],"note":""},{"name":"喜茶(宁波大学云创店)","dist":601,"cat":"奶茶","cats":["外卖","奶茶"],"area":"云创小镇","addr":"浙江省宁波市江北区风华路928弄","tel":"18158253081","tags":["连锁"],"note":""},{"name":"好灶头(云创店)","dist":604,"cat":"中餐","cats":["中餐"],"area":"云创小镇","addr":"浙江省宁波市江北区孔浦街道风华路928弄13号楼127","tel":"13616595322","tags":["攻略推荐"],"note":"云创的小炒店，学生评价很高，适合宿舍两三个人小聚。"},{"name":"香港肥锅港式米线(宁波宁大云创店)","dist":609,"cat":"快餐小吃","cats":["快餐小吃","面食"],"area":"云创小镇","addr":"浙江省宁波市江北区孔浦街道云创青年小镇13号131号","tel":"13857808812","tags":[],"note":""},{"name":"春柠香香(宁大云创小镇店)","dist":616,"cat":"奶茶","cats":["外卖","奶茶"],"area":"云创小镇","addr":"浙江省宁波市江北区风华路928弄云创1986青年小镇14#110-3","tel":"19305747511","tags":[],"note":""},{"name":"茉酸奶(宁大云创小镇店)","dist":618,"cat":"奶茶","cats":["外卖","奶茶"],"area":"云创小镇","addr":"浙江省宁波市江北区风华路928弄云创1986青年小镇14#110-2","tel":"19305747535","tags":["连锁"],"note":""},{"name":"肯德基(宁波大学云创小镇店)","dist":619,"cat":"快餐小吃","cats":["外卖","快餐小吃"],"area":"云创小镇","addr":"浙江省宁波市江北区孔浦街道宁镇公路半路张宁波大学东门商贸街区云创1986青年小镇一层、二","tel":"0574-87087181;4009200715","tags":["连锁"],"note":""},{"name":"第一餐厅","dist":620,"cat":"快餐小吃","cats":["面食","食堂"],"area":"校内（东校区）","addr":"主校区东区东南门旁，安中大楼附近","tel":"","tags":["攻略推荐","估算距离"],"note":"离教学楼最近；二楼自取小碟、减脂餐、牛蛙锅、凉面和宁波糕点，晚上有麻辣烫、小馄饨、鸡蛋汉堡。"},{"name":"汤岛涮小火锅(宁波大学店)","dist":623,"cat":"火锅","cats":["火锅"],"area":"云创小镇","addr":"浙江省宁波市江北区孔浦街道风华路928弄宁波大学云创1986青年小镇13幢121-219号(15周年庆活动版)","tel":"18268704228","tags":[],"note":""},{"name":"星巴克","dist":628,"cat":"奶茶","cats":["外卖","奶茶"],"area":"周边其他","addr":"","tel":"","tags":["连锁"],"note":""},{"name":"夏成风土家鲜肉饼(云创青年小镇店)","dist":639,"cat":"快餐小吃","cats":["快餐小吃","面食"],"area":"云创小镇","addr":"浙江省宁波市江北区孔浦街道风华路928弄云创1986青年小镇F87","tel":"","tags":[],"note":""},{"name":"宁大茶餐厅","dist":640,"cat":"奶茶","cats":["食堂"],"area":"校内（东校区）","addr":"第一餐厅旁，安中大楼后方","tel":"","tags":["攻略推荐","估算距离"],"note":"咖啡、茶、鲜榨果汁和点心，环境安静适合小聚。"},{"name":"柳州肥姨妈大骨螺蛳粉(云创小镇店)","dist":641,"cat":"快餐小吃","cats":["快餐小吃","面食"],"area":"云创小镇","addr":"浙江省宁波市江北区风华路928弄","tel":"15824514909","tags":[],"note":""},{"name":"沪上阿姨(宁波江北云创小镇店)","dist":645,"cat":"奶茶","cats":["外卖","奶茶"],"area":"云创小镇","addr":"浙江省宁波市江北区孔浦街道风华路928弄云创1986青年小镇F86","tel":"18957425935","tags":["连锁"],"note":""},{"name":"大煲口福(宁大云创店)","dist":646,"cat":"中餐","cats":["中餐"],"area":"云创小镇","addr":"浙江省宁波市江北区孔浦街道风华路928弄云创青年小镇13号楼113号","tel":"15168555515;0574-87877197","tags":[],"note":""},{"name":"朴下隆九(宁大云创小镇店)","dist":651,"cat":"甜品","cats":["外卖","甜品"],"area":"云创小镇","addr":"浙江省宁波市江北区风华路928弄云创1986青年小镇14#110-1","tel":"19305747992","tags":[],"note":""},{"name":"必胜客(宁波云创小镇店)","dist":656,"cat":"西餐","cats":["西餐"],"area":"云创小镇","addr":"浙江省宁波市江北区风华路928弄","tel":"4009701890","tags":["连锁"],"note":""},{"name":"猪仔强把子肉肉酱米线干挑面(云创小镇店)","dist":656,"cat":"快餐小吃","cats":["快餐小吃","面食"],"area":"云创小镇","addr":"浙江省宁波市江北区孔浦街道风华路928弄(云创1986青年小镇)商铺号13号107号","tel":"","tags":[],"note":""},{"name":"有思餐厅","dist":660,"cat":"快餐小吃","cats":["食堂"],"area":"校内（东校区）","addr":"东区有思广场附近","tel":"","tags":["攻略推荐","估算距离"],"note":"东区食堂之一，一餐人爆满时的备选。"},{"name":"霸王茶姬(浙江宁波云创1986青年小镇店)","dist":664,"cat":"奶茶","cats":["外卖","奶茶"],"area":"云创小镇","addr":"浙江省宁波市江北区孔浦街道风华路928弄云创1986青年小镇E101,E103","tel":"13291950036","tags":["连锁"],"note":""},{"name":"老牌 田金花卤味螺蛳粉(宁波云创小镇店)","dist":672,"cat":"快餐小吃","cats":["快餐小吃","面食"],"area":"云创小镇","addr":"浙江省宁波市江北区孔浦街道云创1986青年小镇土豆粉旁边","tel":"15255729343;15922474023","tags":[],"note":""},{"name":"汉库麻辣香锅(宁大云创店)","dist":672,"cat":"快餐小吃","cats":["快餐小吃"],"area":"云创小镇","addr":"浙江省宁波市江北区孔浦街道风华路928弄云创1986青年小镇E115","tel":"15268428957","tags":[],"note":""},{"name":"塔斯汀中国汉堡(云创青年小镇店)","dist":675,"cat":"快餐小吃","cats":["外卖","快餐小吃"],"area":"云创小镇","addr":"浙江省宁波市江北区孔浦街道风华路928弄10号云创1986青年小镇10号楼1-2层137、138、230、231号商铺","tel":"15314533251","tags":["连锁"],"note":"云创里的中式汉堡，手擀胚现烤。"},{"name":"久久丫·火锅鲜卤(江北宁大云创店)","dist":679,"cat":"快餐小吃","cats":["快餐小吃"],"area":"云创小镇","addr":"浙江省宁波市江北区孔浦街道江北宁大云创1986F81号","tel":"19329059061","tags":[],"note":""},{"name":"缙云烧饼(风华路店)","dist":684,"cat":"快餐小吃","cats":["快餐小吃","面食"],"area":"宁大步行街","addr":"浙江省宁波市江北区孔浦街道宁大步行街B-24号","tel":"15168124173","tags":[],"note":""},{"name":"温州炒粉(宁大·云创集肆店)","dist":686,"cat":"快餐小吃","cats":["快餐小吃","面食"],"area":"云创小镇","addr":"浙江省宁波市江北区孔浦街道宁波大学农贸商业街蓝庭商务宾馆","tel":"18968303308","tags":[],"note":""},{"name":"鸡老板宁波宁大店(宁波大学店)","dist":687,"cat":"快餐小吃","cats":["外卖","快餐小吃"],"area":"云创小镇","addr":"浙江省宁波市江北区孔浦街道风华路928弄E118号小四川饭店后门正对面(刘文祥麻辣烫旁边)","tel":"13185748923","tags":[],"note":""},{"name":"巷子里花甲粉","dist":690,"cat":"快餐小吃","cats":["快餐小吃","面食"],"area":"云创小镇","addr":"浙江省宁波市江北区风华路928弄云创1986青年小镇D1-17","tel":"15913060427","tags":["攻略推荐"],"note":"汤汁浓郁，拿到就赶紧吃，不然粉丝会膨胀。"},{"name":"1米饭团","dist":699,"cat":"日韩","cats":["日韩"],"area":"云创小镇","addr":"浙江省宁波市江北区云创小镇","tel":"18736107374","tags":[],"note":""},{"name":"五炉烧鸭","dist":700,"cat":"中餐","cats":[],"area":"云创小镇","addr":"云创小镇，喜羊羊面馆边上","tel":"","tags":["攻略推荐","估算距离"],"note":"烧鸭香脆、配菜爽口。"},{"name":"OUCHi好吃","dist":701,"cat":"奶茶","cats":["外卖","奶茶"],"area":"云创小镇","addr":"浙江省宁波市江北区云创小镇12-116","tel":"18758434682","tags":[],"note":""},{"name":"小四川(宁大农贸店)","dist":703,"cat":"中餐","cats":["中餐"],"area":"云创小镇","addr":"浙江省宁波市江北区孔浦街道风华路928弄云创1986青年小镇D1-02-03","tel":"18258793855;15658317616","tags":[],"note":""},{"name":"甬应记(云创1986青年小镇店)","dist":705,"cat":"快餐小吃","cats":["快餐小吃"],"area":"云创小镇","addr":"浙江省宁波市江北区孔浦街道风华路928弄云创1986青年小镇3号楼3号121","tel":"15868619350","tags":[],"note":""},{"name":"袁记云饺(云创小镇店)","dist":706,"cat":"快餐小吃","cats":["快餐小吃","面食"],"area":"云创小镇","addr":"浙江省宁波市江北区孔浦街道云创小镇3-121","tel":"13777223806","tags":[],"note":"云创小镇里的饺子/云吞店，一人食好选择。"},{"name":"牛骨头面馆(云创店)","dist":708,"cat":"快餐小吃","cats":["快餐小吃","面食"],"area":"云创小镇","addr":"浙江省宁波市江北区孔浦街道风华路928弄3幢125号","tel":"18758839886","tags":[],"note":""},{"name":"融柳大铁牛螺蛳粉(云创小镇店)","dist":708,"cat":"快餐小吃","cats":["快餐小吃","面食"],"area":"云创小镇","addr":"浙江省宁波市江北区孔浦街道风华路928弄云创1986青年小镇D1-06(小四川饭店往里十米)","tel":"13248596376","tags":[],"note":""},{"name":"韩炉有料火锅鸡(宁大云创店)","dist":709,"cat":"火锅","cats":["火锅"],"area":"云创小镇","addr":"浙江省宁波市江北区风华路928弄云创小镇3#123号","tel":"","tags":[],"note":""},{"name":"川湘阁","dist":713,"cat":"中餐","cats":["中餐"],"area":"云创小镇","addr":"浙江省宁波市江北区云创小镇1986","tel":"13486037678","tags":[],"note":""},{"name":"沐槿青瓦屋新派韩餐(宁大云创步行街店)","dist":715,"cat":"日韩","cats":["日韩"],"area":"云创小镇","addr":"浙江省宁波市江北区宁波大学农贸步行街A-33号","tel":"15258332029","tags":[],"note":""},{"name":"馄元福小吃","dist":716,"cat":"快餐小吃","cats":["快餐小吃"],"area":"校内（东校区）","addr":"浙江省宁波市江北区宁波商贸区A23号","tel":"17606819192","tags":[],"note":""},{"name":"徽味馆","dist":720,"cat":"中餐","cats":[],"area":"云创小镇","addr":"云创小镇","tel":"","tags":["攻略推荐","估算距离"],"note":"菜饭单吃都香，能吃辣推荐口水鸡套餐。"},{"name":"浇汁烤冷面·老长沙灌汁臭豆腐","dist":721,"cat":"快餐小吃","cats":["快餐小吃","面食"],"area":"云创小镇","addr":"浙江省宁波市江北区孔浦街道云创小镇(小四川饭店对门)","tel":"","tags":[],"note":""},{"name":"落汤鱼·酸菜鱼·下饭菜(宁波宁大云创店)","dist":727,"cat":"中餐","cats":["中餐"],"area":"云创小镇","addr":"浙江省宁波市江北区中国工商银行(宁波大学支行)","tel":"13957879811","tags":[],"note":""},{"name":"塔可星(宁大云创店)","dist":740,"cat":"快餐小吃","cats":["快餐小吃"],"area":"云创小镇","addr":"浙江省宁波市江北区孔浦街道云创1986青年小镇","tel":"18989376783","tags":[],"note":""},{"name":"北调儿铜炉鸡锅(宁大云创店)","dist":742,"cat":"火锅","cats":["火锅"],"area":"云创小镇","addr":"浙江省宁波市江北区风华路928弄云创1986青年小镇F35","tel":"15968449152","tags":[],"note":""},{"name":"鸡柳大人鸡柳年糕薯条(农贸云创店)","dist":742,"cat":"快餐小吃","cats":["外卖","快餐小吃"],"area":"云创小镇","addr":"浙江省宁波市江北区风华路928弄1986青年小镇云创小镇F楼F75室","tel":"15258396827","tags":[],"note":""},{"name":"紫燕百味鸡(宁波北宁波大学云创店)","dist":744,"cat":"快餐小吃","cats":["外卖","快餐小吃"],"area":"云创小镇","addr":"浙江省宁波市江北区孔浦街道风华路928弄云创1986年小镇F51","tel":"18268575158","tags":[],"note":""},{"name":"膳当家黄焖鸡米饭(宁大云创店)","dist":748,"cat":"快餐小吃","cats":["外卖","快餐小吃"],"area":"云创小镇","addr":"浙江省宁波市江北区孔浦街道宁大步行街东北","tel":"18258252206","tags":[],"note":""},{"name":"潮萱花·潮汕牛肉火锅(云创1986店)","dist":752,"cat":"火锅","cats":["火锅"],"area":"云创小镇","addr":"浙江省宁波市江北区孔浦街道云创1986青年国度A-A04-A05","tel":"18784886499","tags":[],"note":""},{"name":"芝士火鸡烤冷面","dist":754,"cat":"快餐小吃","cats":["外卖","快餐小吃","面食"],"area":"云创小镇","addr":"浙江省宁波市江北区1986云创青年小镇F02","tel":"15825579771","tags":[],"note":""},{"name":"UU酸奶泥泥","dist":760,"cat":"奶茶","cats":["外卖","奶茶"],"area":"云创小镇","addr":"浙江省宁波市江北区云创小镇F05-1","tel":"18268569787","tags":[],"note":""},{"name":"赵阗阗生烫牛肉米线(宁大云创店)","dist":765,"cat":"快餐小吃","cats":["快餐小吃","面食"],"area":"云创小镇","addr":"浙江省宁波市江北区孔浦街道风华路928弄云创1986青年小镇1号楼137号","tel":"","tags":[],"note":""},{"name":"正新鸡排(宁波大学云创小镇店)","dist":765,"cat":"快餐小吃","cats":["外卖","快餐小吃"],"area":"云创小镇","addr":"浙江省宁波市江北区孔浦街道风华路928弄1986青年云创小镇B幢B2-01","tel":"15058880482","tags":["连锁"],"note":""},{"name":"广西米粉·螺蛳粉(宁大店)","dist":765,"cat":"快餐小吃","cats":["快餐小吃","面食"],"area":"周边其他","addr":"浙江省宁波市江北区逸夫路与风华路交叉口正南方向139米左右","tel":"15062438183","tags":[],"note":""},{"name":"李氏脆皮蜂蜜小面包","dist":771,"cat":"快餐小吃","cats":["快餐小吃","面食"],"area":"云创小镇","addr":"浙江省宁波市江北区风华路928弄云创1986青年小镇C1-03","tel":"15337373452","tags":[],"note":""},{"name":"南京灌汤包(云创1986青年小镇店)","dist":796,"cat":"快餐小吃","cats":["快餐小吃","面食"],"area":"云创小镇","addr":"浙江省宁波市江北区孔浦街道风华路宁波大学南门本部商贸区6号","tel":"","tags":[],"note":""},{"name":"猛子健身餐厅(宁大店)","dist":797,"cat":"快餐小吃","cats":["快餐小吃","食堂"],"area":"云创小镇","addr":"浙江省宁波市江北区风华路928弄云创小镇B幢B3-06","tel":"18606860576","tags":[],"note":""},{"name":"螺惊天·原汤螺蛳粉(宁大云创店)","dist":798,"cat":"快餐小吃","cats":["快餐小吃","面食"],"area":"云创小镇","addr":"浙江省宁波市江北区孔浦街道风华路928弄云创1986青年小镇B2-106","tel":"18878120250","tags":[],"note":""},{"name":"宁大小吃街","dist":804,"cat":"中餐","cats":["中餐"],"area":"云创小镇","addr":"浙江省宁波市江北区孔浦街道风华路928弄云创1986青年小镇","tel":"","tags":[],"note":""},{"name":"宁大农贸烤鸭(云创1986青年小镇店)","dist":815,"cat":"中餐","cats":["中餐"],"area":"云创小镇","addr":"浙江省宁波市江北区宁波大学里夏菜市场X05-X06","tel":"18058238362","tags":[],"note":""},{"name":"隆江林记猪脚饭云创店","dist":821,"cat":"快餐小吃","cats":["快餐小吃"],"area":"云创小镇","addr":"浙江省宁波市江北区孔浦街道庄市大道221号宁大东学生社区","tel":"15988244184","tags":[],"note":""},{"name":"吉阿婆麻辣烫","dist":900,"cat":"火锅","cats":["火锅"],"area":"云创小镇","addr":"宁大周边（具体位置以地图为准）","tel":"","tags":["攻略推荐","估算距离"],"note":"性价比高，现炸油条和小料台的香菇酱是加分项。"},{"name":"La Bamba","dist":1096,"cat":"烧烤","cats":["烧烤"],"area":"周边其他","addr":"","tel":"","tags":[],"note":""},{"name":"新疆买买提烧烤店(庄市大道店)","dist":1133,"cat":"烧烤","cats":["烧烤"],"area":"富力广场 / 地铁站","addr":"浙江省宁波市镇海区庄市街道庄市大道36号(宁波大学地铁站A口步行330米)","tel":"18906612545","tags":[],"note":""},{"name":"三阿嬷爆炒鲜牛肉饭","dist":1169,"cat":"快餐小吃","cats":["快餐小吃"],"area":"富力广场 / 地铁站","addr":"浙江省宁波市江北区悦士庭186-189号1-10","tel":"13738862609","tags":[],"note":""},{"name":"德克士(宁大地铁站店)","dist":1173,"cat":"快餐小吃","cats":["外卖","快餐小吃"],"area":"富力广场 / 地铁站","addr":"浙江省宁波市江北区镇宁西路宁大地铁口B出口1号商铺德","tel":"0574-87333551","tags":["连锁"],"note":""},{"name":"麦当劳(宁波富力广场店)","dist":1212,"cat":"快餐小吃","cats":["外卖","快餐小吃"],"area":"富力广场 / 地铁站","addr":"浙江省宁波市镇海区庄市街道风华路777号富力广场一层L117号、二层L221号商铺","tel":"0574-83026596","tags":["连锁"],"note":""},{"name":"达美乐比萨(宁波大学店)","dist":1248,"cat":"西餐","cats":["西餐"],"area":"富力广场 / 地铁站","addr":"浙江省宁波市镇海区庄市街道风华路777号富力广场1楼L103-L104商铺","tel":"0574-83073512","tags":["连锁"],"note":""},{"name":"春记面馆","dist":1250,"cat":"面食","cats":["面食"],"area":"富力广场 / 地铁站","addr":"富力广场的小巷子里","tel":"","tags":["攻略推荐","估算距离"],"note":"偏甜口的拌面，配蒜蓉辣椒酱。"},{"name":"肯德基(镇海富力院士廷店)","dist":1315,"cat":"快餐小吃","cats":["外卖","快餐小吃"],"area":"富力广场 / 地铁站","addr":"浙江省宁波市镇海区庄市街道悦士庭186号1-1","tel":"0574-63439916","tags":["连锁"],"note":""},{"name":"第三餐厅（西区临时餐厅）","dist":1400,"cat":"快餐小吃","cats":["食堂"],"area":"周边其他","addr":"西区逸夫艺术楼西侧","tel":"","tags":["攻略推荐","估算距离"],"note":"第三餐厅重建期间的临时餐厅，原班人马。"},{"name":"沙县小吃(宁大步行街店)","dist":1731,"cat":"快餐小吃","cats":["快餐小吃"],"area":"宁大步行街","addr":"浙江省宁波市镇海区庄市街道宁大步行街34-11号","tel":"","tags":[],"note":""},{"name":"王二爷药膳鸡(宁波大学店)","dist":1763,"cat":"火锅","cats":["火锅"],"area":"宁大步行街","addr":"浙江省宁波市镇海区宁大步行街2幢1-1","tel":"13386650905","tags":[],"note":""},{"name":"第一家蜜汁鸡腿","dist":1764,"cat":"快餐小吃","cats":["外卖","快餐小吃"],"area":"宁大步行街","addr":"浙江省宁波市镇海区庄市街道毓秀路宁大步行街","tel":"","tags":[],"note":""},{"name":"古茗(宁大步行街店)","dist":1767,"cat":"奶茶","cats":["外卖","奶茶"],"area":"宁大步行街","addr":"浙江省宁波市镇海区庄市街道宁大步行街2幢1-6,2-4室","tel":"18815288855","tags":["连锁"],"note":""},{"name":"韩国脆皮年糕","dist":1770,"cat":"快餐小吃","cats":["快餐小吃"],"area":"宁大步行街","addr":"浙江省宁波市镇海区庄市街道毓秀路宁大步行街1栋-2号","tel":"","tags":[],"note":""},{"name":"江南糕点宁波宁大步行街店","dist":1773,"cat":"快餐小吃","cats":["快餐小吃"],"area":"宁大步行街","addr":"浙江省宁波市镇海区庄市街道宁大步行街6号学府东苑","tel":"13738833371","tags":[],"note":""},{"name":"朱家小馆羊杂面(宁大步行街店)","dist":1778,"cat":"快餐小吃","cats":["快餐小吃","面食"],"area":"宁大步行街","addr":"浙江省宁波市镇海区庄市街道宁大步行街2幢11号","tel":"13306602925","tags":[],"note":""},{"name":"果缤纷鲜果捞(宁大步行街店)","dist":1779,"cat":"甜品","cats":["外卖","甜品"],"area":"宁大步行街","addr":"浙江省宁波市镇海区庄市街道毓秀路宁波大学北校区步行街1幢1楼1-5号","tel":"13777212761","tags":[],"note":""},{"name":"鸡柳大人(宁大店)","dist":1781,"cat":"快餐小吃","cats":["外卖","快餐小吃"],"area":"宁大步行街","addr":"浙江省宁波市镇海区庄市街道毓秀路宁大步行街1-9号","tel":"18967865622","tags":[],"note":""},{"name":"玥豪麻辣烫(学府东苑店)","dist":1785,"cat":"快餐小吃","cats":["快餐小吃","火锅"],"area":"宁大步行街","addr":"浙江省宁波市镇海区庄市街道宁大步行街中间商铺83号","tel":"13958201783","tags":[],"note":""},{"name":"烤冷面·粥(宁大步行街店)","dist":1786,"cat":"快餐小吃","cats":["快餐小吃","面食"],"area":"宁大步行街","addr":"浙江省宁波市镇海区中官西路宁大步行街中间商铺17号","tel":"18569093171","tags":[],"note":""},{"name":"藤椒鸡米饭(宁大步行街店)","dist":1786,"cat":"快餐小吃","cats":["外卖","快餐小吃"],"area":"宁大步行街","addr":"浙江省宁波市镇海区宁大步行街2幢11号","tel":"13306602925","tags":[],"note":""},{"name":"蜜蜜鸡腿(宁大步行街店)","dist":1789,"cat":"快餐小吃","cats":["外卖","快餐小吃"],"area":"宁大步行街","addr":"浙江省宁波市镇海区庄市街道毓秀路488号1幢1-2室","tel":"13022660987","tags":[],"note":""},{"name":"扬州特色小吃","dist":1791,"cat":"快餐小吃","cats":["快餐小吃"],"area":"宁大步行街","addr":"浙江省宁波市镇海区庄市街道毓秀路宁大步行街","tel":"13586881760","tags":[],"note":""},{"name":"正新鸡排(宁大步行街店)","dist":1796,"cat":"快餐小吃","cats":["外卖","快餐小吃"],"area":"宁大步行街","addr":"浙江省宁波市镇海区庄市街道宁大步行街28号","tel":"15658096525","tags":["连锁"],"note":""},{"name":"1点点(宁大步行街店)","dist":1797,"cat":"奶茶","cats":["外卖","奶茶"],"area":"宁大步行街","addr":"浙江省宁波市镇海区庄市街道毓秀路宁大步行街1幢1楼1-14","tel":"18042084903;0574-86683205","tags":["连锁"],"note":""},{"name":"茶百道(宁波宁大步行街店)","dist":1797,"cat":"奶茶","cats":["外卖","奶茶"],"area":"宁大步行街","addr":"浙江省宁波市镇海区庄市街道毓秀路宁大步行街1幢11号","tel":"18067237338","tags":["连锁"],"note":""},{"name":"油条包麻糍","dist":1797,"cat":"快餐小吃","cats":["快餐小吃"],"area":"宁大步行街","addr":"浙江省宁波市镇海区庄市街道宁大步行街1幢1-15室","tel":"","tags":[],"note":""},{"name":"百香林西点(宁大步行街店)","dist":1799,"cat":"甜品","cats":["外卖","甜品"],"area":"宁大步行街","addr":"浙江省宁波市镇海区","tel":"15638082246","tags":[],"note":""},{"name":"蒸的好吃","dist":1799,"cat":"快餐小吃","cats":["快餐小吃"],"area":"宁大步行街","addr":"浙江省宁波市镇海区庄市街道毓秀路宁大步行街","tel":"","tags":[],"note":""},{"name":"柳螺号柳州螺蛳粉(宁大步行街店)","dist":1804,"cat":"快餐小吃","cats":["快餐小吃","面食"],"area":"宁大步行街","addr":"浙江省宁波市镇海区庄市街道宁大步行街2-11号","tel":"","tags":[],"note":""},{"name":"曾氏辣哭饼(宁大总店)","dist":1805,"cat":"快餐小吃","cats":["快餐小吃","面食"],"area":"宁大步行街","addr":"浙江省宁波市镇海区庄市街道宁大步行街2幢1-14,2-12","tel":"","tags":[],"note":""},{"name":"森林子·果蔬茶(宁大步行街店)","dist":1810,"cat":"奶茶","cats":["外卖","奶茶"],"area":"宁大步行街","addr":"浙江省宁波市镇海区庄市街道天圣路488号282幢","tel":"18067367518","tags":[],"note":""},{"name":"江西铁板炒饭(宁大步行街店)","dist":1815,"cat":"快餐小吃","cats":["快餐小吃"],"area":"宁大步行街","addr":"浙江省宁波市镇海区庄市街道宁大步行街1幢1-15室","tel":"","tags":[],"note":""},{"name":"程师傅枣核糕","dist":1817,"cat":"甜品","cats":["外卖","甜品"],"area":"宁大步行街","addr":"浙江省宁波市镇海区庄市街道毓秀路宁大步行街","tel":"","tags":[],"note":""},{"name":"芋圆方舟(宁大步行街店)","dist":1821,"cat":"奶茶","cats":["外卖","奶茶"],"area":"宁大步行街","addr":"浙江省宁波市镇海区宁大步行街2-314号","tel":"13867840329","tags":[],"note":""},{"name":"霸王茶姬(宁波大学步行街店)","dist":1822,"cat":"奶茶","cats":["外卖","奶茶"],"area":"宁大步行街","addr":"浙江省宁波市镇海区庄市街道中官西路宁波大学北校区步行街3幢1层1-2、2-1、2-2号商铺","tel":"18042066586","tags":["连锁"],"note":""},{"name":"玲珑干锅(宁大店)","dist":1825,"cat":"快餐小吃","cats":["快餐小吃"],"area":"宁大步行街","addr":"浙江省宁波市镇海区庄市街道宁大步行街4栋1-7","tel":"18248852956","tags":[],"note":""},{"name":"喜仕屋·牛丼咖喱(宁大步行街店)","dist":1827,"cat":"快餐小吃","cats":["快餐小吃"],"area":"宁大步行街","addr":"浙江省宁波市镇海区庄市街道宁大步行街3幢42号","tel":"13777090201","tags":[],"note":""},{"name":"啫小犟广州啫啫煲(宁大步行街店)","dist":1828,"cat":"中餐","cats":["中餐"],"area":"宁大步行街","addr":"浙江省宁波市镇海区庄市街道宁大步行街4幢1-9室","tel":"15085746302","tags":[],"note":""},{"name":"格但斯克面包","dist":1830,"cat":"甜品","cats":["外卖","甜品","面食"],"area":"校内（东校区）","addr":"浙江省宁波市镇海区宁波大学北区门口求是教育隔壁","tel":"13221911780","tags":[],"note":""},{"name":"毛哥炸串(宁大步行街店)","dist":1831,"cat":"快餐小吃","cats":["快餐小吃"],"area":"宁大步行街","addr":"浙江省宁波市镇海区庄市街道宁波大学北区宁大步行街","tel":"","tags":[],"note":""},{"name":"烤全羊(宁大步行街店)","dist":1834,"cat":"烧烤","cats":["烧烤"],"area":"宁大步行街","addr":"浙江省宁波市镇海区庄市街道宁波大学北区学生二村旁","tel":"","tags":[],"note":""},{"name":"芋儿鸡(宁大步行街店)","dist":1835,"cat":"快餐小吃","cats":["外卖","快餐小吃"],"area":"宁大步行街","addr":"浙江省宁波市镇海区庄市街道中官西路宁大步行街3幢1-8号","tel":"15968030084","tags":[],"note":""},{"name":"霸气鸭丫(宁大步行街店)","dist":1838,"cat":"快餐小吃","cats":["快餐小吃"],"area":"宁大步行街","addr":"浙江省宁波市镇海区庄市街道宁大步行街学府东苑西北侧约80米","tel":"","tags":[],"note":""},{"name":"铭町上自选寿司(宁波店)","dist":1840,"cat":"日韩","cats":["日韩"],"area":"宁大步行街","addr":"浙江省宁波市镇海区庄市街道宁波大学北区步行街3幢1-7","tel":"18555233888","tags":[],"note":""},{"name":"蜜雪冰城步行街店","dist":1840,"cat":"奶茶","cats":["外卖","奶茶"],"area":"宁大步行街","addr":"浙江省宁波市镇海区庄市街道毓秀路宁大步行街2-13号","tel":"13393908538;18240705839","tags":["连锁"],"note":""},{"name":"厝内小眷村","dist":1840,"cat":"奶茶","cats":["外卖"],"area":"宁大步行街","addr":"宁大步行街","tel":"","tags":["攻略推荐","估算距离"],"note":"绢豆腐奶茶是招牌，草莓小确幸、水果茶清爽解腻。"},{"name":"优味良卤(宁大步行街店)","dist":1843,"cat":"快餐小吃","cats":["快餐小吃"],"area":"宁大步行街","addr":"浙江省宁波市镇海区庄市街道宁大步行街3幢1-10号","tel":"13586680297","tags":[],"note":""},{"name":"酸嘢铺(宁大步行街店)","dist":1848,"cat":"中餐","cats":["中餐"],"area":"宁大步行街","addr":"浙江省宁波市镇海区庄市街道宁大步行街中间商铺29号","tel":"","tags":[],"note":""},{"name":"蟹味浓肉蟹煲鸡爪煲(步行街店)","dist":1848,"cat":"快餐小吃","cats":["外卖","快餐小吃"],"area":"宁大步行街","addr":"浙江省宁波市镇海区庄市街道宁大步行街3幢1-11","tel":"15757828366","tags":[],"note":""},{"name":"缘君寿司(宁大步行街店)","dist":1849,"cat":"日韩","cats":["日韩"],"area":"宁大步行街","addr":"浙江省宁波市镇海区庄市街道毓秀路庄市社区","tel":"","tags":[],"note":""},{"name":"622鸡柳年糕薯条","dist":1850,"cat":"快餐小吃","cats":["面食"],"area":"宁大步行街","addr":"宁大步行街（摊位，具体位置可能变动）","tel":"","tags":["攻略推荐","估算距离"],"note":"嵊州薄年糕炸完鼓鼓的、很糯，撒白色调味粉是灵魂，趁热吃。"},{"name":"可可乐芙糕点","dist":1854,"cat":"甜品","cats":["外卖","甜品"],"area":"宁大步行街","addr":"浙江省宁波市镇海区庄市街道毓秀路宁大步行街3幢1-14","tel":"","tags":[],"note":""},{"name":"文辉手擀面(宁大步行街店)","dist":1856,"cat":"快餐小吃","cats":["快餐小吃","面食"],"area":"宁大步行街","addr":"浙江省宁波市镇海区庄市街道宁大步行街4幢1-17室","tel":"18658228113","tags":["攻略推荐"],"note":"红烧牛杂面是招牌，汤底浓郁。"},{"name":"临榆炸鸡腿(宁大步行街店)","dist":1856,"cat":"快餐小吃","cats":["外卖","快餐小吃"],"area":"宁大步行街","addr":"浙江省宁波市镇海区庄市街道宁大步行街中间商铺95号","tel":"15167174239","tags":[],"note":""},{"name":"王老四臭豆腐(宁大步行街店)","dist":1856,"cat":"快餐小吃","cats":["快餐小吃"],"area":"宁大步行街","addr":"浙江省宁波市镇海区庄市街道宁大步行街中间商铺26号","tel":"18840983133","tags":[],"note":""},{"name":"桃沅茗(宁大步行街店)","dist":1858,"cat":"奶茶","cats":["外卖","奶茶"],"area":"宁大步行街","addr":"浙江省宁波市镇海区庄市街道中官西路宁大步行街4-16","tel":"13586891627","tags":[],"note":""},{"name":"八戒烤蹄","dist":1859,"cat":"快餐小吃","cats":["快餐小吃"],"area":"宁大步行街","addr":"浙江省宁波市镇海区宁大步行街","tel":"13780091163","tags":[],"note":""},{"name":"土耳其烤肉拌饭(宁大店)","dist":1861,"cat":"快餐小吃","cats":["快餐小吃"],"area":"宁大步行街","addr":"浙江省宁波市镇海区庄市街道宁大步行街学府东苑西北侧约110米","tel":"15968758835","tags":[],"note":""},{"name":"宁大步行街烤苕皮豆干","dist":1862,"cat":"快餐小吃","cats":["快餐小吃"],"area":"宁大步行街","addr":"浙江省宁波市镇海区庄市街道毓秀路庄市社区","tel":"","tags":[],"note":""},{"name":"柳丫鸭","dist":1862,"cat":"中餐","cats":["中餐"],"area":"宁大步行街","addr":"浙江省宁波市镇海区庄市街道宁大步行街学府东苑西北侧约90米","tel":"","tags":[],"note":""},{"name":"沈阳鸡架","dist":1864,"cat":"快餐小吃","cats":["外卖","快餐小吃"],"area":"宁大步行街","addr":"浙江省宁波市镇海区宁大步行街中间商铺27号","tel":"13780091163","tags":[],"note":""},{"name":"特色锅巴饭","dist":1865,"cat":"中餐","cats":["中餐"],"area":"宁大步行街","addr":"浙江省宁波市镇海区宁大步行街3幢1-16室","tel":"15255871766","tags":[],"note":""},{"name":"熊子文烙饼卷肉店(宁大步行街店)","dist":1866,"cat":"快餐小吃","cats":["快餐小吃","面食"],"area":"宁大步行街","addr":"浙江省宁波市镇海区庄市街道蜜雪冰城(宁大步行街店)宁波大学","tel":"18070511030","tags":[],"note":""},{"name":"传承好筋道手擀面","dist":1866,"cat":"快餐小吃","cats":["快餐小吃","面食"],"area":"宁大步行街","addr":"浙江省宁波市镇海区庄市街道毓秀路宁大步行街","tel":"","tags":[],"note":""},{"name":"户部巷阎记果仁烤面筋(宁大北区一店)","dist":1869,"cat":"快餐小吃","cats":["快餐小吃","面食"],"area":"宁大步行街","addr":"浙江省宁波市镇海区宁大步行街中间32号","tel":"18968258519","tags":[],"note":""},{"name":"8号炒面(宁大步行街店)","dist":1872,"cat":"快餐小吃","cats":["快餐小吃","面食"],"area":"宁大步行街","addr":"浙江省宁波市镇海区庄市街道中官西路宁大步行街178号","tel":"13116693105","tags":[],"note":""},{"name":"意杯(宁大北区店)","dist":1872,"cat":"奶茶","cats":["外卖","奶茶"],"area":"宁大步行街","addr":"浙江省宁波市镇海区庄市街道中官西路宁大北区步行街中间商铺93号","tel":"15888026278","tags":[],"note":""},{"name":"Z记广东肠粉(宁大店)","dist":1873,"cat":"快餐小吃","cats":["快餐小吃","面食"],"area":"宁大步行街","addr":"浙江省宁波市镇海区庄市街道宁大步行街中间商铺39号","tel":"15068789616","tags":[],"note":""},{"name":"鼎灿瘦肉丸(宁大步行街店)","dist":1875,"cat":"快餐小吃","cats":["快餐小吃"],"area":"宁大步行街","addr":"浙江省宁波市镇海区宁大步行街与毓秀路交叉口正北方向174米左右","tel":"17758233739;18969426373","tags":[],"note":""},{"name":"超级薯霸","dist":1875,"cat":"快餐小吃","cats":["快餐小吃"],"area":"宁大步行街","addr":"浙江省宁波市镇海区庄市街道宁大步行街铁皮房63号","tel":"15888566299","tags":[],"note":""},{"name":"片皮鸭宁波宁大步行街店","dist":1878,"cat":"快餐小吃","cats":["快餐小吃"],"area":"宁大步行街","addr":"浙江省宁波市镇海区庄市街道宁大步行街中间商铺23号","tel":"17621162614","tags":[],"note":""},{"name":"近口麻辣拌·麻辣烫(宁大步行街店)","dist":1879,"cat":"快餐小吃","cats":["快餐小吃","火锅"],"area":"宁大步行街","addr":"浙江省宁波市镇海区庄市街道宁大步行街中间商铺96号","tel":"18268534339","tags":[],"note":""},{"name":"桥头排骨","dist":1880,"cat":"快餐小吃","cats":[],"area":"宁大步行街","addr":"宁大步行街","tel":"","tags":["攻略推荐","估算距离"],"note":"秘制桥头排骨，椒盐排骨和甘梅芥末肉条都值得试。"},{"name":"老街炸货铺","dist":1890,"cat":"快餐小吃","cats":["快餐小吃"],"area":"宁大步行街","addr":"浙江省宁波市镇海区庄市街道中官西路辅路宁大步行街","tel":"","tags":[],"note":""},{"name":"椒武鸭(宁大步行街店)","dist":1892,"cat":"快餐小吃","cats":["快餐小吃"],"area":"宁大步行街","addr":"浙江省宁波市镇海区庄市街道宁波大学北区学生二村旁","tel":"4009328810","tags":[],"note":""},{"name":"吉祥馄饨(宁波宁大步行街店)","dist":1892,"cat":"快餐小吃","cats":["快餐小吃","面食"],"area":"宁大步行街","addr":"浙江省宁波市镇海区庄市街道中官西路辅路庄市社区","tel":"17606850208","tags":[],"note":""},{"name":"杨国福麻辣烫(宁大步行街店)","dist":1892,"cat":"快餐小吃","cats":["外卖","快餐小吃","火锅"],"area":"宁大步行街","addr":"浙江省宁波市镇海区宁大步行街5幢1-51-6","tel":"15267001090","tags":["连锁"],"note":""},{"name":"巴蜀人家川菜(宁大店)","dist":1893,"cat":"中餐","cats":["中餐"],"area":"宁大步行街","addr":"浙江省宁波市镇海区庄市街道中官西路宁大步行街北区6幢1-2、2-2号","tel":"15968030084","tags":[],"note":""},{"name":"勤主家瘦肉丸(宁大步行街店)","dist":1894,"cat":"快餐小吃","cats":["快餐小吃"],"area":"宁大步行街","addr":"浙江省宁波市镇海区庄市街道宁大步行街中间商铺43号","tel":"18868930701","tags":["攻略推荐"],"note":"Q 弹鲜香，记得让老板切大块一点。"},{"name":"夸父炸串(镇海宁大步行街店)","dist":1898,"cat":"快餐小吃","cats":["快餐小吃"],"area":"宁大步行街","addr":"浙江省宁波市镇海区庄市街道宁大步行街中间商铺35号","tel":"","tags":[],"note":""},{"name":"烤羊排大油边(宁波宁大步行街店)","dist":1900,"cat":"烧烤","cats":["烧烤"],"area":"宁大步行街","addr":"浙江省宁波市镇海区庄市街道中官西路辅路庄市社区","tel":"18858231209","tags":[],"note":""},{"name":"第五餐厅","dist":1900,"cat":"快餐小吃","cats":["食堂"],"area":"宁大步行街","addr":"北区学生公寓内，篮球场旁，S2S 伴同中心正对面","tel":"","tags":["攻略推荐","估算距离"],"note":"宁大明星食堂：一楼自助称重，二楼面食、铁板饭、麻辣烫、盖浇饭，校外人都慕名来。"},{"name":"鸡公煲石锅鱼烤鱼(宁大步行街店)","dist":1906,"cat":"中餐","cats":["中餐"],"area":"宁大步行街","addr":"浙江省宁波市镇海区宁大步行街6幢1-41-5号","tel":"13884411840","tags":[],"note":""},{"name":"黔小吖贵州牛肉粉","dist":1907,"cat":"快餐小吃","cats":["快餐小吃","面食"],"area":"宁大步行街","addr":"浙江省宁波市镇海区宁大步行街6幢1-10","tel":"","tags":[],"note":""},{"name":"杭景元·东北老式麻辣烫(镇海店)","dist":1907,"cat":"快餐小吃","cats":["快餐小吃","火锅"],"area":"宁大步行街","addr":"浙江省宁波市镇海区庄市街道宁波大学北区步行街","tel":"","tags":[],"note":""},{"name":"腾宇记黄焖鸡米饭(宁大北区店)","dist":1909,"cat":"快餐小吃","cats":["外卖","快餐小吃"],"area":"宁大步行街","addr":"浙江省宁波市镇海区庄市街道宁大步行街6幢1--7","tel":"13758608703","tags":[],"note":""},{"name":"61号肉蛋堡","dist":1909,"cat":"快餐小吃","cats":["快餐小吃"],"area":"宁大步行街","addr":"浙江省宁波市镇海区庄市街道宁波大学北校区步行街61号","tel":"","tags":[],"note":""},{"name":"芋圆壹号(宁波宁大步行街店)","dist":1910,"cat":"奶茶","cats":["外卖","奶茶"],"area":"宁大步行街","addr":"浙江省宁波市镇海区庄市街道宁大步行街5幢1层1-7号","tel":"19906882761","tags":[],"note":""},{"name":"徐春娇·现炒·下饭菜(宁大步行街店)","dist":1915,"cat":"中餐","cats":["中餐"],"area":"宁大步行街","addr":"浙江省宁波市镇海区庄市街道宁波大学北区宁大步行街5栋1-10室","tel":"15058088650","tags":[],"note":""},{"name":"蜜雪冰城(宁大步行街店 4栋1-13)","dist":1915,"cat":"奶茶","cats":["外卖","奶茶"],"area":"宁大步行街","addr":"浙江省宁波市镇海区宁波大学北校区步行街2栋23号左侧","tel":"13461483072","tags":["连锁"],"note":""},{"name":"东东已韩国料理店(步行街店)","dist":1915,"cat":"日韩","cats":["日韩"],"area":"宁大步行街","addr":"浙江省宁波市镇海区庄市街道宁大步行街6幢1-8,2-8","tel":"15088818214","tags":[],"note":""},{"name":"北调儿铜炉鸡锅(宁大步行街店)","dist":1918,"cat":"火锅","cats":["火锅"],"area":"宁大步行街","addr":"浙江省宁波市镇海区庄市街道宁波大学北校区步行街6幢1-9","tel":"13773743441","tags":[],"note":""},{"name":"爆汁蘑菇","dist":1920,"cat":"快餐小吃","cats":["快餐小吃"],"area":"宁大步行街","addr":"浙江省宁波市镇海区宁大步行街","tel":"19279208417","tags":[],"note":""},{"name":"粉多柠檬奶(宁大步行街店)","dist":1922,"cat":"奶茶","cats":["外卖","奶茶","面食"],"area":"宁大步行街","addr":"浙江省宁波市镇海区庄市街道宁大步行街中间商铺72号","tel":"","tags":[],"note":""},{"name":"探原·车轮饼·炒酸奶(宁大步行街店)","dist":1924,"cat":"甜品","cats":["外卖","甜品","面食"],"area":"宁大步行街","addr":"浙江省宁波市镇海区庄市街道宁大步行街中间商铺75号","tel":"15381920708","tags":[],"note":""},{"name":"帝尧烘焙(宁大步行街店)","dist":1926,"cat":"甜品","cats":["外卖","甜品"],"area":"宁大步行街","addr":"浙江省宁波市镇海区庄市街道毓秀路宁大步行街6幢1层12号铺","tel":"","tags":[],"note":""},{"name":"铜调儿铜炉鸡锅(宁大步行街店)","dist":1927,"cat":"火锅","cats":["火锅"],"area":"宁大步行街","addr":"浙江省宁波市镇海区庄市街道宁波大学北区学生二村旁5幢1-16","tel":"","tags":[],"note":""},{"name":"老广记合发国民水铺(宁大步行街店)","dist":1935,"cat":"奶茶","cats":["外卖","奶茶"],"area":"宁大步行街","addr":"浙江省宁波市镇海区庄市街道宁大步行街7幢1-1室","tel":"","tags":[],"note":""},{"name":"公婆饼","dist":1935,"cat":"快餐小吃","cats":["快餐小吃","面食"],"area":"宁大步行街","addr":"浙江省宁波市镇海区庄市街道宁大步行街6幢宁大步行街北区69号","tel":"18668566209","tags":[],"note":""},{"name":"徐人记·烤肉筋(宁大店)","dist":1943,"cat":"烧烤","cats":["烧烤"],"area":"宁大步行街","addr":"浙江省宁波市镇海区庄市街道宁大步行街学府东苑西北侧约180米","tel":"","tags":[],"note":""},{"name":"徽派烤苕皮豆干生蚝(宁大步行街店)","dist":1944,"cat":"烧烤","cats":["烧烤"],"area":"宁大步行街","addr":"浙江省宁波市镇海区庄市街道中官西路宁波大学北校区步行街中间商铺79号","tel":"13736996649","tags":[],"note":""},{"name":"麦当劳","dist":1947,"cat":"快餐小吃","cats":["外卖","快餐小吃"],"area":"周边其他","addr":"","tel":"","tags":["连锁"],"note":""},{"name":"黄手艺冒菜(镇海宁大步行街店)","dist":1950,"cat":"快餐小吃","cats":["快餐小吃"],"area":"宁大步行街","addr":"浙江省宁波市镇海区庄市街道宁大步行街8幢1-1室","tel":"19905847488","tags":[],"note":""},{"name":"春子园暖味韩食(宁波大学店)","dist":1953,"cat":"日韩","cats":["日韩"],"area":"宁大步行街","addr":"浙江省宁波市镇海区庄市街道中官西路辅路宁大步行街","tel":"15657879777","tags":[],"note":""},{"name":"笨山大叔水晶泡泡锅","dist":1957,"cat":"中餐","cats":["中餐"],"area":"宁大步行街","addr":"浙江省宁波市镇海区庄市街道宁大步行街7幢1-6","tel":"","tags":[],"note":""},{"name":"轶家粉","dist":1961,"cat":"快餐小吃","cats":["快餐小吃","面食"],"area":"宁大步行街","addr":"浙江省宁波市镇海区庄市街道宁大步行街7幢1-8,2-6","tel":"18725923311","tags":[],"note":""},{"name":"掉渣年糕里脊(宁大步行街店)","dist":1965,"cat":"快餐小吃","cats":["快餐小吃"],"area":"宁大步行街","addr":"浙江省宁波市镇海区庄市街道中官西路辅路宁大学生村","tel":"","tags":[],"note":""},{"name":"重庆小面(宁大步行街店)","dist":1965,"cat":"快餐小吃","cats":["快餐小吃","面食"],"area":"宁大步行街","addr":"浙江省宁波市镇海区庄市街道宁大步行街8幢1-6","tel":"13958393866","tags":[],"note":""},{"name":"云姐老长沙灌汤臭豆腐","dist":1965,"cat":"快餐小吃","cats":["快餐小吃","面食"],"area":"宁大步行街","addr":"浙江省宁波市镇海区宁大步行街中间商铺84号","tel":"","tags":[],"note":""},{"name":"酒享你自助烤肉(宁大步行街店)","dist":1969,"cat":"烧烤","cats":["烧烤"],"area":"宁大步行街","addr":"浙江省宁波市镇海区庄市街道宁大步行街7-1-10号商铺","tel":"18606623837","tags":[],"note":""},{"name":"麦当劳(宁波宁大步行街餐厅)","dist":1972,"cat":"快餐小吃","cats":["外卖","快餐小吃","食堂"],"area":"宁大步行街","addr":"浙江省宁波市镇海区庄市街道毓秀路388号宁大步行街8幢2-1步行街","tel":"0574-87379478","tags":["连锁"],"note":""},{"name":"爷爷不泡茶 NOYEYENOTEA(宁波宁大步行街店)","dist":1972,"cat":"奶茶","cats":["外卖","奶茶"],"area":"宁大步行街","addr":"浙江省宁波市镇海区庄市街道宁大步行街8幢1-7,1-8","tel":"15968915767","tags":[],"note":""},{"name":"四海飘香(宁大店)","dist":1973,"cat":"中餐","cats":["中餐"],"area":"宁大步行街","addr":"浙江省宁波市镇海区庄市街道宁大步行街8幢1-9,1-10,1-11","tel":"13056926725","tags":[],"note":""},{"name":"徐州林记老奎山米线(宁波首店)","dist":1975,"cat":"快餐小吃","cats":["快餐小吃","面食"],"area":"宁大步行街","addr":"浙江省宁波市镇海区庄市街道宁大步行街7幢1-13室","tel":"17606849513","tags":[],"note":""},{"name":"迷你鸭衢州鸭头","dist":1979,"cat":"快餐小吃","cats":["快餐小吃"],"area":"宁大步行街","addr":"浙江省宁波市镇海区宁大步行街8幢1-13","tel":"","tags":[],"note":""},{"name":"春子园韩式餐厅(宁大店)","dist":1982,"cat":"中餐","cats":["中餐","食堂"],"area":"宁大步行街","addr":"浙江省宁波市镇海区宁大步行街8幢1-2","tel":"15657879777","tags":[],"note":""},{"name":"温州风味小吃(宁大店)","dist":1982,"cat":"快餐小吃","cats":["快餐小吃"],"area":"宁大步行街","addr":"浙江省宁波市镇海区庄市街道中官西路宁大步行街7幢1-14室","tel":"13706882960","tags":["攻略推荐"],"note":"温州糯米饭 + 瘦肉丸，外卖饭汤分离不泡饭。"},{"name":"盛世老关东(宁大步行街店)","dist":1987,"cat":"中餐","cats":["中餐"],"area":"宁大步行街","addr":"浙江省宁波市镇海区宁大步行街8幢1-14","tel":"15246094780;0574-86681389","tags":[],"note":""},{"name":"雲饨","dist":1992,"cat":"快餐小吃","cats":["快餐小吃"],"area":"宁大步行街","addr":"浙江省宁波市镇海区庄市街道毓秀路588号1-10-1","tel":"18268625758","tags":[],"note":""},{"name":"余老哥烤吧·生蚝王(宁大店)","dist":2029,"cat":"烧烤","cats":["烧烤"],"area":"周边其他","addr":"浙江省宁波市镇海区庄市街道思源路198号1-8室2-15室","tel":"15757414007","tags":[],"note":""},{"name":"觅觅家卤味螺蛳粉(宁大三店)","dist":2046,"cat":"快餐小吃","cats":["快餐小吃","面食"],"area":"周边其他","addr":"浙江省宁波市镇海区庄市街道思源路216号","tel":"13685891010","tags":[],"note":""},{"name":"汉堡王","dist":2098,"cat":"快餐小吃","cats":["外卖","快餐小吃"],"area":"周边其他","addr":"","tel":"","tags":["连锁"],"note":""},{"name":"汉堡王(启迪科技园店)","dist":2110,"cat":"快餐小吃","cats":["外卖","快餐小吃"],"area":"宁大步行街","addr":"浙江省宁波市镇海区庄市街道中官西路1277号(启迪科技园A栋101-104号商铺)","tel":"0574-87647099","tags":["连锁"],"note":""},{"name":"Häagen-Dazs 哈根达斯","dist":2287,"cat":"奶茶","cats":["外卖","奶茶"],"area":"周边其他","addr":"","tel":"","tags":[],"note":""},{"name":"木桃","dist":2500,"cat":"中餐","cats":[],"area":"周边其他","addr":"离学校骑车约 10 分钟（以地图为准）","tel":"","tags":["攻略推荐","估算距离"],"note":"性价比高的「漂亮饭」，聚餐好去处。"},{"name":"肯德基(庄市开元店)","dist":2666,"cat":"快餐小吃","cats":["外卖","快餐小吃"],"area":"周边其他","addr":"浙江省宁波市镇海区同心路888号宁波镇海开元广场F1","tel":"0574-86557277;4009200715","tags":["连锁"],"note":""},{"name":"辣子王兰州牛肉面(宁波开元广场店)","dist":2751,"cat":"快餐小吃","cats":["快餐小吃","面食"],"area":"周边其他","addr":"浙江省宁波市镇海区庄市街道同心路888号开元广场1号楼(三江超市旁边)","tel":"","tags":[],"note":""},{"name":"三江码头小海鲜(开元广场店)","dist":2753,"cat":"海鲜","cats":["海鲜"],"area":"周边其他","addr":"浙江省宁波市镇海区庄市街道同心路888号开元广场2层2037室","tel":"","tags":[],"note":""},{"name":"达美乐比萨(同源路店)","dist":2866,"cat":"西餐","cats":["西餐"],"area":"周边其他","addr":"浙江省宁波市镇海区庄市街道同心路888号1号楼1层1-1室1033-b号","tel":"0574-88291392;4001597597","tags":["连锁"],"note":""},{"name":"在巷子里的烤肉店 ·螺蛳粉烤鱼·牛蛙(滨湖广场店)","dist":2879,"cat":"快餐小吃","cats":["快餐小吃","面食"],"area":"周边其他","addr":"浙江省宁波市镇海区庄市街道同源路600号滨湖广场5号楼1-9号","tel":"13738486422","tags":[],"note":""},{"name":"黑鱼鲜面店","dist":2992,"cat":"快餐小吃","cats":["快餐小吃","面食"],"area":"周边其他","addr":"浙江省宁波市镇海区庄市街道永旺路700号1-2-3","tel":"13884404622","tags":[],"note":""},{"name":"大头食堂（天一广场）","dist":9000,"cat":"中餐","cats":[],"area":"外卖 / 稍远","addr":"天一广场","tel":"","tags":["攻略推荐","估算距离"],"note":"温州的糯米饭和拌面都很正宗，想吃正经一顿可以跑一趟。"},{"name":"乔小贺铁锅炖（天一广场）","dist":9200,"cat":"中餐","cats":[],"area":"外卖 / 稍远","addr":"天一广场","tel":"","tags":["攻略推荐","估算距离"],"note":"铁锅炖 + 东北菜，炖排骨和大拉皮是招牌，适合多人。"}];
+const DATA = [{"name":"一木烘焙","dist":83,"cat":"甜品","cats":["甜品"],"sub":"烘焙甜品","area":"甬江商贸区 · 楼下","addr":"浙江省宁波市镇海区庄市街道宁波大学甬江宿舍楼区甬江商贸区20号","tel":"","lat":29.904429,"lng":121.644441,"desc":"就在宿舍楼下的甬江商贸区，出门几十米，步行约 1 分钟。甬江商贸区的烘焙店，面包蛋糕适合当早餐或下午茶。","tags":["外卖"]},{"name":"沪上阿姨(宁波大学甬江商贸店)","dist":83,"cat":"奶茶","cats":["奶茶"],"sub":"茶饮","area":"甬江商贸区 · 楼下","addr":"浙江省宁波市镇海区庄市街道宁波大学本部校区甬江商贸区15号","tel":"","lat":29.904521,"lng":121.644336,"desc":"就在宿舍楼下的甬江商贸区，出门几十米，步行约 1 分钟。连锁茶饮，就在甬江商贸区，宿舍楼下几步路。","tags":["连锁","外卖"]},{"name":"古茗(宁波大学甬江校区店)","dist":85,"cat":"奶茶","cats":["奶茶"],"sub":"茶饮","area":"甬江商贸区 · 楼下","addr":"浙江省宁波市镇海区庄市街道甬江商贸区14号","tel":"","lat":29.904594,"lng":121.644253,"desc":"就在宿舍楼下的甬江商贸区，出门几十米，步行约 1 分钟。连锁茶饮，价格亲民，下课顺路带一杯。","tags":["连锁","外卖"]},{"name":"黄氏壹品汇 ·水牛奶甜品","dist":93,"cat":"甜品","cats":["甜品"],"sub":"烘焙甜品","area":"甬江商贸区 · 楼下","addr":"浙江省宁波市镇海区宁波大学本部甬江商贸7号","tel":"","lat":29.90486,"lng":121.644051,"desc":"就在宿舍楼下的甬江商贸区，出门几十米，步行约 2 分钟。水牛奶甜品店，双皮奶方向，饭后甜点可以选它。","tags":["外卖"]},{"name":"蜜雪冰城(甬江公寓店)","dist":94,"cat":"奶茶","cats":["奶茶"],"sub":"茶饮","area":"甬江商贸区 · 楼下","addr":"浙江省宁波市镇海区庄市街道宁波大学本部校区甬江商贸区8号","tel":"15258351761","lat":29.904795,"lng":121.644052,"desc":"就在宿舍楼下的甬江商贸区，出门几十米，步行约 2 分钟。宿舍楼下最近的平价茶饮，饭后来一杯很方便。","tags":["连锁","外卖"]},{"name":"祖传灌汤锅贴(甬江餐厅店)","dist":108,"cat":"快餐小吃","cats":["快餐小吃","面食","食堂"],"sub":"小吃快餐","area":"甬江餐厅 · 三楼","addr":"浙江省宁波市镇海区庄市街道甬江村宁波大学甬江餐厅3楼","tel":"","lat":29.905872,"lng":121.645492,"desc":"在甬江餐厅三楼，步行约 2 分钟。二楼是小盘自取的家常菜，配麻辣烫、面食和甜点；三楼整层是笨笨熊美食广场，档口多，还能点外卖直接送到宿舍楼下。","tags":["攻略推荐","一人食"]},{"name":"临榆炸鸡腿(宁波大学店)","dist":111,"cat":"快餐小吃","cats":["快餐小吃"],"sub":"炸物","area":"甬江餐厅 · 三楼","addr":"浙江省宁波市镇海区庄市街道甬江村(宁波大学甬江餐厅食堂3楼)","tel":"","lat":29.905917,"lng":121.645452,"desc":"在甬江餐厅三楼，步行约 2 分钟。炸鸡腿档口，现炸的皮脆肉嫩，适合解馋。","tags":["一人食"]},{"name":"笨笨熊智慧餐厅","dist":115,"cat":"中餐","cats":["中餐","食堂"],"sub":"中餐","area":"甬江餐厅 · 三楼","addr":"浙江省宁波市镇海区庄市街道甬江村(宁大甬江餐厅3楼)","tel":"","lat":29.905922,"lng":121.645543,"desc":"在甬江餐厅三楼，步行约 2 分钟。甬江餐厅三楼的美食广场，档口选择多、座位充足，懒得出门时可以点外卖送到楼下。","tags":["攻略推荐","聚餐"]},{"name":"0090汉堡工厂(宁波大学甬江餐厅店)","dist":116,"cat":"快餐小吃","cats":["快餐小吃","食堂"],"sub":"汉堡","area":"甬江商贸区 · 楼下","addr":"浙江省宁波市镇海区庄市街道宁波大学甬江食堂2楼","tel":"","lat":29.905952,"lng":121.645491,"desc":"就在宿舍楼下的甬江商贸区，出门几十米，步行约 2 分钟。二楼是小盘自取的家常菜，配麻辣烫、面食和甜点；三楼整层是笨笨熊美食广场，档口多，还能点外卖直接送到宿舍楼下。","tags":["攻略推荐","外卖","一人食"]},{"name":"渝香隆自选餐(甬江餐厅店)","dist":116,"cat":"中餐","cats":["中餐","食堂"],"sub":"自助餐","area":"甬江商贸区 · 楼下","addr":"浙江省宁波市镇海区庄市街道宁波大学(东校区)","tel":"","lat":29.905913,"lng":121.645583,"desc":"就在宿舍楼下的甬江商贸区，出门几十米，步行约 2 分钟。二楼是小盘自取的家常菜，配麻辣烫、面食和甜点；三楼整层是笨笨熊美食广场，档口多，还能点外卖直接送到宿舍楼下。","tags":["攻略推荐","聚餐"]},{"name":"西北楼手工拉面(宁波大学甬江餐厅店)","dist":116,"cat":"快餐小吃","cats":["快餐小吃","面食","食堂"],"sub":"面食","area":"甬江餐厅 · 三楼","addr":"浙江省宁波市镇海区庄市街道风华路宁波大学甬江餐厅16号档口","tel":"","lat":29.905911,"lng":121.645583,"desc":"在甬江餐厅三楼，步行约 2 分钟。二楼是小盘自取的家常菜，配麻辣烫、面食和甜点；三楼整层是笨笨熊美食广场，档口多，还能点外卖直接送到宿舍楼下。","tags":["攻略推荐","一人食"]},{"name":"奉天·朱家小馆羊杂面(甬江餐厅店)","dist":117,"cat":"快餐小吃","cats":["快餐小吃","面食","食堂"],"sub":"面食","area":"甬江商贸区 · 楼下","addr":"浙江省宁波市镇海区庄市街道宁波大学东校区甬江公寓北侧70米","tel":"","lat":29.90592,"lng":121.645583,"desc":"就在宿舍楼下的甬江商贸区，出门几十米，步行约 2 分钟。二楼是小盘自取的家常菜，配麻辣烫、面食和甜点；三楼整层是笨笨熊美食广场，档口多，还能点外卖直接送到宿舍楼下。","tags":["攻略推荐","一人食"]},{"name":"甬江餐厅","dist":138,"cat":"中餐","cats":["中餐","食堂"],"sub":"中餐","area":"甬江商贸区 · 楼下","addr":"浙江省宁波市镇海区风华路宁波大学东校区3楼","tel":"","lat":29.906214,"lng":121.645286,"desc":"就在宿舍楼下的甬江商贸区，出门几十米，步行约 2 分钟。二楼是小盘自取的家常菜，配麻辣烫、面食和甜点；三楼整层是笨笨熊美食广场，档口多，还能点外卖直接送到宿舍楼下。","tags":["攻略推荐","聚餐"]},{"name":"麦茶德(风华路店)","dist":264,"cat":"甜品","cats":["甜品"],"sub":"烘焙甜品","area":"校内（东校区）","addr":"浙江省宁波市江北区宁波大学本部校区南门商贸区09号","tel":"","lat":29.906916,"lng":121.64339,"desc":"在东校区校内，步行约 4 分钟。南门商贸区的烘焙小店，面包茶点方向。","tags":["外卖"]},{"name":"宁波大学(东校区)第二餐厅","dist":308,"cat":"中餐","cats":["中餐","食堂"],"sub":"中餐","area":"校内（东校区）","addr":"浙江省宁波市江北区风华路818宁波大学","tel":"0574-87600233","lat":29.905805,"lng":121.641939,"desc":"在东校区校内，步行约 5 分钟。一楼是传统大众食堂，二楼友谊餐厅是清真餐厅，有兰州拉面、刀削面、牛肉水饺和麻辣香锅。","tags":["攻略推荐","聚餐"]},{"name":"猛男美味炸货铺","dist":349,"cat":"快餐小吃","cats":["快餐小吃"],"sub":"小吃快餐","area":"外夏村 / 甬江村","addr":"浙江省宁波市镇海区庄市街道外夏新村西南侧80米","tel":"","lat":29.901899,"lng":121.644438,"desc":"在学校西侧的外夏村、甬江村一带，步行约 6 分钟。炸物小吃，下课随便吃点很合适。","tags":["一人食"]},{"name":"牛哄哄大排档(外夏店)","dist":356,"cat":"快餐小吃","cats":["快餐小吃"],"sub":"小吃快餐","area":"外夏村 / 甬江村","addr":"浙江省宁波市镇海区庄市街道甬江村外夏70号(甬江村公交站旁)","tel":"13689639886","lat":29.90184,"lng":121.644384,"desc":"在学校西侧的外夏村、甬江村一带，步行约 6 分钟。餐饮小店，下课随便吃点很合适。","tags":["夜宵","一人食","聚餐"]},{"name":"阿丽饭店","dist":386,"cat":"快餐小吃","cats":["快餐小吃"],"sub":"小吃快餐","area":"外夏村 / 甬江村","addr":"浙江省宁波市镇海区庄市街道宁波大学甬江村","tel":"","lat":29.90154800002927,"lng":121.644568000033,"desc":"在学校西侧的外夏村、甬江村一带，步行约 6 分钟。餐饮小店，适合一个人快速解决一顿。","tags":["一人食"]},{"name":"周记百炒园","dist":394,"cat":"中餐","cats":["中餐"],"sub":"特色中餐","area":"庄市周边","addr":"浙江省宁波市镇海区庄市街道有间客栈","tel":"","lat":29.90149000003034,"lng":121.6444600000331,"desc":"在学校周边的庄市一带，步行约 7 分钟。特色中餐，人多一点更好点菜。","tags":["聚餐"]},{"name":"小胖金汤热卤","dist":423,"cat":"快餐小吃","cats":["快餐小吃"],"sub":"卤味","area":"外夏村 / 甬江村","addr":"浙江省宁波市镇海区庄市街道勤勇村甬江外夏14号","tel":"","lat":29.90119900002768,"lng":121.645105000028,"desc":"在学校西侧的外夏村、甬江村一带，步行约 7 分钟。卤味，下课随便吃点很合适。","tags":["一人食"]},{"name":"勤主家瘦肉丸关东煮(宁大甬江村店)","dist":426,"cat":"快餐小吃","cats":["快餐小吃"],"sub":"小吃快餐","area":"外夏村 / 甬江村","addr":"浙江省宁波市镇海区庄市街道勤勇外夏21号103","tel":"","lat":29.90117300002855,"lng":121.6451430000312,"desc":"在学校西侧的外夏村、甬江村一带，步行约 7 分钟。瘦肉丸 Q 弹鲜香，记得让老板切大块一点。","tags":["攻略推荐","一人食"]},{"name":"川味烧烤","dist":440,"cat":"烧烤","cats":["烧烤"],"sub":"烧烤","area":"庄市周边","addr":"浙江省宁波市镇海区庄市街道丽水小炒旁","tel":"","lat":29.901161,"lng":121.643913,"desc":"在学校周边的庄市一带，步行约 7 分钟。烧烤，适合和同学边聊边吃。","tags":["夜宵","聚餐"]},{"name":"红姐炸串","dist":449,"cat":"快餐小吃","cats":["快餐小吃"],"sub":"小吃快餐","area":"庄市周边","addr":"浙江省宁波市镇海区庄市街道甬江电器仪表厂","tel":"","lat":29.90097600003255,"lng":121.6454160000313,"desc":"在学校周边的庄市一带，步行约 7 分钟。炸串，下课随便吃点很合适。","tags":["夜宵","一人食"]},{"name":"亚南米线店","dist":450,"cat":"快餐小吃","cats":["快餐小吃","面食"],"sub":"米线","area":"外夏村 / 甬江村","addr":"浙江省宁波市镇海区庄市街道外夏新村西南侧150米","tel":"","lat":29.901083,"lng":121.643827,"desc":"在学校西侧的外夏村、甬江村一带，步行约 8 分钟。米线、粉类为主，适合一个人快速解决一顿。","tags":["一人食"]},{"name":"襄阳牛肉面","dist":457,"cat":"快餐小吃","cats":["快餐小吃","面食"],"sub":"面食","area":"外夏村 / 甬江村","addr":"浙江省宁波市镇海区外夏村21号","tel":"","lat":29.90089800002705,"lng":121.6453380000338,"desc":"在学校西侧的外夏村、甬江村一带，步行约 8 分钟。面食为主，适合一个人快速解决一顿。","tags":["一人食"]},{"name":"圆姐笼笼面米人家","dist":464,"cat":"快餐小吃","cats":["快餐小吃","面食"],"sub":"小吃快餐","area":"庄市周边","addr":"浙江省宁波市镇海区庄市街道川味小炒","tel":"","lat":29.90094600002808,"lng":121.6438380000266,"desc":"在学校周边的庄市一带，步行约 8 分钟。餐饮小店，适合一个人快速解决一顿。","tags":["一人食"]},{"name":"俏四娘泡椒米线","dist":486,"cat":"快餐小吃","cats":["快餐小吃","面食"],"sub":"米线","area":"外夏村 / 甬江村","addr":"浙江省宁波市镇海区庄市街道勤勇村甬江外夏81号-2(滋味人间排档(正对面))","tel":"","lat":29.900825,"lng":121.643525,"desc":"在学校西侧的外夏村、甬江村一带，步行约 8 分钟。米线、粉类为主，下课随便吃点很合适。","tags":["一人食"]},{"name":"9.9龙虾.烧烤.炸串","dist":495,"cat":"快餐小吃","cats":["快餐小吃"],"sub":"小吃快餐","area":"外夏村 / 甬江村","addr":"浙江省宁波市镇海区庄市街道勤勇村甬江外夏161-2号","tel":"","lat":29.90078200003295,"lng":121.6433460000308,"desc":"在学校西侧的外夏村、甬江村一带，步行约 8 分钟。炸串，赶时间时顺路打包很方便。","tags":["夜宵","一人食"]},{"name":"华莱士·全鸡汉堡(宁波大学店)","dist":508,"cat":"快餐小吃","cats":["快餐小吃"],"sub":"汉堡","area":"校内（东校区）","addr":"浙江省宁波市江北区孔浦街道风华路818号附属楼永欣超市入口左手一间","tel":"0574-87332812;13215698139;4008226004","lat":29.908559,"lng":121.641695,"desc":"在东校区校内，步行约 8 分钟。汉堡快餐，下课随便吃点很合适。","tags":["连锁","外卖","一人食"]},{"name":"茉莉奶白(宁波大学校区店)","dist":522,"cat":"奶茶","cats":["奶茶"],"sub":"茶饮","area":"校内（东校区）","addr":"浙江省宁波市江北区孔浦街道风华路818号附楼晖珉超市右手第一间","tel":"","lat":29.908714,"lng":121.641693,"desc":"在东校区校内，步行约 9 分钟。连锁茶饮，奶白系列为主，校区店就在东校门附近。","tags":["外卖"]},{"name":"宁大国际餐厅(农贸步行街店)","dist":527,"cat":"中餐","cats":["中餐","食堂"],"sub":"中餐","area":"校内（东校区）","addr":"浙江省宁波市江北区风华路818号宁波大学东校门","tel":"13777109922","lat":29.90901500002818,"lng":121.6420890000301,"desc":"在东校区校内，步行约 9 分钟。东校门农贸步行街的老牌餐厅，离甬江公寓步行约十分钟。","tags":["攻略推荐","聚餐"]},{"name":"天唯文博酒店-西餐厅","dist":542,"cat":"快餐小吃","cats":["快餐小吃","食堂"],"sub":"西餐","area":"校内（东校区）","addr":"浙江省宁波市江北区孔浦街道风华路818号","tel":"","lat":29.90893800003284,"lng":121.6416900000286,"desc":"在东校区校内，步行约 9 分钟。其它西餐，下课随便吃点很合适。","tags":["一人食"]},{"name":"皮蛋敲馄饨","dist":546,"cat":"快餐小吃","cats":["快餐小吃","面食"],"sub":"小吃快餐","area":"校内（东校区）","addr":"浙江省宁波市江北区宁波大学东校区甬研公寓1栋","tel":"","lat":29.906853,"lng":121.639759,"desc":"在东校区校内，步行约 9 分钟。馄饨店，汤馄饨方向，适合想吃点热乎的时候。","tags":["一人食"]},{"name":"麦当劳(宁波大学留学生公寓店)","dist":547,"cat":"快餐小吃","cats":["快餐小吃"],"sub":"小吃快餐","area":"校内（东校区）","addr":"浙江省宁波市江北区孔浦街道风华路818号留学生公寓","tel":"","lat":29.90925400002925,"lng":121.6421560000312,"desc":"在东校区校内，步行约 9 分钟。餐饮小店，下课随便吃点很合适。","tags":["连锁","外卖","一人食"]},{"name":"喜茶(宁波大学云创店)","dist":601,"cat":"奶茶","cats":["奶茶"],"sub":"茶饮","area":"云创小镇","addr":"浙江省宁波市江北区风华路928弄","tel":"18158253081","lat":29.909999,"lng":121.642635,"desc":"在云创 1986 青年小镇，步行约 10 分钟。连锁茶饮，云创小镇店，想喝果茶时可以选。","tags":["连锁","外卖"]},{"name":"好灶头(云创店)","dist":604,"cat":"中餐","cats":["中餐"],"sub":"中餐","area":"云创小镇","addr":"浙江省宁波市江北区孔浦街道风华路928弄13号楼127","tel":"13616595322","lat":29.910099,"lng":121.642825,"desc":"在云创 1986 青年小镇，步行约 10 分钟。云创的小炒店，学生评价很高，适合宿舍两三个人小聚。","tags":["攻略推荐","聚餐"]},{"name":"吉阿婆麻辣烫·麻辣拌(风华路店)","dist":606,"cat":"快餐小吃","cats":["快餐小吃","火锅"],"sub":"麻辣烫","area":"云创小镇","addr":"浙江省宁波市江北区孔浦街道风华路928弄云创1986青年小镇13号128/221","tel":"","lat":29.910133,"lng":121.6429,"desc":"在云创 1986 青年小镇，步行约 10 分钟。麻辣烫/麻辣拌，性价比高，现炸油条和小料台的香菇酱是加分项。","tags":["攻略推荐","一人食"]},{"name":"香港肥锅港式米线(宁波宁大云创店)","dist":609,"cat":"快餐小吃","cats":["快餐小吃","面食"],"sub":"米线","area":"云创小镇","addr":"浙江省宁波市江北区孔浦街道云创青年小镇13号131号","tel":"13857808812","lat":29.910169,"lng":121.642899,"desc":"在云创 1986 青年小镇，步行约 10 分钟。米线、粉类为主，下课随便吃点很合适。","tags":["一人食"]},{"name":"肯德基(宁波大学云创小镇店)","dist":619,"cat":"快餐小吃","cats":["快餐小吃"],"sub":"小吃快餐","area":"云创小镇","addr":"浙江省宁波市江北区孔浦街道宁镇公路半路张宁波大学东门商贸街区云创1986青年小镇一层、二","tel":"0574-87087181;4009200715","lat":29.910208,"lng":121.642728,"desc":"在云创 1986 青年小镇，步行约 10 分钟。餐饮小店，适合一个人快速解决一顿。","tags":["连锁","外卖","一人食"]},{"name":"汤岛涮小火锅(宁波大学店)","dist":623,"cat":"火锅","cats":["火锅"],"sub":"火锅","area":"云创小镇","addr":"浙江省宁波市江北区孔浦街道风华路928弄宁波大学云创1986青年小镇13幢121-219号(15周年庆活动版)","tel":"18268704228","lat":29.91024900003098,"lng":121.64273900003,"desc":"在云创 1986 青年小镇，步行约 10 分钟。一人食小火锅，想自己涮点东西的时候很方便。","tags":["聚餐"]},{"name":"张亮麻辣烫(宁波风华路店)","dist":624,"cat":"快餐小吃","cats":["快餐小吃","火锅"],"sub":"麻辣烫","area":"云创小镇","addr":"浙江省宁波市江北区孔浦街道风华路928弄13号130/223","tel":"","lat":29.91019100002869,"lng":121.6425360000267,"desc":"在云创 1986 青年小镇，步行约 10 分钟。连锁麻辣烫，自选菜品，口味稳定。","tags":["连锁","外卖","一人食"]},{"name":"五炉烧鸭·泥炉果木炭烧鸭(宁波大学店)","dist":625,"cat":"快餐小吃","cats":["快餐小吃"],"sub":"烧腊","area":"云创小镇","addr":"浙江省宁波市江北区孔浦街道云创1986青年小镇(里夏新村门口)","tel":"","lat":29.9105420000327,"lng":121.6439020000319,"desc":"在云创 1986 青年小镇，步行约 10 分钟。泥炉果木炭烧鸭，烧鸭香脆、配菜爽口，在云创里夏新村门口。","tags":["攻略推荐","一人食"]},{"name":"百味一号药膳鸡(宁波大学云创1986小镇)","dist":640,"cat":"火锅","cats":["火锅"],"sub":"药膳鸡","area":"云创小镇","addr":"浙江省宁波市江北区风华路928弄云创1986青年小镇8#129-2F","tel":"","lat":29.910301,"lng":121.642414,"desc":"在云创 1986 青年小镇，步行约 11 分钟。药膳鸡火锅，鸡肉滑嫩、蔬菜新鲜，适合几个人一起吃。","tags":["聚餐"]},{"name":"哆哆烘焙(宁波大学店)","dist":642,"cat":"甜品","cats":["甜品"],"sub":"烘焙甜品","area":"庄市周边","addr":"浙江省宁波市江北区孔浦街道镇宁西路宁大校医院向北56米","tel":"","lat":29.910297,"lng":121.642344,"desc":"在学校周边的庄市一带，步行约 11 分钟。烘焙甜品，适合早餐、下午茶或饭后甜点。","tags":["外卖"]},{"name":"老桂子潮汕牛肉饭(宁大云创店)","dist":642,"cat":"快餐小吃","cats":["快餐小吃"],"sub":"小吃快餐","area":"云创小镇","addr":"浙江省宁波市江北区孔浦街道云创小镇13号楼112肯德基左手20米","tel":"","lat":29.91046900002747,"lng":121.6428640000268,"desc":"在云创 1986 青年小镇，步行约 11 分钟。潮汕牛肉饭，快餐简餐方向，一个人在云创吃很合适。","tags":["一人食"]},{"name":"四顺喜洋洋面馆(云创小镇店)","dist":643,"cat":"快餐小吃","cats":["快餐小吃","面食"],"sub":"面食","area":"云创小镇","addr":"浙江省宁波市江北区孔浦街道风华路云创小镇","tel":"","lat":29.910652,"lng":121.643586,"desc":"在云创 1986 青年小镇，步行约 11 分钟。面食为主，赶时间时顺路打包很方便。","tags":["一人食"]},{"name":"1点点(新宁大农贸店)","dist":649,"cat":"奶茶","cats":["奶茶"],"sub":"茶饮","area":"云创小镇","addr":"浙江省宁波市江北区孔浦街道风华路928弄1986青年云创小镇G幢G1-04","tel":"","lat":29.910634,"lng":121.643236,"desc":"在云创 1986 青年小镇，步行约 11 分钟。连锁奶茶，经典口味稳定。","tags":["连锁","外卖"]},{"name":"老成都川湘菜","dist":649,"cat":"中餐","cats":["中餐"],"sub":"中餐","area":"云创小镇","addr":"浙江省宁波市江北区风华路928弄云创1986青年国度里夏新村A_1_2","tel":"","lat":29.91069500003208,"lng":121.6435150000313,"desc":"在云创 1986 青年小镇，步行约 11 分钟。川湘菜馆，适合几个人点菜聚餐。","tags":["聚餐"]},{"name":"烤鱼1990","dist":651,"cat":"中餐","cats":["中餐"],"sub":"烤鱼","area":"云创小镇","addr":"浙江省宁波市江北区风华路928弄云创青年小镇13#110/205_206号烤鱼1990店","tel":"","lat":29.91058900002886,"lng":121.6429820000276,"desc":"在云创 1986 青年小镇，步行约 11 分钟。烤鱼店，适合两三个人一起吃。","tags":["攻略推荐","聚餐"]},{"name":"高大乐桂林米粉(宁波大学店)","dist":652,"cat":"快餐小吃","cats":["快餐小吃","面食"],"sub":"米线","area":"云创小镇","addr":"浙江省宁波市江北区孔浦街道风华路928弄云创小镇陕老顺隔壁","tel":"","lat":29.910615,"lng":121.643055,"desc":"在云创 1986 青年小镇，步行约 11 分钟。米线、粉类为主，适合一个人快速解决一顿。","tags":["一人食"]},{"name":"东北烧烤","dist":653,"cat":"烧烤","cats":["烧烤"],"sub":"烧烤","area":"云创小镇","addr":"浙江省宁波市江北区风华路928弄云创1986青年小镇","tel":"","lat":29.910729,"lng":121.643521,"desc":"在云创 1986 青年小镇，步行约 11 分钟。烧烤，适合和同学边聊边吃。","tags":["夜宵","聚餐"]},{"name":"金川日式食堂(宁大店)","dist":653,"cat":"日韩","cats":["日韩","食堂"],"sub":"日式料理","area":"云创小镇","addr":"浙江省宁波市江北区孔浦街道风华路928弄1986青年云创小镇8号楼160","tel":"","lat":29.91044000003232,"lng":121.6424530000333,"desc":"在云创 1986 青年小镇，步行约 11 分钟。日式简餐，想吃盖饭、定食时可以来。","tags":["换口味"]},{"name":"陕老顺(云创小镇店)","dist":654,"cat":"快餐小吃","cats":["快餐小吃"],"sub":"小吃快餐","area":"云创小镇","addr":"浙江省宁波市江北区孔浦街道宁波大学东校区云创小镇一层13-108号","tel":"","lat":29.91060100003194,"lng":121.6429420000333,"desc":"在云创 1986 青年小镇，步行约 11 分钟。陕西面食小吃，肉夹馍、面食方向。","tags":["一人食"]},{"name":"猪仔强把子肉肉酱米线干挑面(云创小镇店)","dist":656,"cat":"快餐小吃","cats":["快餐小吃","面食"],"sub":"米线","area":"云创小镇","addr":"浙江省宁波市江北区孔浦街道风华路928弄商铺13号107号","tel":"","lat":29.9106400000281,"lng":121.6429990000335,"desc":"在云创 1986 青年小镇，步行约 11 分钟。米线、粉类为主，下课随便吃点很合适。","tags":["一人食"]},{"name":"板栗酥(云创店)","dist":657,"cat":"快餐小吃","cats":["快餐小吃"],"sub":"小吃快餐","area":"云创小镇","addr":"浙江省宁波市江北区风华路928弄F78号","tel":"","lat":29.91065900002909,"lng":121.6430270000269,"desc":"在云创 1986 青年小镇，步行约 11 分钟。餐饮小店，适合一个人快速解决一顿。","tags":["一人食"]},{"name":"沙县小吃(云创156店)","dist":659,"cat":"快餐小吃","cats":["快餐小吃"],"sub":"小吃快餐","area":"云创小镇","addr":"浙江省宁波市江北区孔浦街道风华路928弄云创1986青年小镇8号129-1156","tel":"","lat":29.91044000003232,"lng":121.6422950000292,"desc":"在云创 1986 青年小镇，步行约 11 分钟。餐饮小店，适合一个人快速解决一顿。","tags":["连锁","外卖","一人食"]},{"name":"CoCo都可(宁大1店)","dist":661,"cat":"奶茶","cats":["奶茶"],"sub":"茶饮","area":"云创小镇","addr":"浙江省宁波市江北区宁波大学风华路928弄云创1986青年国度","tel":"","lat":29.910739,"lng":121.643208,"desc":"在云创 1986 青年小镇，步行约 11 分钟。连锁奶茶，选择稳定，路过带一杯方便。","tags":["连锁","外卖"]},{"name":"十二时辰·大排档(云创小镇店)","dist":663,"cat":"快餐小吃","cats":["快餐小吃"],"sub":"小吃快餐","area":"云创小镇","addr":"浙江省宁波市江北区孔浦街道风华路928弄云创1986青年国度","tel":"","lat":29.91064200003289,"lng":121.6427650000321,"desc":"在云创 1986 青年小镇，步行约 11 分钟。云创里的大排档，适合晚上几个人点菜。","tags":["夜宵","一人食","聚餐"]},{"name":"慢番茄·山里鲜爆炒","dist":664,"cat":"中餐","cats":["中餐"],"sub":"中餐","area":"云创小镇","addr":"浙江省宁波市江北区风华路928弄云创1986青年小镇10栋","tel":"","lat":29.91064400002984,"lng":121.6427590000316,"desc":"在云创 1986 青年小镇，步行约 11 分钟。餐饮小店，人多一点更好点菜。","tags":["聚餐"]},{"name":"霸王茶姬(浙江宁波云创1986青年小镇店)","dist":664,"cat":"奶茶","cats":["奶茶"],"sub":"茶饮","area":"云创小镇","addr":"浙江省宁波市江北区孔浦街道风华路928弄云创1986青年小镇E101,E103","tel":"13291950036","lat":29.91082,"lng":121.643453,"desc":"在云创 1986 青年小镇，步行约 11 分钟。连锁茶饮，原叶鲜奶茶方向。","tags":["连锁","外卖"]},{"name":"甜心记西点(风华路店)","dist":666,"cat":"甜品","cats":["甜品"],"sub":"烘焙甜品","area":"云创小镇","addr":"浙江省宁波市江北区风华路928弄1986青年云创小镇G1-02","tel":"","lat":29.910785,"lng":121.643224,"desc":"在云创 1986 青年小镇，步行约 11 分钟。烘焙甜品，适合早餐、下午茶或饭后甜点。","tags":["外卖"]},{"name":"上海生煎(宁大店)","dist":672,"cat":"快餐小吃","cats":["快餐小吃","面食"],"sub":"小吃快餐","area":"庄市周边","addr":"浙江省宁波市江北区","tel":"","lat":29.91078200002644,"lng":121.6429820000276,"desc":"在学校周边的庄市一带，步行约 11 分钟。生煎包类小吃，底部焦脆，适合当早餐或加餐。","tags":["一人食"]},{"name":"汉库麻辣香锅(宁大云创店)","dist":672,"cat":"快餐小吃","cats":["快餐小吃"],"sub":"小吃快餐","area":"云创小镇","addr":"浙江省宁波市江北区孔浦街道风华路928弄云创1986青年小镇E115","tel":"15268428957","lat":29.91078800003211,"lng":121.6429900000283,"desc":"在云创 1986 青年小镇，步行约 11 分钟。麻辣香锅，自选食材按份炒，适合一两个人。","tags":["一人食"]},{"name":"周记老北京卤煮牛杂(宁大云创店)","dist":674,"cat":"中餐","cats":["中餐"],"sub":"卤味","area":"云创小镇","addr":"浙江省宁波市江北区孔浦街道云创小镇费戈达酒店附近","tel":"","lat":29.91094800002664,"lng":121.6436780000313,"desc":"在云创 1986 青年小镇，步行约 11 分钟。卤煮牛杂方向，重口味、分量足。","tags":["聚餐"]},{"name":"塔斯汀中国汉堡(云创青年小镇店)","dist":675,"cat":"快餐小吃","cats":["快餐小吃"],"sub":"汉堡","area":"云创小镇","addr":"浙江省宁波市江北区孔浦街道风华路928弄10号云创1986青年小镇10号楼1-2层137、138、230、231号商铺","tel":"15314533251","lat":29.910766,"lng":121.6428,"desc":"在云创 1986 青年小镇，步行约 11 分钟。汉堡快餐，下课随便吃点很合适。","tags":["连锁","外卖","一人食"]},{"name":"WEICAM(清真阿拉伯餐厅)","dist":679,"cat":"快餐小吃","cats":["快餐小吃","食堂"],"sub":"西餐","area":"云创小镇","addr":"浙江省宁波市江北区风华路928弄云创1986青年小镇6252","tel":"","lat":29.91054700003004,"lng":121.6420530000272,"desc":"在云创 1986 青年小镇，步行约 11 分钟。清真阿拉伯餐厅，适合想换口味或有清真饮食需求的时候。","tags":["清真","一人食"]},{"name":"津津咖喱旋风蛋包饭(云创小镇店)","dist":679,"cat":"快餐小吃","cats":["快餐小吃"],"sub":"小吃快餐","area":"云创小镇","addr":"浙江省宁波市江北区孔浦街道风华路928弄云创1986青年小镇E112津津咖喱","tel":"","lat":29.91100500002931,"lng":121.6436960000328,"desc":"在云创 1986 青年小镇，步行约 11 分钟。餐饮小店，赶时间时顺路打包很方便。","tags":["一人食"]},{"name":"土豆故事·砂锅土豆粉(宁大云创店)","dist":681,"cat":"快餐小吃","cats":["快餐小吃","面食"],"sub":"小吃快餐","area":"云创小镇","addr":"浙江省宁波市江北区风华路928弄云创1986青年小镇6号137/138_139-1","tel":"","lat":29.91053700002733,"lng":121.6419810000302,"desc":"在云创 1986 青年小镇，步行约 11 分钟。砂锅、焖面，下课随便吃点很合适。","tags":["一人食"]},{"name":"温州炒粉(宁大·云创集肆店)","dist":684,"cat":"快餐小吃","cats":["快餐小吃","面食"],"sub":"小吃快餐","area":"校内（东校区）","addr":"浙江省宁波市江北区孔浦街道宁波大学农贸商业街蓝庭商务宾馆","tel":"18968303308","lat":29.911074,"lng":121.643863,"desc":"在东校区校内，步行约 11 分钟。餐饮小店，下课随便吃点很合适。","tags":["一人食"]},{"name":"缙云烧饼(风华路店)","dist":684,"cat":"快餐小吃","cats":["快餐小吃","面食"],"sub":"小吃快餐","area":"宁大步行街","addr":"浙江省宁波市江北区孔浦街道宁大步行街B-24号","tel":"15168124173","lat":29.91105100003064,"lng":121.6437140000343,"desc":"在宁大步行街，步行约 11 分钟。缙云烧饼，梅干菜肉饼方向，路过可以来一个。","tags":["一人食"]},{"name":"冒小甜冒菜","dist":685,"cat":"中餐","cats":["中餐"],"sub":"川菜","area":"云创小镇","addr":"浙江省宁波市江北区孔浦街道云创1986青年小镇","tel":"","lat":29.91094500003256,"lng":121.6431330000267,"desc":"在云创 1986 青年小镇，步行约 11 分钟。冒菜小店，辣度和配菜可以自选。","tags":["聚餐"]},{"name":"钱大旺爆汁鸡腿(云创小镇店)","dist":685,"cat":"快餐小吃","cats":["快餐小吃"],"sub":"炸物","area":"云创小镇","addr":"浙江省宁波市江北区风华路928弄云创1986青年小镇12#127-1","tel":"","lat":29.91094500003256,"lng":121.6431330000267,"desc":"在云创 1986 青年小镇，步行约 11 分钟。炸物小吃，赶时间时顺路打包很方便。","tags":["一人食"]},{"name":"陈文鼎黑糖珍珠奶茶(陈文鼎(宁大云创店))","dist":687,"cat":"奶茶","cats":["奶茶"],"sub":"茶饮","area":"云创小镇","addr":"浙江省宁波市江北区风华路928弄云创1986小镇11幢130号","tel":"","lat":29.910946,"lng":121.643045,"desc":"在云创 1986 青年小镇，步行约 11 分钟。茶饮，饭后解腻或下午提神都合适。","tags":["外卖"]},{"name":"鸡老板宁波宁大店(宁波大学店)","dist":687,"cat":"快餐小吃","cats":["快餐小吃"],"sub":"小吃快餐","area":"云创小镇","addr":"浙江省宁波市江北区孔浦街道风华路928弄E118号小四川饭店后门正对面(刘文祥麻辣烫旁边)","tel":"13185748923","lat":29.911079,"lng":121.643749,"desc":"在云创 1986 青年小镇，步行约 11 分钟。餐饮小店，下课随便吃点很合适。","tags":["一人食"]},{"name":"大盘鸡冒烤鸭(宁大云创店)","dist":691,"cat":"中餐","cats":["中餐"],"sub":"新疆大盘鸡","area":"云创小镇","addr":"浙江省宁波市江北区孔浦街道风华路928弄云创1986青年小镇D1-19","tel":"","lat":29.91112300002833,"lng":121.6437720000301,"desc":"在云创 1986 青年小镇，步行约 12 分钟。新疆大盘鸡和冒烤鸭，适合分享。","tags":["聚餐"]},{"name":"时间与故事·芋作甜品(宁波大学店)","dist":691,"cat":"奶茶","cats":["奶茶"],"sub":"茶饮","area":"云创小镇","addr":"浙江省宁波市江北区孔浦街道风华路928弄1986云创青年小镇12幢121(袁记云饺斜对面)","tel":"","lat":29.910924,"lng":121.642826,"desc":"在云创 1986 青年小镇，步行约 12 分钟。烘焙甜品，饭后解腻或下午提神都合适。","tags":["外卖"]},{"name":"刘文祥麻辣烫(云创店)","dist":692,"cat":"快餐小吃","cats":["快餐小吃","火锅"],"sub":"麻辣烫","area":"云创小镇","addr":"浙江省宁波市江北区风华路928弄云创小镇E116-117","tel":"","lat":29.911133,"lng":121.643766,"desc":"在云创 1986 青年小镇，步行约 12 分钟。麻辣烫自选，适合一个人快速解决一顿。","tags":["一人食"]},{"name":"云梢雀·云南小锅米线(云创小镇店)","dist":693,"cat":"快餐小吃","cats":["快餐小吃","面食"],"sub":"米线","area":"云创小镇","addr":"浙江省宁波市江北区云创1986青年小镇11号122-123","tel":"","lat":29.910956,"lng":121.642894,"desc":"在云创 1986 青年小镇，步行约 12 分钟。米线、粉类为主，适合一个人快速解决一顿。","tags":["一人食"]},{"name":"云创小镇蒙米线","dist":696,"cat":"快餐小吃","cats":["快餐小吃","面食"],"sub":"米线","area":"云创小镇","addr":"浙江省宁波市江北区风华路928弄云创1986青年小镇C4-18","tel":"","lat":29.91109700003408,"lng":121.6433490000265,"desc":"在云创 1986 青年小镇，步行约 12 分钟。米线、粉类为主，下课随便吃点很合适。","tags":["一人食"]},{"name":"大福馄饨","dist":697,"cat":"快餐小吃","cats":["快餐小吃","面食"],"sub":"小吃快餐","area":"云创小镇","addr":"浙江省宁波市江北区风华路云创小镇","tel":"","lat":29.911205,"lng":121.643982,"desc":"在云创 1986 青年小镇，步行约 12 分钟。云创里的馄饨小店，简单一碗就能解决一顿。","tags":["一人食"]},{"name":"1米饭团","dist":699,"cat":"日韩","cats":["日韩"],"sub":"饭团","area":"云创小镇","addr":"浙江省宁波市江北区云创小镇","tel":"18736107374","lat":29.910995,"lng":121.642835,"desc":"在云创 1986 青年小镇，步行约 12 分钟。日式饭团小店，适合当早餐或轻食。","tags":["换口味"]},{"name":"忘勤桥排骨(浙江总店)","dist":705,"cat":"快餐小吃","cats":["快餐小吃"],"sub":"小吃快餐","area":"云创小镇","addr":"浙江省宁波市江北区孔浦街道风华路928弄云创1986青年小镇3号楼120号","tel":"","lat":29.91110200002692,"lng":121.6430010000337,"desc":"在云创 1986 青年小镇，步行约 12 分钟。餐饮小店，下课随便吃点很合适。","tags":["一人食"]},{"name":"袁记云饺(云创小镇店)","dist":706,"cat":"快餐小吃","cats":["快餐小吃","面食"],"sub":"小吃快餐","area":"云创小镇","addr":"浙江省宁波市江北区孔浦街道云创小镇3-121","tel":"13777223806","lat":29.911141,"lng":121.643158,"desc":"在云创 1986 青年小镇，步行约 12 分钟。云吞/饺子类，现包现煮，一人食友好。","tags":["连锁","外卖","一人食"]},{"name":"岭南快餐","dist":708,"cat":"快餐小吃","cats":["快餐小吃"],"sub":"小吃快餐","area":"云创小镇","addr":"浙江省宁波市江北区孔浦街道风华路928弄与风华路辅路交叉口东南160米","tel":"","lat":29.911088,"lng":121.642855,"desc":"在云创 1986 青年小镇，步行约 12 分钟。餐饮小店，下课随便吃点很合适。","tags":["一人食"]},{"name":"牛骨头面馆(云创店)","dist":708,"cat":"快餐小吃","cats":["快餐小吃","面食"],"sub":"面食","area":"云创小镇","addr":"浙江省宁波市江北区孔浦街道风华路928弄3幢125号","tel":"18758839886","lat":29.911185,"lng":121.643254,"desc":"在云创 1986 青年小镇，步行约 12 分钟。面食为主，下课随便吃点很合适。","tags":["一人食"]},{"name":"韩炉有料火锅鸡(宁大云创店)","dist":709,"cat":"火锅","cats":["火锅"],"sub":"火锅","area":"云创小镇","addr":"浙江省宁波市江北区风华路928弄云创小镇3#123号","tel":"","lat":29.911169,"lng":121.643155,"desc":"在云创 1986 青年小镇，步行约 12 分钟。火锅，天冷时来一锅很舒服。","tags":["聚餐"]},{"name":"赣川湘小炒","dist":712,"cat":"中餐","cats":["中餐"],"sub":"川菜","area":"云创小镇","addr":"浙江省宁波市江北区孔浦街道风华路928弄云创1986青年小镇D1-09","tel":"","lat":29.911326,"lng":121.643848,"desc":"在云创 1986 青年小镇，步行约 12 分钟。赣川湘口味小炒，偏辣、下饭。","tags":["聚餐"]},{"name":"川湘阁","dist":713,"cat":"中餐","cats":["中餐"],"sub":"川菜","area":"庄市周边","addr":"浙江省宁波市江北区孔浦街道农贸商业街A31-32号","tel":"13486037678","lat":29.911232,"lng":121.64326,"desc":"在学校周边的庄市一带，步行约 12 分钟。川湘口味，人多一点更好点菜。","tags":["聚餐"]},{"name":"土老帽东北菜(云创小镇店)","dist":714,"cat":"中餐","cats":["中餐"],"sub":"东北菜","area":"云创小镇","addr":"浙江省宁波市江北区孔浦街道风华路928弄云创青年小镇13号楼","tel":"","lat":29.911147,"lng":121.642859,"desc":"在云创 1986 青年小镇，步行约 12 分钟。东北菜馆，菜量通常比较实在。","tags":["聚餐"]},{"name":"草本汤(云创小镇店)","dist":714,"cat":"快餐小吃","cats":["快餐小吃"],"sub":"小吃快餐","area":"云创小镇","addr":"浙江省宁波市江北区孔浦街道风华路928路云创小镇","tel":"","lat":29.91122700003082,"lng":121.643192000027,"desc":"在云创 1986 青年小镇，步行约 12 分钟。餐饮小店，赶时间时顺路打包很方便。","tags":["一人食"]},{"name":"沐槿青瓦屋新派韩餐(宁大云创步行街店)","dist":715,"cat":"日韩","cats":["日韩"],"sub":"韩餐","area":"云创小镇","addr":"浙江省宁波市江北区孔浦街道镇宁西路1986云创青年小镇3幢127","tel":"15258332029","lat":29.91124900002943,"lng":121.6432490000273,"desc":"在云创 1986 青年小镇，步行约 12 分钟。韩餐，想换换口味时可以来。","tags":["换口味"]},{"name":"仙客来重庆鸡公煲","dist":717,"cat":"中餐","cats":["中餐"],"sub":"川菜","area":"云创小镇","addr":"浙江省宁波市江北区孔浦街道风华路928弄1986云创小镇2幢113/213","tel":"","lat":29.911091,"lng":121.642566,"desc":"在云创 1986 青年小镇，步行约 12 分钟。川菜，适合两三个人点菜。","tags":["聚餐"]},{"name":"三五筷伴市井冒菜(宁波大学云创小镇店)","dist":718,"cat":"快餐小吃","cats":["快餐小吃"],"sub":"小吃快餐","area":"云创小镇","addr":"浙江省宁波市江北区风华路928弄云创1986青年小镇C4-01(蜜雪冰城隔壁)","tel":"","lat":29.91118500002852,"lng":121.6428480000345,"desc":"在云创 1986 青年小镇，步行约 12 分钟。冒菜，赶时间时顺路打包很方便。","tags":["一人食"]},{"name":"广东烧鸭面","dist":719,"cat":"快餐小吃","cats":["快餐小吃","面食"],"sub":"烧腊","area":"庄市周边","addr":"浙江省宁波市江北区逸夫路与风华路交叉口西南方向236米左右","tel":"","lat":29.91109200003321,"lng":121.642492000032,"desc":"在学校周边的庄市一带，步行约 12 分钟。烧腊，赶时间时顺路打包很方便。","tags":["一人食"]},{"name":"裕禧拉面·蛋包饭(宁波大学店)","dist":719,"cat":"快餐小吃","cats":["快餐小吃","面食"],"sub":"面食","area":"云创小镇","addr":"浙江省宁波市江北区孔浦街道风华路928弄云创1986青年小镇2号111","tel":"","lat":29.911092,"lng":121.642502,"desc":"在云创 1986 青年小镇，步行约 12 分钟。面食为主，赶时间时顺路打包很方便。","tags":["一人食"]},{"name":"鲜好婆生烫牛肉米线(宁大云创店)","dist":719,"cat":"快餐小吃","cats":["快餐小吃","面食"],"sub":"米线","area":"云创小镇","addr":"浙江省宁波市江北区孔浦街道风华路928弄云创1986青年小镇2号110","tel":"","lat":29.911092,"lng":121.642511,"desc":"在云创 1986 青年小镇，步行约 12 分钟。米线、粉类为主，下课随便吃点很合适。","tags":["一人食"]},{"name":"黄焖鸡米饭","dist":720,"cat":"快餐小吃","cats":["快餐小吃"],"sub":"盖饭","area":"校内（东校区）","addr":"浙江省宁波市江北区东街里26号宁波商贸区A-19号楼","tel":"","lat":29.91113500002934,"lng":121.642624000034,"desc":"在东校区校内，步行约 12 分钟。盖饭、米饭快餐，下课随便吃点很合适。","tags":["一人食"]},{"name":"垚陕味陕西面馆(宁大东门店)","dist":722,"cat":"快餐小吃","cats":["快餐小吃","面食"],"sub":"面食","area":"校内（东校区）","addr":"浙江省宁波市江北区孔浦街道镇宁西路宁波大学东门商贸区1-C-34号","tel":"","lat":29.91111500003201,"lng":121.6424770000263,"desc":"在东校区校内，步行约 12 分钟。面食为主，赶时间时顺路打包很方便。","tags":["一人食"]},{"name":"成都冒菜(宁大店)","dist":723,"cat":"快餐小吃","cats":["快餐小吃"],"sub":"小吃快餐","area":"云创小镇","addr":"浙江省宁波市江北区孔浦街道风华路928弄2#106","tel":"","lat":29.91109400002892,"lng":121.642377000027,"desc":"在云创 1986 青年小镇，步行约 12 分钟。冒菜，适合一个人快速解决一顿。","tags":["一人食"]},{"name":"SUBWAY赛百味(宁波宁大云创小镇店)","dist":724,"cat":"快餐小吃","cats":["快餐小吃"],"sub":"小吃快餐","area":"云创小镇","addr":"浙江省宁波市江北区孔浦街道风华路928弄云创1986青年小镇5号101","tel":"","lat":29.91096500003289,"lng":121.6419870000307,"desc":"在云创 1986 青年小镇，步行约 12 分钟。餐饮小店，下课随便吃点很合适。","tags":["一人食"]},{"name":"PP+菠萝包","dist":727,"cat":"甜品","cats":["甜品"],"sub":"烘焙甜品","area":"云创小镇","addr":"浙江省宁波市江北区孔浦街道风华路928弄云创1986青年小镇F楼F68室","tel":"","lat":29.91115,"lng":121.642452,"desc":"在云创 1986 青年小镇，步行约 12 分钟。烘焙甜品，适合早餐、下午茶或饭后甜点。","tags":["外卖"]},{"name":"徐厨长砂锅土豆粉","dist":728,"cat":"快餐小吃","cats":["快餐小吃","面食"],"sub":"小吃快餐","area":"云创小镇","addr":"浙江省宁波市江北区云创1986青年小镇风华路928弄2号楼107","tel":"","lat":29.91109600003237,"lng":121.6422350000332,"desc":"在云创 1986 青年小镇，步行约 12 分钟。砂锅、焖面，赶时间时顺路打包很方便。","tags":["一人食"]},{"name":"沙县国际(宁大农贸店)","dist":731,"cat":"快餐小吃","cats":["快餐小吃"],"sub":"小吃快餐","area":"校内（东校区）","addr":"浙江省宁波市江北区孔浦街道宁波大学农贸城市学生公寓楼下11号铺","tel":"","lat":29.91142900003147,"lng":121.6434360000292,"desc":"在东校区校内，步行约 12 分钟。餐饮小店，赶时间时顺路打包很方便。","tags":["连锁","外卖","一人食"]},{"name":"好食间(宁大东学生社区店)","dist":732,"cat":"快餐小吃","cats":["快餐小吃"],"sub":"小吃快餐","area":"云创小镇","addr":"浙江省宁波市江北区孔浦街道云创青年小镇C4-10","tel":"","lat":29.91141000002943,"lng":121.6432900000351,"desc":"在云创 1986 青年小镇，步行约 12 分钟。餐饮小店，赶时间时顺路打包很方便。","tags":["一人食"]},{"name":"小成都藤椒鸡米饭(云创店)","dist":732,"cat":"快餐小吃","cats":["快餐小吃"],"sub":"盖饭","area":"云创小镇","addr":"浙江省宁波市江北区孔浦街道风华路818号云创青年小镇C4-08","tel":"","lat":29.91141100002801,"lng":121.6432900000351,"desc":"在云创 1986 青年小镇，步行约 12 分钟。盖饭、米饭快餐，适合一个人快速解决一顿。","tags":["一人食"]},{"name":"徽味馆(农贸店)","dist":732,"cat":"快餐小吃","cats":["快餐小吃"],"sub":"小吃快餐","area":"校内（东校区）","addr":"浙江省宁波市江北区孔浦街道宁波大学城市公寓商铺12号","tel":"","lat":29.91141100002801,"lng":121.6432900000351,"desc":"在东校区校内，步行约 12 分钟。餐饮小店，适合一个人快速解决一顿。","tags":["一人食"]},{"name":"落汤鱼·酸菜鱼·下饭菜(宁波宁大云创店)","dist":732,"cat":"快餐小吃","cats":["快餐小吃"],"sub":"现炒下饭菜","area":"云创小镇","addr":"浙江省宁波市江北区孔浦街道风华路928弄云创1986青年小镇F17","tel":"13957879811","lat":29.911132,"lng":121.642238,"desc":"在云创 1986 青年小镇，步行约 12 分钟。现炒下饭菜，适合一个人快速解决一顿。","tags":["一人食"]},{"name":"牛吃草牛肉面(宁波大学店)","dist":737,"cat":"快餐小吃","cats":["快餐小吃","面食"],"sub":"面食","area":"校内（东校区）","addr":"浙江省宁波市江北区宁波大学风华路宁东商贸区A-36","tel":"","lat":29.91143800003199,"lng":121.6431740000345,"desc":"在东校区校内，步行约 12 分钟。面食为主，下课随便吃点很合适。","tags":["一人食"]},{"name":"塔可星(宁大云创店)","dist":740,"cat":"快餐小吃","cats":["快餐小吃"],"sub":"小吃快餐","area":"云创小镇","addr":"浙江省宁波市江北区孔浦街道云创1986青年小镇","tel":"18989376783","lat":29.911435,"lng":121.643057,"desc":"在云创 1986 青年小镇，步行约 12 分钟。餐饮小店，适合一个人快速解决一顿。","tags":["一人食"]},{"name":"羊肉粉牛肉粉(宁大东学生社区店)","dist":740,"cat":"快餐小吃","cats":["快餐小吃","面食"],"sub":"小吃快餐","area":"云创小镇","addr":"浙江省宁波市江北区孔浦街道云创小镇C4-6","tel":"","lat":29.91149000003031,"lng":121.6432910000307,"desc":"在云创 1986 青年小镇，步行约 12 分钟。牛羊肉粉，赶时间时顺路打包很方便。","tags":["一人食"]},{"name":"北调儿铜炉鸡锅(宁大云创店)","dist":742,"cat":"火锅","cats":["火锅"],"sub":"火锅","area":"云创小镇","addr":"浙江省宁波市江北区孔浦街道风华路928弄云创1986青年小镇F35(宁大小吃街)","tel":"15968449152","lat":29.911398,"lng":121.6428,"desc":"在云创 1986 青年小镇，步行约 12 分钟。火锅，适合想吃辣、想热闹的时候。","tags":["聚餐"]},{"name":"潮萱花·潮汕牛肉火锅(云创1986店)","dist":745,"cat":"火锅","cats":["火锅"],"sub":"火锅","area":"云创小镇","addr":"浙江省宁波市江北区孔浦街道云创1986青年国度A-A04-A05","tel":"18784886499","lat":29.91152300002879,"lng":121.6432250000343,"desc":"在云创 1986 青年小镇，步行约 12 分钟。潮汕牛肉火锅，适合朋友聚餐，人均会比快餐高一些。","tags":["聚餐"]},{"name":"餐小福菌汤火锅鸡(宁大云创店)","dist":748,"cat":"火锅","cats":["火锅"],"sub":"火锅","area":"云创小镇","addr":"浙江省宁波市江北区孔浦街道风华路928弄云创1986青年小镇,商铺号C4-07-08","tel":"","lat":29.911556,"lng":121.643254,"desc":"在云创 1986 青年小镇，步行约 12 分钟。火锅，适合想吃辣、想热闹的时候。","tags":["聚餐"]},{"name":"榆林炸鸡腿","dist":751,"cat":"快餐小吃","cats":["快餐小吃"],"sub":"炸物","area":"云创小镇","addr":"浙江省宁波市江北区孔浦街道风华路928弄云创青年小镇c4-5","tel":"","lat":29.911589,"lng":121.643288,"desc":"在云创 1986 青年小镇，步行约 13 分钟。炸物小吃，下课随便吃点很合适。","tags":["一人食"]},{"name":"美美吃一碗馄饨","dist":753,"cat":"快餐小吃","cats":["快餐小吃","面食"],"sub":"小吃快餐","area":"云创小镇","addr":"浙江省宁波市江北区风华路928弄云创1986青年小镇f57-58","tel":"","lat":29.911448,"lng":121.642596,"desc":"在云创 1986 青年小镇，步行约 13 分钟。面点小吃，适合一个人快速解决一顿。","tags":["一人食"]},{"name":"Z记广东肠粉","dist":757,"cat":"快餐小吃","cats":["快餐小吃","面食"],"sub":"小吃快餐","area":"云创小镇","addr":"浙江省宁波市江北区孔浦街道风华路928弄F28号","tel":"","lat":29.91149000003031,"lng":121.6426230000294,"desc":"在云创 1986 青年小镇，步行约 13 分钟。餐饮小店，赶时间时顺路打包很方便。","tags":["一人食"]},{"name":"不可炸鸡BOOCUR CHICKEN(宁波大学店)","dist":757,"cat":"快餐小吃","cats":["快餐小吃"],"sub":"炸物","area":"云创小镇","addr":"浙江省宁波市江北区孔浦街道风华路928弄云创1986青年小镇F03","tel":"","lat":29.911525,"lng":121.642757,"desc":"在云创 1986 青年小镇，步行约 13 分钟。炸物小吃，赶时间时顺路打包很方便。","tags":["一人食"]},{"name":"汤火功夫麻辣烫","dist":764,"cat":"快餐小吃","cats":["快餐小吃","火锅"],"sub":"麻辣烫","area":"云创小镇","addr":"浙江省宁波市江北区孔浦街道风华路928弄云创1986青年小镇f33","tel":"","lat":29.911573,"lng":121.642686,"desc":"在云创 1986 青年小镇，步行约 13 分钟。麻辣烫自选，下课随便吃点很合适。","tags":["一人食"]},{"name":"正新鸡排(宁波大学云创小镇店)","dist":765,"cat":"快餐小吃","cats":["快餐小吃"],"sub":"炸物","area":"云创小镇","addr":"浙江省宁波市江北区孔浦街道风华路928弄1986青年云创小镇B幢B2-01","tel":"15058880482","lat":29.91168700003267,"lng":121.6431300000309,"desc":"在云创 1986 青年小镇，步行约 13 分钟。炸物小吃，下课随便吃点很合适。","tags":["连锁","外卖","一人食"]},{"name":"赵阗阗生烫牛肉米线(宁大云创店)","dist":765,"cat":"快餐小吃","cats":["快餐小吃","面食"],"sub":"米线","area":"云创小镇","addr":"浙江省宁波市江北区孔浦街道风华路928弄云创1986青年小镇1号楼137号","tel":"","lat":29.911363,"lng":121.641979,"desc":"在云创 1986 青年小镇，步行约 13 分钟。米线、粉类为主，适合一个人快速解决一顿。","tags":["一人食"]},{"name":"嘉心满满品质千层(云创店)","dist":770,"cat":"甜品","cats":["甜品"],"sub":"烘焙甜品","area":"云创小镇","addr":"浙江省宁波市江北区风华路928弄云创1986青年小镇C1-05/06","tel":"","lat":29.911781,"lng":121.643382,"desc":"在云创 1986 青年小镇，步行约 13 分钟。烘焙甜品，想吃点甜的时候可以来。","tags":["外卖"]},{"name":"飞叔生炸鸡架","dist":787,"cat":"快餐小吃","cats":["快餐小吃"],"sub":"炸物","area":"云创小镇","addr":"浙江省宁波市江北区风华路928弄云创1986青年小镇B座106号","tel":"","lat":29.91188,"lng":121.643104,"desc":"在云创 1986 青年小镇，步行约 13 分钟。炸物小吃，适合一个人快速解决一顿。","tags":["一人食"]},{"name":"南京灌汤包(云创1986青年小镇店)","dist":793,"cat":"快餐小吃","cats":["快餐小吃"],"sub":"小吃快餐","area":"校内（东校区）","addr":"浙江省宁波市江北区孔浦街道风华路宁波大学南门本部商贸区6号","tel":"","lat":29.91192100003212,"lng":121.6430350000275,"desc":"在东校区校内，步行约 13 分钟。餐饮小店，适合一个人快速解决一顿。","tags":["一人食"]},{"name":"重庆小面(云创小镇店)","dist":793,"cat":"快餐小吃","cats":["快餐小吃","面食"],"sub":"小吃快餐","area":"云创小镇","addr":"浙江省宁波市江北区孔浦街道风华路928弄云创1986青年小镇B1-103","tel":"","lat":29.91192700003145,"lng":121.6430310000272,"desc":"在云创 1986 青年小镇，步行约 13 分钟。重庆小面，适合一个人快速解决一顿。","tags":["一人食"]},{"name":"源麦甜·品质千层(江北店)","dist":795,"cat":"甜品","cats":["甜品"],"sub":"烘焙甜品","area":"云创小镇","addr":"浙江省宁波市江北区风华路928弄云创1986青年小镇132-2","tel":"","lat":29.911646,"lng":121.641968,"desc":"在云创 1986 青年小镇，步行约 13 分钟。烘焙甜品，适合早餐、下午茶或饭后甜点。","tags":["外卖"]},{"name":"巴比馒头(宁大·云创集肆店)","dist":802,"cat":"快餐小吃","cats":["快餐小吃"],"sub":"小吃快餐","area":"云创小镇","addr":"浙江省宁波市江北区孔浦街道风华路928弄1986青年云创小镇H幢H1-09","tel":"","lat":29.91196500002931,"lng":121.6428460000343,"desc":"在云创 1986 青年小镇，步行约 13 分钟。餐饮小店，适合一个人快速解决一顿。","tags":["一人食"]},{"name":"宁大小吃街","dist":804,"cat":"快餐小吃","cats":["快餐小吃"],"sub":"美食","area":"云创小镇","addr":"浙江省宁波市江北区风华路928弄云创1986青年小镇","tel":"","lat":29.91178,"lng":121.642099,"desc":"在云创 1986 青年小镇，步行约 13 分钟。餐饮小店，赶时间时顺路打包很方便。","tags":["一人食"]},{"name":"肯德基(宁波大学包玉书广场店)","dist":805,"cat":"快餐小吃","cats":["快餐小吃"],"sub":"小吃快餐","area":"校内（东校区）","addr":"浙江省宁波市江北区孔浦街道宁波大学东校区包玉书广场","tel":"","lat":29.905132,"lng":121.636648,"desc":"在东校区校内，步行约 13 分钟。餐饮小店，适合一个人快速解决一顿。","tags":["连锁","外卖","一人食"]},{"name":"嵊州小吃(宁大云创店)","dist":816,"cat":"快餐小吃","cats":["快餐小吃"],"sub":"小吃快餐","area":"云创小镇","addr":"浙江省宁波市江北区云创1986青年国度H楼H1-07","tel":"","lat":29.91216000002886,"lng":121.6431400000317,"desc":"在云创 1986 青年小镇，步行约 14 分钟。餐饮小店，下课随便吃点很合适。","tags":["一人食"]},{"name":"孙阿姨水饺(云创小镇店)","dist":817,"cat":"快餐小吃","cats":["快餐小吃","面食"],"sub":"小吃快餐","area":"云创小镇","addr":"浙江省宁波市江北区云创小镇H1-03","tel":"","lat":29.91207800002963,"lng":121.6427410000302,"desc":"在云创 1986 青年小镇，步行约 14 分钟。餐饮小店，赶时间时顺路打包很方便。","tags":["一人食"]},{"name":"巴尔郎鸡公煲","dist":819,"cat":"中餐","cats":["中餐"],"sub":"川菜","area":"云创小镇","addr":"浙江省宁波市江北区宁波大学风华路928弄云创1986青年国度","tel":"","lat":29.912108,"lng":121.64277,"desc":"在云创 1986 青年小镇，步行约 14 分钟。川菜，适合两三个人点菜。","tags":["聚餐"]},{"name":"Mega Burger汉堡研究所","dist":823,"cat":"快餐小吃","cats":["快餐小吃"],"sub":"汉堡","area":"云创小镇","addr":"浙江省宁波市江北区孔浦街道风华路928弄云创1986青年小镇F16铺","tel":"","lat":29.912045,"lng":121.642369,"desc":"在云创 1986 青年小镇，步行约 14 分钟。汉堡快餐，下课随便吃点很合适。","tags":["外卖","一人食"]},{"name":"常来烤吧(宁大云创小镇店)","dist":833,"cat":"烧烤","cats":["烧烤"],"sub":"烧烤","area":"云创小镇","addr":"浙江省宁波市江北区宁波大学云创小镇东街里","tel":"","lat":29.912263,"lng":121.642884,"desc":"在云创 1986 青年小镇，步行约 14 分钟。烧烤，适合和同学边聊边吃。","tags":["夜宵","聚餐"]},{"name":"黔小李地摊火锅(云创1986店)","dist":837,"cat":"火锅","cats":["火锅"],"sub":"火锅","area":"云创小镇","addr":"浙江省宁波市江北区风华路928弄云创小镇A楼A-B06","tel":"","lat":29.912323,"lng":121.64301,"desc":"在云创 1986 青年小镇，步行约 14 分钟。火锅，适合几个人一起吃。","tags":["聚餐"]},{"name":"鼎记馄饨","dist":837,"cat":"快餐小吃","cats":["快餐小吃","面食"],"sub":"小吃快餐","area":"云创小镇","addr":"浙江省宁波市江北区孔浦街道风华路928弄云创1986青年小镇A楼A-B03室","tel":"","lat":29.912305,"lng":121.642893,"desc":"在云创 1986 青年小镇，步行约 14 分钟。面点小吃，适合一个人快速解决一顿。","tags":["一人食"]},{"name":"麦尚香面馆","dist":839,"cat":"快餐小吃","cats":["快餐小吃","面食"],"sub":"面食","area":"云创小镇","addr":"浙江省宁波市江北区宁波大学风华路928弄云创1986青年国度","tel":"","lat":29.912262,"lng":121.642645,"desc":"在云创 1986 青年小镇，步行约 14 分钟。面食为主，适合一个人快速解决一顿。","tags":["一人食"]},{"name":"半勺糖甜品","dist":857,"cat":"甜品","cats":["甜品"],"sub":"烘焙甜品","area":"庄市周边","addr":"浙江省宁波市鄞州区高新区甬江大道3377号10-1","tel":"","lat":29.898436,"lng":121.649659,"desc":"在学校周边的庄市一带，步行约 14 分钟。烘焙甜品，想吃点甜的时候可以来。","tags":["外卖"]},{"name":"陕西面馆","dist":1079,"cat":"快餐小吃","cats":["快餐小吃","面食"],"sub":"面食","area":"富力广场 · 地铁站","addr":"浙江省宁波市镇海区庄市街道庄市大道8号(宁波大学地铁站A口步行300米)","tel":"","lat":29.912257,"lng":121.637567,"desc":"在富力广场、宁大地铁站一带，步行约 18 分钟。面食为主，赶时间时顺路打包很方便。","tags":["一人食"]},{"name":"千里香馄饨水饺(庄市大道店)","dist":1086,"cat":"快餐小吃","cats":["快餐小吃","面食"],"sub":"小吃快餐","area":"富力广场 · 地铁站","addr":"浙江省宁波市镇海区庄市街道庄市大道8号(宁波大学地铁站A口步行280米)","tel":"","lat":29.91224600003032,"lng":121.6374480000281,"desc":"在富力广场、宁大地铁站一带，步行约 18 分钟。面点小吃，赶时间时顺路打包很方便。","tags":["一人食"]},{"name":"新疆买买提烧烤店(庄市大道店)","dist":1133,"cat":"烧烤","cats":["烧烤"],"sub":"烧烤","area":"富力广场 · 地铁站","addr":"浙江省宁波市镇海区庄市街道庄市大道36号(宁波大学地铁站A口步行330米)","tel":"18906612545","lat":29.912702,"lng":121.63731,"desc":"在富力广场、宁大地铁站一带，步行约 19 分钟。烧烤，晚上来更有氛围，适合夜宵。","tags":["夜宵","聚餐"]},{"name":"芦氏早餐店(庄市大道店)","dist":1142,"cat":"快餐小吃","cats":["快餐小吃"],"sub":"早餐","area":"富力广场 · 地铁站","addr":"浙江省宁波市镇海区庄市大道36号(宁波大学地铁站A口步行340米)","tel":"","lat":29.91281200002895,"lng":121.6373040000341,"desc":"在富力广场、宁大地铁站一带，步行约 19 分钟。早餐，下课随便吃点很合适。","tags":["一人食"]},{"name":"牟记烤鱼川菜馆(庄市大道店)","dist":1162,"cat":"中餐","cats":["中餐"],"sub":"烤鱼","area":"富力广场 · 地铁站","addr":"浙江省宁波市镇海区庄市大道50号(宁波大学地铁站A口步行360米)","tel":"","lat":29.913032,"lng":121.637292,"desc":"在富力广场、宁大地铁站一带，步行约 19 分钟。烤鱼，人多一点更好点菜。","tags":["聚餐"]},{"name":"吉祥馄饨(宁波大学地铁站店)","dist":1165,"cat":"快餐小吃","cats":["快餐小吃","面食"],"sub":"小吃快餐","area":"校内（东校区）","addr":"浙江省宁波市江北区孔浦街道轨道交通2号线宁波大学站亿城荟商业中心14号商铺","tel":"","lat":29.911152,"lng":121.635215,"desc":"在东校区校内，步行约 19 分钟。面点小吃，适合一个人快速解决一顿。","tags":["一人食"]},{"name":"如意馄饨(宁波大学地铁站店)","dist":1165,"cat":"快餐小吃","cats":["快餐小吃","面食"],"sub":"小吃快餐","area":"校内（东校区）","addr":"浙江省宁波市江北区孔浦街道轨道交通2号线宁波大学站亿城荟商业中心15号商铺","tel":"","lat":29.91115200002707,"lng":121.6352210000281,"desc":"在东校区校内，步行约 19 分钟。面点小吃，赶时间时顺路打包很方便。","tags":["一人食"]},{"name":"春记面馆","dist":1167,"cat":"快餐小吃","cats":["快餐小吃","面食"],"sub":"面食","area":"富力广场 · 地铁站","addr":"浙江省宁波市镇海区庄市街道庄市大道悦士庭201号1-6","tel":"","lat":29.912486,"lng":121.63652,"desc":"在富力广场、宁大地铁站一带，步行约 19 分钟。面食为主，下课随便吃点很合适。","tags":["一人食"]},{"name":"樟荣·沙县手工小吃(庄市大道店)","dist":1176,"cat":"快餐小吃","cats":["快餐小吃"],"sub":"小吃快餐","area":"富力广场 · 地铁站","addr":"浙江省宁波市镇海区庄市街道富力院士廷","tel":"","lat":29.91319600002751,"lng":121.6372830000279,"desc":"在富力广场、宁大地铁站一带，步行约 20 分钟。餐饮小店，适合一个人快速解决一顿。","tags":["连锁","外卖","一人食"]},{"name":"真圆栥饭团(宁大地铁站店)","dist":1193,"cat":"快餐小吃","cats":["快餐小吃"],"sub":"饭团","area":"富力广场 · 地铁站","addr":"浙江省宁波市江北区孔浦街道风华路宁波大学地铁站033号商铺","tel":"","lat":29.91115600003159,"lng":121.6348610000342,"desc":"在富力广场、宁大地铁站一带，步行约 20 分钟。饭团，适合一个人快速解决一顿。","tags":["一人食"]},{"name":"包子叔叔(庄市大道店)","dist":1201,"cat":"快餐小吃","cats":["快餐小吃","面食"],"sub":"小吃快餐","area":"富力广场 · 地铁站","addr":"浙江省宁波市镇海区庄市大道66号(宁波大学地铁站A口步行410米)","tel":"","lat":29.91346500002873,"lng":121.6372610000351,"desc":"在富力广场、宁大地铁站一带，步行约 20 分钟。面点小吃，赶时间时顺路打包很方便。","tags":["一人食"]},{"name":"白鹭林餐厅(宁波大学科技服务大楼店)","dist":1206,"cat":"中餐","cats":["中餐","食堂"],"sub":"浙江菜","area":"富力广场 · 地铁站","addr":"浙江省宁波市江北区宁波大学科技产业园(宁波大学地铁站B口步行120米)","tel":"","lat":29.91090400003176,"lng":121.6345070000319,"desc":"在富力广场、宁大地铁站一带，步行约 20 分钟。浙江菜，人多一点更好点菜。","tags":["聚餐"]},{"name":"麦当劳(宁波富力广场店)","dist":1212,"cat":"快餐小吃","cats":["快餐小吃"],"sub":"小吃快餐","area":"富力广场 · 地铁站","addr":"浙江省宁波市镇海区庄市街道风华路777号富力广场一层L117号、二层L221号商铺","tel":"0574-83026596","lat":29.91235400003126,"lng":121.6357130000328,"desc":"在富力广场、宁大地铁站一带，步行约 20 分钟。餐饮小店，适合一个人快速解决一顿。","tags":["连锁","外卖","一人食"]},{"name":"三江源拉面(庄市大道店)","dist":1213,"cat":"快餐小吃","cats":["快餐小吃","面食"],"sub":"面食","area":"富力广场 · 地铁站","addr":"浙江省宁波市镇海区庄市街道庄市大道80号(宁波大学地铁站A口步行420米)","tel":"","lat":29.91360000003326,"lng":121.6372570000348,"desc":"在富力广场、宁大地铁站一带，步行约 20 分钟。面食为主，下课随便吃点很合适。","tags":["一人食"]},{"name":"叶三椒·鲜炒大牌档(宁大店)","dist":1214,"cat":"中餐","cats":["中餐"],"sub":"中餐","area":"富力广场 · 地铁站","addr":"浙江省宁波市江北区悦士庭190号1-1","tel":"","lat":29.91284600003292,"lng":121.6362480000276,"desc":"在富力广场、宁大地铁站一带，步行约 20 分钟。餐饮小店，适合两三个人点菜。","tags":["聚餐"]},{"name":"春莱·老挝咖啡·泰式奶茶(宁波江北区店)","dist":1216,"cat":"奶茶","cats":["奶茶"],"sub":"茶饮","area":"富力广场 · 地铁站","addr":"浙江省宁波市镇海区庄市大道院士廷113号","tel":"","lat":29.912853,"lng":121.636222,"desc":"在富力广场、宁大地铁站一带，步行约 20 分钟。茶饮，路过带一杯很方便。","tags":["外卖","咖啡"]},{"name":"大眼包子(宁波富力广场店)","dist":1223,"cat":"快餐小吃","cats":["快餐小吃","面食"],"sub":"小吃快餐","area":"富力广场 · 地铁站","addr":"浙江省宁波市镇海区庄市街道风华路777号富力广场一层L125(麦当劳外围隔壁)","tel":"","lat":29.91207600003034,"lng":121.6352900000293,"desc":"在富力广场、宁大地铁站一带，步行约 20 分钟。面点小吃，赶时间时顺路打包很方便。","tags":["一人食"]},{"name":"一勺食光","dist":1225,"cat":"快餐小吃","cats":["快餐小吃"],"sub":"小吃快餐","area":"富力广场 · 地铁站","addr":"浙江省宁波市镇海区风华路辅路悦士庭124号","tel":"","lat":29.91266800003319,"lng":121.6358700000323,"desc":"在富力广场、宁大地铁站一带，步行约 20 分钟。餐饮小店，下课随便吃点很合适。","tags":["一人食"]},{"name":"老知青东北菜(富力广场店)","dist":1233,"cat":"中餐","cats":["中餐"],"sub":"东北菜","area":"富力广场 · 地铁站","addr":"浙江省宁波市镇海区庄市街道富力广场4楼","tel":"","lat":29.912115,"lng":121.635191,"desc":"在富力广场、宁大地铁站一带，步行约 21 分钟。东北菜，人多一点更好点菜。","tags":["聚餐"]},{"name":"牛约堡-牛肉汉堡(宁波富力广场店)","dist":1249,"cat":"快餐小吃","cats":["快餐小吃"],"sub":"汉堡","area":"富力广场 · 地铁站","addr":"浙江省宁波市镇海区庄市街道风华路777号富力广场四楼L430-1号商铺","tel":"","lat":29.91212400003371,"lng":121.634979000035,"desc":"在富力广场、宁大地铁站一带，步行约 21 分钟。汉堡快餐，赶时间时顺路打包很方便。","tags":["外卖","一人食"]},{"name":"书亦烧仙草(宁波富力广场店)","dist":1257,"cat":"奶茶","cats":["奶茶"],"sub":"茶饮","area":"富力广场 · 地铁站","addr":"浙江省宁波市镇海区庄市街道风华路777号富力广场3层L314号","tel":"","lat":29.912183,"lng":121.63493,"desc":"在富力广场、宁大地铁站一带，步行约 21 分钟。茶饮，路过带一杯很方便。","tags":["外卖"]},{"name":"麒麟·鲜货烧烤(庄市大道店)","dist":1264,"cat":"烧烤","cats":["烧烤"],"sub":"烧烤","area":"庄市周边","addr":"浙江省宁波市镇海区庄市大道118号118 Station壹站F1层","tel":"","lat":29.914263,"lng":121.637394,"desc":"在学校周边的庄市一带，步行约 21 分钟。烧烤，晚上来更有氛围，适合夜宵。","tags":["夜宵","聚餐"]},{"name":"张四斤破火锅(庄市店宁波第34店)","dist":1297,"cat":"火锅","cats":["火锅"],"sub":"火锅","area":"庄市周边","addr":"浙江省宁波市镇海区庄市街道同心村庄市大道118号1-002号","tel":"","lat":29.914612,"lng":121.637379,"desc":"在学校周边的庄市一带，步行约 22 分钟。火锅，天冷时来一锅很舒服。","tags":["聚餐"]},{"name":"老东北特色铁锅炖(118广场店)","dist":1307,"cat":"中餐","cats":["中餐"],"sub":"铁锅炖","area":"庄市周边","addr":"浙江省宁波市镇海区庄市大道118驿站","tel":"","lat":29.914727,"lng":121.637378,"desc":"在学校周边的庄市一带，骑车约 7 分钟。铁锅炖，想正经吃一顿时可以来。","tags":["聚餐"]},{"name":"肯德基(镇海富力院士廷店)","dist":1315,"cat":"快餐小吃","cats":["快餐小吃"],"sub":"小吃快餐","area":"富力广场 · 地铁站","addr":"浙江省宁波市镇海区庄市街道悦士庭186号1-1","tel":"0574-63439916","lat":29.913431,"lng":121.635429,"desc":"在富力广场、宁大地铁站一带，骑车约 7 分钟。餐饮小店，适合一个人快速解决一顿。","tags":["连锁","外卖","一人食"]},{"name":"包子叔叔(民和家园店)","dist":1326,"cat":"快餐小吃","cats":["快餐小吃","面食"],"sub":"小吃快餐","area":"庄市周边","addr":"浙江省宁波市鄞州区梅墟街道民和家园东北门旁","tel":"","lat":29.8998750000285,"lng":121.6574230000317,"desc":"在学校周边的庄市一带，骑车约 7 分钟。面点小吃，赶时间时顺路打包很方便。","tags":["一人食"]},{"name":"巴比中华包点(宁大店)","dist":1332,"cat":"快餐小吃","cats":["快餐小吃"],"sub":"小吃快餐","area":"庄市周边","addr":"浙江省宁波市镇海区庄市大道117号(1-15-2)","tel":"","lat":29.91457900002917,"lng":121.6367010000337,"desc":"在学校周边的庄市一带，骑车约 8 分钟。餐饮小店，下课随便吃点很合适。","tags":["一人食"]},{"name":"嵊州小吃(庄市店)","dist":1335,"cat":"快餐小吃","cats":["快餐小吃"],"sub":"小吃快餐","area":"庄市周边","addr":"浙江省宁波市镇海区庄市街道庄市大道121号1-13","tel":"","lat":29.91461500003228,"lng":121.6367000000291,"desc":"在学校周边的庄市一带，骑车约 8 分钟。餐饮小店，适合一个人快速解决一顿。","tags":["一人食"]},{"name":"阜阳老姚早餐店","dist":1355,"cat":"快餐小吃","cats":["快餐小吃"],"sub":"早餐","area":"庄市周边","addr":"浙江省宁波市鄞州区梅墟街道红松路303号民和家园","tel":"","lat":29.897519000033,"lng":121.6561020000347,"desc":"在学校周边的庄市一带，骑车约 8 分钟。早餐，适合一个人快速解决一顿。","tags":["一人食"]},{"name":"淮南牛肉汤(云杉路店)","dist":1365,"cat":"快餐小吃","cats":["快餐小吃"],"sub":"小吃快餐","area":"庄市周边","addr":"浙江省宁波市鄞州区梅墟街道,云杉路246号","tel":"","lat":29.89945500003208,"lng":121.6576340000267,"desc":"在学校周边的庄市一带，骑车约 8 分钟。餐饮小店，适合一个人快速解决一顿。","tags":["一人食"]},{"name":"嵊州小吃(新梅路店)","dist":1374,"cat":"中餐","cats":["中餐"],"sub":"浙江菜","area":"庄市周边","addr":"浙江省宁波市鄞州区枫香路87号绿城·春月江澜东区","tel":"","lat":29.89276600002988,"lng":121.646999000032,"desc":"在学校周边的庄市一带，骑车约 8 分钟。浙江菜，想正经吃一顿时可以来。","tags":["聚餐"]},{"name":"大小厨子熟食(民和家园店)","dist":1383,"cat":"快餐小吃","cats":["快餐小吃"],"sub":"小吃快餐","area":"庄市周边","addr":"浙江省宁波市鄞州区云杉路234号民和家园","tel":"","lat":29.89768800002937,"lng":121.656600000031,"desc":"在学校周边的庄市一带，骑车约 8 分钟。餐饮小店，适合一个人快速解决一顿。","tags":["一人食"]},{"name":"朱记特色风味福建馄饨铺(民和家园店)","dist":1395,"cat":"快餐小吃","cats":["快餐小吃","面食"],"sub":"小吃快餐","area":"庄市周边","addr":"浙江省宁波市鄞州区民和家园351号","tel":"","lat":29.89798000003058,"lng":121.6569930000321,"desc":"在学校周边的庄市一带，骑车约 8 分钟。面点小吃，适合一个人快速解决一顿。","tags":["一人食"]},{"name":"福建千里香馄饨水饺(民和家园店)","dist":1410,"cat":"快餐小吃","cats":["快餐小吃","面食"],"sub":"小吃快餐","area":"庄市周边","addr":"浙江省宁波市鄞州区民和家园红松路363号","tel":"","lat":29.898052,"lng":121.657241,"desc":"在学校周边的庄市一带，骑车约 8 分钟。面点小吃，适合一个人快速解决一顿。","tags":["一人食"]},{"name":"匠伈早餐(天韵荟店)","dist":1451,"cat":"快餐小吃","cats":["快餐小吃"],"sub":"早餐","area":"庄市周边","addr":"浙江省宁波市鄞州区梅墟街道天韵荟47号","tel":"","lat":29.89771800003354,"lng":121.6574930000285,"desc":"在学校周边的庄市一带，骑车约 8 分钟。早餐，适合一个人快速解决一顿。","tags":["一人食"]},{"name":"川香木桶饭·重庆小面(梅墟店)","dist":1456,"cat":"快餐小吃","cats":["快餐小吃","面食"],"sub":"小吃快餐","area":"庄市周边","addr":"浙江省宁波市鄞州区梅墟街道民和家园东南门东100米","tel":"","lat":29.897771,"lng":121.657592,"desc":"在学校周边的庄市一带，骑车约 8 分钟。重庆小面，适合一个人快速解决一顿。","tags":["一人食"]},{"name":"胖子烧烤大排档","dist":1463,"cat":"烧烤","cats":["烧烤"],"sub":"烧烤","area":"庄市周边","addr":"浙江省宁波市鄞州区梅墟街道天韵荟48号","tel":"","lat":29.897601,"lng":121.65755,"desc":"在学校周边的庄市一带，骑车约 8 分钟。烧烤，晚上来更有氛围，适合夜宵。","tags":["夜宵","聚餐"]},{"name":"四顺喜洋洋面馆(毓秀庄园店)","dist":1465,"cat":"快餐小吃","cats":["快餐小吃","面食"],"sub":"面食","area":"庄市周边","addr":"浙江省宁波市镇海区庄市街道庄市大道175号","tel":"","lat":29.91596400003161,"lng":121.6365800000282,"desc":"在学校周边的庄市一带，骑车约 8 分钟。面食为主，适合一个人快速解决一顿。","tags":["一人食"]},{"name":"沙县小吃(天韵荟店)","dist":1468,"cat":"快餐小吃","cats":["快餐小吃"],"sub":"小吃快餐","area":"庄市周边","addr":"浙江省宁波市鄞州区天韵荟46号","tel":"","lat":29.89754700003067,"lng":121.6575760000309,"desc":"在学校周边的庄市一带，骑车约 8 分钟。餐饮小店，赶时间时顺路打包很方便。","tags":["连锁","外卖","一人食"]},{"name":"淮南牛肉汤(天韵荟店)","dist":1479,"cat":"快餐小吃","cats":["快餐小吃"],"sub":"小吃快餐","area":"庄市周边","addr":"浙江省宁波市鄞州区梅墟街道云杉路梅沁园-1区西侧约70米天韵荟","tel":"","lat":29.89803000002871,"lng":121.6580690000312,"desc":"在学校周边的庄市一带，骑车约 8 分钟。餐饮小店，下课随便吃点很合适。","tags":["一人食"]},{"name":"大姐烧烤龙虾大排档","dist":1482,"cat":"烧烤","cats":["烧烤"],"sub":"烧烤","area":"庄市周边","addr":"浙江省宁波市鄞州区云杉路天韵荟69号","tel":"","lat":29.898074,"lng":121.658137,"desc":"在学校周边的庄市一带，骑车约 8 分钟。烧烤，适合和同学边聊边吃。","tags":["夜宵","聚餐"]},{"name":"肯德基(车速取窗口)","dist":1615,"cat":"快餐小吃","cats":["快餐小吃"],"sub":"小吃快餐","area":"宁大步行街","addr":"浙江省宁波市鄞州区高新区江南路2000号1-219、2-261一层","tel":"","lat":29.8927080000283,"lng":121.6539300000348,"desc":"在宁大步行街，骑车约 9 分钟。餐饮小店，下课随便吃点很合适。","tags":["连锁","外卖","一人食"]},{"name":"福建千里香馄饨铺","dist":1626,"cat":"快餐小吃","cats":["快餐小吃","面食"],"sub":"小吃快餐","area":"宁大步行街","addr":"浙江省宁波市镇海区庄市街道毓秀路351号宁鹭苑","tel":"","lat":29.916158,"lng":121.634095,"desc":"在宁大步行街，骑车约 9 分钟。面点小吃，赶时间时顺路打包很方便。","tags":["一人食"]},{"name":"馋兜兜新疆炒米粉(高新店)","dist":1669,"cat":"快餐小吃","cats":["快餐小吃","面食"],"sub":"米线","area":"宁大步行街","addr":"浙江省宁波市鄞州区聚贤街道聚贤路59号","tel":"","lat":29.89306300003202,"lng":121.634502000027,"desc":"在宁大步行街，骑车约 9 分钟。米线、粉类为主，下课随便吃点很合适。","tags":["一人食"]},{"name":"周记煎饺","dist":1670,"cat":"快餐小吃","cats":["快餐小吃","面食"],"sub":"小吃快餐","area":"宁大步行街","addr":"浙江省宁波市镇海区庄市街道永旺路德馨家园东侧约70米","tel":"","lat":29.91868,"lng":121.652162,"desc":"在宁大步行街，骑车约 9 分钟。餐饮小店，赶时间时顺路打包很方便。","tags":["一人食"]},{"name":"王师傅牛骨头牛杂面","dist":1680,"cat":"快餐小吃","cats":["快餐小吃","面食"],"sub":"小吃快餐","area":"外夏村 / 甬江村","addr":"浙江省宁波市镇海区勤勇村朱家桥60号","tel":"","lat":29.91878500003412,"lng":121.6521250000337,"desc":"在学校西侧的外夏村、甬江村一带，骑车约 9 分钟。餐饮小店，赶时间时顺路打包很方便。","tags":["一人食"]},{"name":"川人川菜馆","dist":1684,"cat":"中餐","cats":["中餐"],"sub":"川菜","area":"宁大步行街","addr":"浙江省宁波市北仑区小港街道新模村墓孝陈10号-1","tel":"","lat":29.906151,"lng":121.662419,"desc":"在宁大步行街，骑车约 10 分钟。川湘口味，适合两三个人点菜。","tags":["聚餐"]},{"name":"老珠家牛肉馆","dist":1706,"cat":"中餐","cats":["中餐"],"sub":"山西菜","area":"宁大步行街","addr":"浙江省宁波市鄞州区聚贤街道聚贤路71号","tel":"","lat":29.89269200002918,"lng":121.634442000031,"desc":"在宁大步行街，骑车约 10 分钟。山西菜，人多一点更好点菜。","tags":["聚餐"]},{"name":"张亮麻辣烫(宁波梅墟店)","dist":1708,"cat":"快餐小吃","cats":["快餐小吃","火锅"],"sub":"麻辣烫","area":"宁大步行街","addr":"浙江省宁波市鄞州区梅墟街道蓝庭销售中心梅墟路453号","tel":"","lat":29.893009,"lng":121.656067,"desc":"在宁大步行街，骑车约 10 分钟。连锁麻辣烫，自选菜品，口味稳定。","tags":["连锁","外卖","一人食"]},{"name":"千里香水饺馄饨王","dist":1709,"cat":"快餐小吃","cats":["快餐小吃","面食"],"sub":"小吃快餐","area":"宁大步行街","addr":"浙江省宁波市北仑区小港街道谢墅幼儿园向西南71米","tel":"","lat":29.906261,"lng":121.662671,"desc":"在宁大步行街，骑车约 10 分钟。面点小吃，适合一个人快速解决一顿。","tags":["一人食"]},{"name":"包子叔叔精做鲜包(勤勇菜场店)","dist":1710,"cat":"快餐小吃","cats":["快餐小吃","面食"],"sub":"小吃快餐","area":"外夏村 / 甬江村","addr":"浙江省宁波市镇海区庄市街道勤勇菜市场十号","tel":"","lat":29.91921400003088,"lng":121.6517590000304,"desc":"在学校西侧的外夏村、甬江村一带，骑车约 10 分钟。面点小吃，适合一个人快速解决一顿。","tags":["一人食"]},{"name":"辣妹子川菜馆","dist":1712,"cat":"中餐","cats":["中餐"],"sub":"川菜","area":"宁大步行街","addr":"浙江省宁波市北仑区小港街道墓孝陈2号4幢1号一层-4(承诺申报)","tel":"","lat":29.9061680000312,"lng":121.6627080000331,"desc":"在宁大步行街，骑车约 10 分钟。川湘口味，人多一点更好点菜。","tags":["聚餐"]},{"name":"老娘舅(江南路金沙奥莱公园店)","dist":1717,"cat":"快餐小吃","cats":["快餐小吃"],"sub":"小吃快餐","area":"宁大步行街","addr":"浙江省宁波市鄞州区梅墟街道江南路2000号1-1671-168","tel":"","lat":29.89249600002815,"lng":121.655459000031,"desc":"在宁大步行街，骑车约 10 分钟。餐饮小店，下课随便吃点很合适。","tags":["一人食"]},{"name":"沙县小吃(宁大步行街店)","dist":1728,"cat":"快餐小吃","cats":["快餐小吃"],"sub":"小吃快餐","area":"宁大步行街","addr":"浙江省宁波市镇海区庄市街道宁大步行街34-11号","tel":"","lat":29.91668900003397,"lng":121.6331860000349,"desc":"在宁大步行街，骑车约 10 分钟。餐饮小店，适合一个人快速解决一顿。","tags":["连锁","外卖","一人食"]},{"name":"东北麻辣烫","dist":1731,"cat":"快餐小吃","cats":["快餐小吃","火锅"],"sub":"麻辣烫","area":"宁大步行街","addr":"浙江省宁波市鄞州区聚贤街道翔海路A1号楼附近","tel":"","lat":29.900037,"lng":121.627978,"desc":"在宁大步行街，骑车约 10 分钟。麻辣烫自选，适合一个人快速解决一顿。","tags":["一人食"]},{"name":"千里香馄饨面馆(勤勇店)","dist":1746,"cat":"快餐小吃","cats":["快餐小吃","面食"],"sub":"面食","area":"外夏村 / 甬江村","addr":"浙江省宁波市镇海区庄市街道勤勇村朱家桥197号菜场对面","tel":"","lat":29.919497,"lng":121.651962,"desc":"在学校西侧的外夏村、甬江村一带，骑车约 10 分钟。面食为主，适合一个人快速解决一顿。","tags":["一人食"]},{"name":"放心早餐鸡蛋饼","dist":1747,"cat":"快餐小吃","cats":["快餐小吃","面食"],"sub":"早餐","area":"宁大步行街","addr":"浙江省宁波市北仑区新模村村委会西北侧220米","tel":"","lat":29.90634100003138,"lng":121.6630620000265,"desc":"在宁大步行街，骑车约 10 分钟。饼类小吃，适合一个人快速解决一顿。","tags":["一人食"]},{"name":"兰州拉面(梅墟路店)","dist":1760,"cat":"快餐小吃","cats":["快餐小吃","面食"],"sub":"面食","area":"宁大步行街","addr":"浙江省宁波市鄞州区梅墟街道高新区梅墟路469号075幢1-5","tel":"","lat":29.89253200002911,"lng":121.6562400000282,"desc":"在宁大步行街，骑车约 10 分钟。面食为主，赶时间时顺路打包很方便。","tags":["一人食"]},{"name":"古茗(宁大步行街店)","dist":1767,"cat":"奶茶","cats":["奶茶"],"sub":"茶饮","area":"宁大步行街","addr":"浙江省宁波市镇海区庄市街道宁大步行街2幢1-6,2-4室","tel":"18815288855","lat":29.916783,"lng":121.632705,"desc":"在宁大步行街，骑车约 10 分钟。连锁茶饮，性价比高。","tags":["连锁","外卖"]},{"name":"韩国脆皮年糕","dist":1770,"cat":"快餐小吃","cats":["快餐小吃"],"sub":"韩餐","area":"宁大步行街","addr":"浙江省宁波市镇海区庄市街道毓秀路宁大步行街1栋-2号","tel":"","lat":29.916874,"lng":121.632777,"desc":"在宁大步行街，骑车约 10 分钟。韩餐，赶时间时顺路打包很方便。","tags":["一人食"]},{"name":"江南糕点(宁大步行街店)","dist":1774,"cat":"快餐小吃","cats":["快餐小吃"],"sub":"小吃快餐","area":"校内（东校区）","addr":"浙江省宁波市镇海区庄市街道宁波大学北区学生公寓南门东150米","tel":"","lat":29.916864,"lng":121.6327,"desc":"在东校区校内，骑车约 10 分钟。餐饮小店，适合一个人快速解决一顿。","tags":["一人食"]},{"name":"果缤纷鲜果捞(宁大步行街店)","dist":1778,"cat":"甜品","cats":["甜品"],"sub":"烘焙甜品","area":"宁大步行街","addr":"浙江省宁波市镇海区庄市街道毓秀路宁波大学北校区步行街1幢1楼1-5号","tel":"13777212761","lat":29.916973,"lng":121.63277,"desc":"在宁大步行街，骑车约 10 分钟。烘焙甜品，适合早餐、下午茶或饭后甜点。","tags":["外卖"]},{"name":"肯德基(宁波梅墟金沙店)","dist":1778,"cat":"快餐小吃","cats":["快餐小吃"],"sub":"小吃快餐","area":"宁大步行街","addr":"浙江省宁波市鄞州区梅墟街道江南路2000号1-219、2-261一层","tel":"","lat":29.891869,"lng":121.655534,"desc":"在宁大步行街，骑车约 10 分钟。餐饮小店，下课随便吃点很合适。","tags":["连锁","外卖","一人食"]},{"name":"朱家小馆羊杂面(宁大步行街店)","dist":1779,"cat":"快餐小吃","cats":["快餐小吃","面食"],"sub":"面食","area":"宁大步行街","addr":"浙江省宁波市镇海区庄市街道宁大步行街2幢11号","tel":"13306602925","lat":29.916926,"lng":121.632696,"desc":"在宁大步行街，骑车约 10 分钟。面食为主，下课随便吃点很合适。","tags":["一人食"]},{"name":"鸡柳大人(宁大店)","dist":1786,"cat":"快餐小吃","cats":["快餐小吃"],"sub":"小吃快餐","area":"宁大步行街","addr":"浙江省宁波市镇海区庄市街道毓秀路宁大步行街","tel":"18967865622","lat":29.917005,"lng":121.632691,"desc":"在宁大步行街，骑车约 10 分钟。餐饮小店，下课随便吃点很合适。","tags":["一人食"]},{"name":"藤椒鸡米饭(宁大步行街店)","dist":1787,"cat":"快餐小吃","cats":["快餐小吃"],"sub":"盖饭","area":"宁大步行街","addr":"浙江省宁波市镇海区庄市街道宁大步行街2幢11号","tel":"13306602925","lat":29.917015,"lng":121.63269,"desc":"在宁大步行街，骑车约 10 分钟。盖饭、米饭快餐，适合一个人快速解决一顿。","tags":["一人食"]},{"name":"蜜蜜鸡腿(宁大步行街店)","dist":1789,"cat":"快餐小吃","cats":["快餐小吃"],"sub":"炸物","area":"宁大步行街","addr":"浙江省宁波市镇海区庄市街道毓秀路488号1幢1-2室","tel":"13022660987","lat":29.917095,"lng":121.632763,"desc":"在宁大步行街，骑车约 10 分钟。炸物小吃，适合一个人快速解决一顿。","tags":["一人食"]},{"name":"扬州特色小吃(宁大步行街店)","dist":1791,"cat":"快餐小吃","cats":["快餐小吃"],"sub":"小吃快餐","area":"宁大步行街","addr":"浙江省宁波市镇海区庄市街道毓秀路宁大步行街","tel":"","lat":29.917115,"lng":121.632762,"desc":"在宁大步行街，骑车约 10 分钟。餐饮小店，赶时间时顺路打包很方便。","tags":["一人食"]},{"name":"嵊州美食(聚贤路店)","dist":1794,"cat":"快餐小吃","cats":["快餐小吃"],"sub":"小吃快餐","area":"宁大步行街","addr":"浙江省宁波市鄞州区聚贤路123号","tel":"","lat":29.89185400003157,"lng":121.6342160000303,"desc":"在宁大步行街，骑车约 10 分钟。餐饮小店，适合一个人快速解决一顿。","tags":["一人食"]},{"name":"1点点(宁大步行街店)","dist":1796,"cat":"奶茶","cats":["奶茶"],"sub":"茶饮","area":"宁大步行街","addr":"浙江省宁波市镇海区庄市街道毓秀路宁大步行街1幢1楼1-14","tel":"18042084903;0574-86683205","lat":29.917179,"lng":121.632758,"desc":"在宁大步行街，骑车约 10 分钟。连锁奶茶，经典口味稳定。","tags":["连锁","外卖"]},{"name":"正新鸡排(宁大步行街店)","dist":1796,"cat":"快餐小吃","cats":["快餐小吃"],"sub":"炸物","area":"宁大步行街","addr":"浙江省宁波市镇海区庄市街道宁大步行街28号","tel":"15658096525","lat":29.917177,"lng":121.632758,"desc":"在宁大步行街，骑车约 10 分钟。炸物小吃，下课随便吃点很合适。","tags":["连锁","外卖","一人食"]},{"name":"相遇油条包麻糍宁波宁大步行街店","dist":1796,"cat":"快餐小吃","cats":["快餐小吃"],"sub":"小吃快餐","area":"宁大步行街","addr":"浙江省宁波市镇海区庄市街道宁大步行街1幢1-15室","tel":"","lat":29.917181,"lng":121.632757,"desc":"在宁大步行街，骑车约 10 分钟。餐饮小店，适合一个人快速解决一顿。","tags":["一人食"]},{"name":"蒸的好吃","dist":1797,"cat":"快餐小吃","cats":["快餐小吃"],"sub":"小吃快餐","area":"宁大步行街","addr":"浙江省宁波市镇海区庄市街道毓秀路宁大步行街","tel":"","lat":29.917183,"lng":121.632757,"desc":"在宁大步行街，骑车约 10 分钟。餐饮小店，赶时间时顺路打包很方便。","tags":["一人食"]},{"name":"百香林西点(宁大步行街店)","dist":1799,"cat":"甜品","cats":["甜品"],"sub":"烘焙甜品","area":"宁大步行街","addr":"浙江省宁波市镇海区","tel":"15638082246","lat":29.917157,"lng":121.632682,"desc":"在宁大步行街，骑车约 10 分钟。烘焙甜品，适合早餐、下午茶或饭后甜点。","tags":["外卖"]},{"name":"早餐","dist":1807,"cat":"快餐小吃","cats":["快餐小吃"],"sub":"早餐","area":"宁大步行街","addr":"浙江省宁波市镇海区朱家路与邵氏康乐园路交叉口东北方向138米左右","tel":"","lat":29.92009300003206,"lng":121.6519390000273,"desc":"在宁大步行街，骑车约 10 分钟。早餐，下课随便吃点很合适。","tags":["一人食"]},{"name":"柳螺号柳州螺蛳粉(宁大步行街店)","dist":1807,"cat":"快餐小吃","cats":["快餐小吃","面食"],"sub":"螺蛳粉","area":"宁大步行街","addr":"浙江省宁波市镇海区庄市街道宁大步行街2-11号","tel":"","lat":29.917246,"lng":121.632676,"desc":"在宁大步行街，骑车约 10 分钟。主打螺蛳粉，下课随便吃点很合适。","tags":["一人食"]},{"name":"衢州曾氏辣哭饼(宁波总店)","dist":1809,"cat":"快餐小吃","cats":["快餐小吃","面食"],"sub":"小吃快餐","area":"宁大步行街","addr":"浙江省宁波市镇海区庄市街道毓秀路宁大步行街2幢1-14号","tel":"","lat":29.917266,"lng":121.632675,"desc":"在宁大步行街，骑车约 10 分钟。宁大步行街的老牌饼店，辣味小吃，旁边就是花甲粉丝。","tags":["攻略推荐","一人食"]},{"name":"扬州小吃(聚贤路店)","dist":1817,"cat":"快餐小吃","cats":["快餐小吃"],"sub":"小吃快餐","area":"宁大步行街","addr":"浙江省宁波市鄞州区聚贤街道聚贤路129号(蓝湾小区旁)","tel":"","lat":29.89163300003199,"lng":121.6341530000295,"desc":"在宁大步行街，骑车约 10 分钟。餐饮小店，赶时间时顺路打包很方便。","tags":["一人食"]},{"name":"程师傅枣核糕","dist":1817,"cat":"甜品","cats":["甜品"],"sub":"烘焙甜品","area":"宁大步行街","addr":"浙江省宁波市镇海区庄市街道毓秀路宁大步行街","tel":"","lat":29.917293,"lng":121.632586,"desc":"在宁大步行街，骑车约 10 分钟。烘焙甜品，想吃点甜的时候可以来。","tags":["外卖"]},{"name":"芋圆方舟(宁大步行街店)","dist":1822,"cat":"奶茶","cats":["奶茶"],"sub":"茶饮","area":"宁大步行街","addr":"浙江省宁波市镇海区宁大步行街2-314号","tel":"13867840329","lat":29.917457,"lng":121.632727,"desc":"在宁大步行街，骑车约 10 分钟。茶饮，饭后解腻或下午提神都合适。","tags":["外卖"]},{"name":"霸王茶姬(宁波大学步行街店)","dist":1822,"cat":"奶茶","cats":["奶茶"],"sub":"茶饮","area":"宁大步行街","addr":"浙江省宁波市镇海区庄市街道中官西路宁波大学北校区步行街3幢1层1-2、2-1、2-2号商铺","tel":"18042066586","lat":29.917457,"lng":121.632727,"desc":"在宁大步行街，骑车约 10 分钟。连锁茶饮，原叶鲜奶茶方向。","tags":["连锁","外卖"]},{"name":"喜仕屋·牛丼咖喱(宁大步行街店)","dist":1823,"cat":"快餐小吃","cats":["快餐小吃"],"sub":"小吃快餐","area":"宁大步行街","addr":"浙江省宁波市镇海区庄市街道宁大步行街3幢42号","tel":"13777090201","lat":29.917477,"lng":121.632725,"desc":"在宁大步行街，骑车约 10 分钟。餐饮小店，适合一个人快速解决一顿。","tags":["一人食"]},{"name":"玲珑干锅(宁大店)","dist":1825,"cat":"快餐小吃","cats":["快餐小吃"],"sub":"小吃快餐","area":"宁大步行街","addr":"浙江省宁波市镇海区庄市街道宁大步行街4栋1-7","tel":"18248852956","lat":29.917441,"lng":121.632656,"desc":"在宁大步行街，骑车约 10 分钟。餐饮小店，赶时间时顺路打包很方便。","tags":["一人食"]},{"name":"啫小犟广州啫啫煲(宁大步行街店)","dist":1827,"cat":"中餐","cats":["中餐"],"sub":"粤菜","area":"宁大步行街","addr":"浙江省宁波市镇海区庄市街道宁大步行街4幢1-9室","tel":"15085746302","lat":29.91747,"lng":121.632654,"desc":"在宁大步行街，骑车约 10 分钟。粤菜，适合两三个人点菜。","tags":["聚餐"]},{"name":"沙县小吃","dist":1829,"cat":"快餐小吃","cats":["快餐小吃"],"sub":"小吃快餐","area":"宁大步行街","addr":"浙江省宁波市鄞州区智慧园二期99号9号楼1-3","tel":"","lat":29.90013800003389,"lng":121.6268700000336,"desc":"在宁大步行街，骑车约 10 分钟。餐饮小店，赶时间时顺路打包很方便。","tags":["连锁","外卖","一人食"]},{"name":"毛哥炸串(宁大步行街店)","dist":1830,"cat":"快餐小吃","cats":["快餐小吃"],"sub":"小吃快餐","area":"宁大步行街","addr":"浙江省宁波市镇海区庄市街道宁波大学北区宁大步行街","tel":"","lat":29.91750100003187,"lng":121.6326500000265,"desc":"在宁大步行街，骑车约 10 分钟。炸串，赶时间时顺路打包很方便。","tags":["夜宵","一人食"]},{"name":"烤全羊(宁大步行街店)","dist":1834,"cat":"烧烤","cats":["烧烤"],"sub":"烧烤","area":"校内（东校区）","addr":"浙江省宁波市镇海区庄市街道宁波大学北区学生二村旁","tel":"","lat":29.917599,"lng":121.632716,"desc":"在东校区校内，骑车约 10 分钟。烧烤，适合和同学边聊边吃。","tags":["夜宵","聚餐"]},{"name":"芋儿鸡烤鱼(宁大步行街店)","dist":1835,"cat":"快餐小吃","cats":["快餐小吃"],"sub":"烤鱼","area":"宁大步行街","addr":"浙江省宁波市镇海区庄市街道中官西路宁大步行街3幢1-8号","tel":"","lat":29.917607,"lng":121.632716,"desc":"在宁大步行街，骑车约 10 分钟。烤鱼，赶时间时顺路打包很方便。","tags":["一人食","聚餐"]},{"name":"铭町上自选寿司(宁波店)","dist":1837,"cat":"日韩","cats":["日韩"],"sub":"寿司","area":"宁大步行街","addr":"浙江省宁波市镇海区庄市街道宁波大学北区步行街3幢1-7","tel":"18555233888","lat":29.917627,"lng":121.632714,"desc":"在宁大步行街，骑车约 10 分钟。寿司，想换换口味时可以来。","tags":["换口味"]},{"name":"优味良卤(宁大步行街店)","dist":1839,"cat":"快餐小吃","cats":["快餐小吃"],"sub":"小吃快餐","area":"宁大步行街","addr":"浙江省宁波市镇海区庄市街道宁大步行街3幢1-10号","tel":"13586680297","lat":29.917647,"lng":121.632713,"desc":"在宁大步行街，骑车约 10 分钟。餐饮小店，下课随便吃点很合适。","tags":["一人食"]},{"name":"蜜雪冰城步行街店","dist":1840,"cat":"奶茶","cats":["奶茶"],"sub":"茶饮","area":"宁大步行街","addr":"浙江省宁波市镇海区庄市街道毓秀路宁大步行街2-13号","tel":"13393908538;18240705839","lat":29.917606,"lng":121.63264,"desc":"在宁大步行街，骑车约 10 分钟。平价茶饮，冰淇淋和柠檬水是常点的选择。","tags":["连锁","外卖"]},{"name":"霸气鸭丫(宁大步行街店)","dist":1841,"cat":"快餐小吃","cats":["快餐小吃"],"sub":"小吃快餐","area":"宁大步行街","addr":"浙江省宁波市镇海区庄市街道宁大步行街学府东苑西北侧约80米","tel":"","lat":29.917677,"lng":121.632711,"desc":"在宁大步行街，骑车约 10 分钟。餐饮小店，赶时间时顺路打包很方便。","tags":["一人食"]},{"name":"阜阳早餐店","dist":1846,"cat":"快餐小吃","cats":["快餐小吃"],"sub":"早餐","area":"宁大步行街","addr":"浙江省宁波市北仑区墓孝陈与平安桥交叉口东北方向181米左右","tel":"","lat":29.90677600002933,"lng":121.6640390000309,"desc":"在宁大步行街，骑车约 10 分钟。早餐，赶时间时顺路打包很方便。","tags":["一人食"]},{"name":"酸嘢铺(宁大步行街店)","dist":1848,"cat":"中餐","cats":["中餐"],"sub":"中餐","area":"宁大步行街","addr":"浙江省宁波市镇海区庄市街道宁大步行街中间商铺29号","tel":"","lat":29.917754,"lng":121.632705,"desc":"在宁大步行街，骑车约 10 分钟。餐饮小店，人多一点更好点菜。","tags":["聚餐"]},{"name":"奢烤BREAD&CAKE","dist":1849,"cat":"甜品","cats":["甜品"],"sub":"烘焙甜品","area":"校内（东校区）","addr":"浙江省宁波市镇海区庄市街道宁波大学北区学生二村旁","tel":"","lat":29.917711,"lng":121.63263,"desc":"在东校区校内，骑车约 10 分钟。烘焙甜品，想吃点甜的时候可以来。","tags":["外卖"]},{"name":"临榆炸鸡腿(宁大步行街店)","dist":1852,"cat":"快餐小吃","cats":["快餐小吃"],"sub":"炸物","area":"宁大步行街","addr":"浙江省宁波市镇海区庄市街道宁大步行街中间商铺95号","tel":"15167174239","lat":29.917743,"lng":121.632627,"desc":"在宁大步行街，骑车约 10 分钟。炸鸡腿档口，现炸的皮脆肉嫩，适合解馋。","tags":["一人食"]},{"name":"蟹味浓肉蟹煲鸡爪煲(步行街店)","dist":1852,"cat":"快餐小吃","cats":["快餐小吃"],"sub":"小吃快餐","area":"宁大步行街","addr":"浙江省宁波市镇海区庄市街道宁大步行街3幢1-11","tel":"15757828366","lat":29.917796,"lng":121.632702,"desc":"在宁大步行街，骑车约 10 分钟。餐饮小店，下课随便吃点很合适。","tags":["一人食"]},{"name":"王老四臭豆腐(宁大步行街店)","dist":1855,"cat":"快餐小吃","cats":["快餐小吃"],"sub":"小吃快餐","area":"宁大步行街","addr":"浙江省宁波市镇海区庄市街道宁大步行街中间商铺26号","tel":"18840983133","lat":29.917836,"lng":121.632699,"desc":"在宁大步行街，骑车约 10 分钟。餐饮小店，下课随便吃点很合适。","tags":["一人食"]},{"name":"文辉手擀面(宁大步行街店)","dist":1856,"cat":"快餐小吃","cats":["快餐小吃","面食"],"sub":"面食","area":"宁大步行街","addr":"浙江省宁波市镇海区庄市街道宁大步行街4幢1-17室","tel":"18658228113","lat":29.917791,"lng":121.632622,"desc":"在宁大步行街，骑车约 10 分钟。红烧牛杂面是招牌，汤底浓郁。","tags":["攻略推荐","一人食"]},{"name":"可可乐芙糕点","dist":1857,"cat":"甜品","cats":["甜品"],"sub":"烘焙甜品","area":"宁大步行街","addr":"浙江省宁波市镇海区庄市街道毓秀路宁大步行街3幢1-14","tel":"","lat":29.917856,"lng":121.632698,"desc":"在宁大步行街，骑车约 10 分钟。烘焙甜品，适合早餐、下午茶或饭后甜点。","tags":["外卖"]},{"name":"户部巷阎记果仁烤面筋(宁大北区一店)","dist":1857,"cat":"快餐小吃","cats":["快餐小吃","面食"],"sub":"小吃快餐","area":"宁大步行街","addr":"浙江省宁波市镇海区宁大步行街中间32号","tel":"18968258519","lat":29.917858,"lng":121.632697,"desc":"在宁大步行街，骑车约 10 分钟。餐饮小店，赶时间时顺路打包很方便。","tags":["一人食"]},{"name":"桃沅茗(宁大步行街店)","dist":1860,"cat":"奶茶","cats":["奶茶"],"sub":"茶饮","area":"宁大步行街","addr":"浙江省宁波市镇海区庄市街道中官西路宁大步行街4-16","tel":"13586891627","lat":29.917832,"lng":121.632618,"desc":"在宁大步行街，骑车约 11 分钟。茶饮，饭后解腻或下午提神都合适。","tags":["外卖"]},{"name":"宁大步行街烤苕皮豆干","dist":1862,"cat":"快餐小吃","cats":["快餐小吃"],"sub":"小吃快餐","area":"宁大步行街","addr":"浙江省宁波市镇海区庄市街道毓秀路宁大步行街","tel":"","lat":29.917912,"lng":121.632694,"desc":"在宁大步行街，骑车约 11 分钟。餐饮小店，适合一个人快速解决一顿。","tags":["一人食"]},{"name":"沈阳鸡架","dist":1864,"cat":"快餐小吃","cats":["快餐小吃"],"sub":"小吃快餐","area":"宁大步行街","addr":"浙江省宁波市镇海区宁大步行街中间商铺27号","tel":"13780091163","lat":29.917926,"lng":121.632693,"desc":"在宁大步行街，骑车约 11 分钟。餐饮小店，赶时间时顺路打包很方便。","tags":["一人食"]},{"name":"特色锅巴饭","dist":1865,"cat":"中餐","cats":["中餐"],"sub":"特色中餐","area":"宁大步行街","addr":"浙江省宁波市镇海区宁大步行街3幢1-16室","tel":"15255871766","lat":29.917946,"lng":121.632691,"desc":"在宁大步行街，骑车约 11 分钟。特色中餐，适合两三个人点菜。","tags":["聚餐"]},{"name":"熊子文烙饼卷肉店(宁大步行街店)","dist":1866,"cat":"快餐小吃","cats":["快餐小吃","面食"],"sub":"小吃快餐","area":"宁大步行街","addr":"浙江省宁波市镇海区庄市街道宁大步行街中间商铺36号","tel":"18070511030","lat":29.917951,"lng":121.632691,"desc":"在宁大步行街，骑车约 11 分钟。饼类小吃，适合一个人快速解决一顿。","tags":["一人食"]},{"name":"8号炒面(宁大步行街店)","dist":1867,"cat":"快餐小吃","cats":["快餐小吃","面食"],"sub":"小吃快餐","area":"宁大步行街","addr":"浙江省宁波市镇海区庄市街道中官西路宁大步行街178号","tel":"13116693105","lat":29.917964,"lng":121.63269,"desc":"在宁大步行街，骑车约 11 分钟。面食为主，赶时间时顺路打包很方便。","tags":["一人食"]},{"name":"意杯(宁大北区店)","dist":1867,"cat":"奶茶","cats":["奶茶"],"sub":"茶饮","area":"宁大步行街","addr":"浙江省宁波市镇海区庄市街道中官西路宁大北区步行街中间商铺93号","tel":"15888026278","lat":29.917912,"lng":121.63261,"desc":"在宁大步行街，骑车约 11 分钟。茶饮，路过带一杯很方便。","tags":["外卖"]},{"name":"柳丫鸭","dist":1868,"cat":"快餐小吃","cats":["快餐小吃"],"sub":"美食","area":"宁大步行街","addr":"浙江省宁波市镇海区庄市街道宁大步行街学府东苑西北侧约90米","tel":"","lat":29.917976,"lng":121.632689,"desc":"在宁大步行街，骑车约 11 分钟。餐饮小店，适合一个人快速解决一顿。","tags":["一人食"]},{"name":"鼎灿瘦肉丸(宁大步行街店)","dist":1873,"cat":"快餐小吃","cats":["快餐小吃"],"sub":"小吃快餐","area":"宁大步行街","addr":"浙江省宁波市镇海区宁大步行街与毓秀路交叉口北160米","tel":"17758233739;18969426373","lat":29.917972,"lng":121.632604,"desc":"在宁大步行街，骑车约 11 分钟。餐饮小店，下课随便吃点很合适。","tags":["一人食"]},{"name":"超级薯霸","dist":1874,"cat":"快餐小吃","cats":["快餐小吃"],"sub":"小吃快餐","area":"宁大步行街","addr":"浙江省宁波市镇海区庄市街道宁大步行街铁皮房63号","tel":"15888566299","lat":29.918042,"lng":121.632684,"desc":"在宁大步行街，骑车约 11 分钟。餐饮小店，下课随便吃点很合适。","tags":["一人食"]},{"name":"好吃餐饮小吃(仙都小吃)","dist":1877,"cat":"快餐小吃","cats":["快餐小吃"],"sub":"小吃快餐","area":"宁大步行街","addr":"浙江省宁波市鄞州区聚贤街道丹桂路1097号1-9号(近浙大软件西大门)","tel":"","lat":29.89176200002907,"lng":121.6329200000309,"desc":"在宁大步行街，骑车约 11 分钟。餐饮小店，赶时间时顺路打包很方便。","tags":["一人食"]},{"name":"学长关东煮&牛杂","dist":1879,"cat":"日韩","cats":["日韩"],"sub":"日本料理","area":"宁大步行街","addr":"浙江省宁波市镇海区庄市街道宁大步行街铁皮房25号(百味美食对面)","tel":"","lat":29.918151,"lng":121.632763,"desc":"在宁大步行街，骑车约 11 分钟。日韩料理，想换换口味时可以来。","tags":["换口味"]},{"name":"汕大王竹筒饭","dist":1879,"cat":"中餐","cats":["中餐"],"sub":"中餐","area":"宁大步行街","addr":"浙江省宁波市镇海区庄市街道中官西路辅路宁大步行街","tel":"","lat":29.918151,"lng":121.632765,"desc":"在宁大步行街，骑车约 11 分钟。餐饮小店，想正经吃一顿时可以来。","tags":["聚餐"]},{"name":"片皮鸭-片皮烤鸭卷(宁大步行街店)","dist":1879,"cat":"快餐小吃","cats":["快餐小吃"],"sub":"烧腊","area":"宁大步行街","addr":"浙江省宁波市镇海区庄市街道宁大步行街中间商铺23号","tel":"","lat":29.918041,"lng":121.632597,"desc":"在宁大步行街，骑车约 11 分钟。烧腊，下课随便吃点很合适。","tags":["一人食"]},{"name":"甜在心早餐缙云烧饼店","dist":1879,"cat":"快餐小吃","cats":["快餐小吃","面食"],"sub":"早餐","area":"外夏村 / 甬江村","addr":"浙江省宁波市镇海区庄市街道永旺路勤勇小天鹅幼儿园东北侧","tel":"","lat":29.92087600003325,"lng":121.6516900000292,"desc":"在学校西侧的外夏村、甬江村一带，骑车约 11 分钟。缙云烧饼，梅干菜肉饼方向，路过可以来一个。","tags":["一人食"]},{"name":"近口麻辣拌·麻辣烫(宁大步行街店)","dist":1882,"cat":"快餐小吃","cats":["快餐小吃","火锅"],"sub":"麻辣烫","area":"宁大步行街","addr":"浙江省宁波市镇海区庄市街道宁大步行街中间商铺96号","tel":"18268534339","lat":29.91807100002906,"lng":121.6325940000309,"desc":"在宁大步行街，骑车约 11 分钟。麻辣烫自选，适合一个人快速解决一顿。","tags":["一人食"]},{"name":"味可居早餐(江南景苑店)","dist":1888,"cat":"快餐小吃","cats":["快餐小吃"],"sub":"早餐","area":"宁大步行街","addr":"浙江省宁波市鄞州区聚贤街道高新区新舟路55弄","tel":"","lat":29.89179000003205,"lng":121.6326870000341,"desc":"在宁大步行街，骑车约 11 分钟。早餐，适合一个人快速解决一顿。","tags":["一人食"]},{"name":"春茉柠檬奶(高新店)","dist":1888,"cat":"奶茶","cats":["奶茶"],"sub":"茶饮","area":"宁大步行街","addr":"浙江省宁波市鄞州区聚贤街道丹桂路1085号","tel":"","lat":29.891789,"lng":121.632691,"desc":"在宁大步行街，骑车约 11 分钟。茶饮，路过带一杯很方便。","tags":["外卖"]},{"name":"张美华茶餐厅(宁波大学店)","dist":1890,"cat":"中餐","cats":["中餐","食堂"],"sub":"茶餐厅","area":"宁大步行街","addr":"浙江省宁波市镇海区庄市街道逸夫路236号1-4室","tel":"","lat":29.92171300002939,"lng":121.6414200000332,"desc":"在宁大步行街，骑车约 11 分钟。茶餐厅，想正经吃一顿时可以来。","tags":["聚餐"]},{"name":"甬宜馒头世家(翰香景庭店)","dist":1890,"cat":"快餐小吃","cats":["快餐小吃"],"sub":"小吃快餐","area":"宁大步行街","addr":"浙江省宁波市镇海区庄市街道逸夫路234号1-3室","tel":"","lat":29.92171300002939,"lng":121.6414200000332,"desc":"在宁大步行街，骑车约 11 分钟。餐饮小店，适合一个人快速解决一顿。","tags":["一人食"]},{"name":"椒武鸭(宁大步行街店)","dist":1892,"cat":"快餐小吃","cats":["快餐小吃"],"sub":"小吃快餐","area":"校内（东校区）","addr":"浙江省宁波市镇海区庄市街道宁波大学北区学生二村旁","tel":"4009328810","lat":29.918175,"lng":121.632581,"desc":"在东校区校内，骑车约 11 分钟。餐饮小店，下课随便吃点很合适。","tags":["一人食"]},{"name":"巴蜀人家川菜(宁大店)","dist":1893,"cat":"中餐","cats":["中餐"],"sub":"中餐","area":"宁大步行街","addr":"浙江省宁波市镇海区庄市街道中官西路宁大步行街北区6幢1-2、2-2号","tel":"15968030084","lat":29.918182,"lng":121.632572,"desc":"在宁大步行街，骑车约 11 分钟。川湘口味，想正经吃一顿时可以来。","tags":["聚餐"]},{"name":"勤主家瘦肉丸(宁大步行街店)","dist":1894,"cat":"快餐小吃","cats":["快餐小吃"],"sub":"小吃快餐","area":"宁大步行街","addr":"浙江省宁波市镇海区庄市街道宁大步行街中间商铺43号","tel":"18868930701","lat":29.918129,"lng":121.632485,"desc":"在宁大步行街，骑车约 11 分钟。瘦肉丸 Q 弹鲜香，记得让老板切大块一点。","tags":["攻略推荐","一人食"]},{"name":"七彩休闲食品配送中心","dist":1896,"cat":"快餐小吃","cats":["快餐小吃"],"sub":"小吃快餐","area":"宁大步行街","addr":"浙江省宁波市江北区孔浦街道风华路490号B区2号","tel":"","lat":29.91089500002971,"lng":121.6265440000335,"desc":"在宁大步行街，骑车约 11 分钟。餐饮小店，下课随便吃点很合适。","tags":["一人食"]},{"name":"夸父炸串(镇海宁大步行街店)","dist":1898,"cat":"快餐小吃","cats":["快餐小吃"],"sub":"小吃快餐","area":"宁大步行街","addr":"浙江省宁波市镇海区庄市街道宁大步行街中间商铺35号","tel":"","lat":29.918379,"lng":121.632764,"desc":"在宁大步行街，骑车约 11 分钟。炸串，下课随便吃点很合适。","tags":["夜宵","一人食"]},{"name":"烤羊排大油边(宁波宁大步行街店)","dist":1900,"cat":"烧烤","cats":["烧烤"],"sub":"烧烤","area":"宁大步行街","addr":"浙江省宁波市镇海区庄市街道中官西路辅路宁大步行街","tel":"18858231209","lat":29.918402,"lng":121.632763,"desc":"在宁大步行街，骑车约 11 分钟。烧烤，晚上来更有氛围，适合夜宵。","tags":["夜宵","聚餐"]},{"name":"杨国福麻辣烫(宁大步行街店)","dist":1904,"cat":"快餐小吃","cats":["快餐小吃","火锅"],"sub":"麻辣烫","area":"宁大步行街","addr":"浙江省宁波市镇海区宁大步行街5幢1-51-6","tel":"15267001090","lat":29.918368,"lng":121.632655,"desc":"在宁大步行街，骑车约 11 分钟。麻辣烫自选，适合一个人快速解决一顿。","tags":["连锁","外卖","一人食"]},{"name":"鸡公煲石锅鱼烤鱼(宁大步行街店)","dist":1904,"cat":"中餐","cats":["中餐"],"sub":"烤鱼","area":"宁大步行街","addr":"浙江省宁波市镇海区宁大步行街6幢1-41-5号","tel":"13884411840","lat":29.918306,"lng":121.632564,"desc":"在宁大步行街，骑车约 11 分钟。烤鱼，人多一点更好点菜。","tags":["聚餐"]},{"name":"黔小吖贵州牛肉粉(宁大步行街店)","dist":1907,"cat":"快餐小吃","cats":["快餐小吃","面食"],"sub":"小吃快餐","area":"宁大步行街","addr":"浙江省宁波市镇海区宁大步行街6幢1-10","tel":"","lat":29.918281,"lng":121.632474,"desc":"在宁大步行街，骑车约 11 分钟。牛羊肉粉，赶时间时顺路打包很方便。","tags":["一人食"]},{"name":"61号肉蛋堡","dist":1909,"cat":"快餐小吃","cats":["快餐小吃"],"sub":"小吃快餐","area":"宁大步行街","addr":"浙江省宁波市镇海区庄市街道宁波大学北校区步行街61号","tel":"","lat":29.918422,"lng":121.632652,"desc":"在宁大步行街，骑车约 11 分钟。餐饮小店，赶时间时顺路打包很方便。","tags":["一人食"]},{"name":"芋圆壹号(宁波宁大步行街店)","dist":1910,"cat":"奶茶","cats":["奶茶"],"sub":"茶饮","area":"宁大步行街","addr":"浙江省宁波市镇海区庄市街道宁大步行街5幢1层1-7号","tel":"19906882761","lat":29.918438,"lng":121.632652,"desc":"在宁大步行街，骑车约 11 分钟。茶饮，路过带一杯很方便。","tags":["外卖"]},{"name":"朱阿根烧饼(丹桂路店)","dist":1911,"cat":"快餐小吃","cats":["快餐小吃","面食"],"sub":"小吃快餐","area":"宁大步行街","addr":"浙江省宁波市鄞州区聚贤街道江南景苑1080号","tel":"","lat":29.89151900003088,"lng":121.6326970000349,"desc":"在宁大步行街，骑车约 11 分钟。饼类小吃，赶时间时顺路打包很方便。","tags":["一人食"]},{"name":"腾宇记黄焖鸡米饭(宁大北区店)","dist":1911,"cat":"快餐小吃","cats":["快餐小吃"],"sub":"盖饭","area":"宁大步行街","addr":"浙江省宁波市镇海区庄市街道宁大步行街6幢1--7","tel":"13758608703","lat":29.918386,"lng":121.632559,"desc":"在宁大步行街，骑车约 11 分钟。盖饭、米饭快餐，下课随便吃点很合适。","tags":["一人食"]},{"name":"正宗福建千里香馄饨","dist":1912,"cat":"快餐小吃","cats":["快餐小吃","面食"],"sub":"小吃快餐","area":"宁大步行街","addr":"浙江省宁波市镇海区庄市街道逸夫路246号1-1室","tel":"","lat":29.921908,"lng":121.641401,"desc":"在宁大步行街，骑车约 11 分钟。面点小吃，下课随便吃点很合适。","tags":["一人食"]},{"name":"东东已韩国料理店(步行街店)","dist":1914,"cat":"日韩","cats":["日韩"],"sub":"韩餐","area":"宁大步行街","addr":"浙江省宁波市镇海区庄市街道宁大步行街6幢1-8,2-8","tel":"15088818214","lat":29.918416,"lng":121.632557,"desc":"在宁大步行街，骑车约 11 分钟。韩餐，想换换口味时可以来。","tags":["换口味"]},{"name":"蜜雪冰城(宁大步行街店 4栋1-13)","dist":1915,"cat":"奶茶","cats":["奶茶"],"sub":"茶饮","area":"宁大步行街","addr":"浙江省宁波市镇海区宁波大学北校区步行街2栋23号左侧","tel":"13461483072","lat":29.918568,"lng":121.632755,"desc":"在宁大步行街，骑车约 11 分钟。平价茶饮，冰淇淋和柠檬水是常点的选择。","tags":["连锁","外卖"]},{"name":"徐春娇·现炒·下饭菜(宁大步行街店)","dist":1916,"cat":"快餐小吃","cats":["快餐小吃"],"sub":"现炒下饭菜","area":"宁大步行街","addr":"浙江省宁波市镇海区庄市街道宁波大学北区宁大步行街5栋1-10室","tel":"15058088650","lat":29.918498,"lng":121.632649,"desc":"在宁大步行街，骑车约 11 分钟。现炒下饭菜，赶时间时顺路打包很方便。","tags":["一人食"]},{"name":"北调儿铜炉鸡锅(宁大步行街店)","dist":1918,"cat":"火锅","cats":["火锅"],"sub":"火锅","area":"宁大步行街","addr":"浙江省宁波市镇海区庄市街道宁波大学北校区步行街6幢1-9","tel":"13773743441","lat":29.918456,"lng":121.632554,"desc":"在宁大步行街，骑车约 11 分钟。火锅，适合几个人一起吃。","tags":["聚餐"]},{"name":"南牛肉汤美味早餐(清河小区店)","dist":1918,"cat":"快餐小吃","cats":["快餐小吃"],"sub":"早餐","area":"宁大步行街","addr":"浙江省宁波市镇海区庄市街道永旺路朱家桥200-29号","tel":"","lat":29.92125100003033,"lng":121.6516560000264,"desc":"在宁大步行街，骑车约 11 分钟。早餐，适合一个人快速解决一顿。","tags":["一人食"]},{"name":"徽州特色小吃","dist":1921,"cat":"中餐","cats":["中餐"],"sub":"中餐","area":"宁大步行街","addr":"浙江省宁波市镇海区庄市街道中官西路辅路宁大步行街","tel":"","lat":29.918496,"lng":121.632552,"desc":"在宁大步行街，骑车约 11 分钟。餐饮小店，适合两三个人点菜。","tags":["聚餐"]},{"name":"粉多柠檬奶(宁大步行街店)","dist":1922,"cat":"奶茶","cats":["奶茶","面食"],"sub":"茶饮","area":"宁大步行街","addr":"浙江省宁波市镇海区庄市街道宁大步行街中间商铺72号","tel":"","lat":29.918565,"lng":121.632646,"desc":"在宁大步行街，骑车约 11 分钟。茶饮，路过带一杯很方便。","tags":["外卖","一人食"]},{"name":"帝尧烘焙(宁大步行街店)","dist":1925,"cat":"甜品","cats":["甜品"],"sub":"烘焙甜品","area":"宁大步行街","addr":"浙江省宁波市镇海区庄市街道毓秀路宁大步行街6幢1层12号铺","tel":"","lat":29.918536,"lng":121.632549,"desc":"在宁大步行街，骑车约 11 分钟。烘焙甜品，想吃点甜的时候可以来。","tags":["外卖"]},{"name":"福建千里香馄饨水饺(丹桂路店)","dist":1927,"cat":"快餐小吃","cats":["快餐小吃","面食"],"sub":"小吃快餐","area":"宁大步行街","addr":"浙江省宁波市鄞州区丹桂路1055号","tel":"","lat":29.891907,"lng":121.631896,"desc":"在宁大步行街，骑车约 11 分钟。面点小吃，下课随便吃点很合适。","tags":["一人食"]},{"name":"铜调儿铜炉鸡锅(宁大步行街店)","dist":1928,"cat":"火锅","cats":["火锅"],"sub":"火锅","area":"校内（东校区）","addr":"浙江省宁波市镇海区庄市街道宁波大学北区学生二村旁7幢1-8","tel":"","lat":29.918637,"lng":121.632643,"desc":"在东校区校内，骑车约 11 分钟。火锅，适合想吃辣、想热闹的时候。","tags":["聚餐"]},{"name":"探原·车轮饼·炒酸奶(宁大步行街店)","dist":1929,"cat":"甜品","cats":["甜品","面食"],"sub":"炒酸奶","area":"宁大步行街","addr":"浙江省宁波市镇海区庄市街道宁大步行街中间商铺75号","tel":"15381920708","lat":29.918654,"lng":121.632654,"desc":"在宁大步行街，骑车约 11 分钟。炒酸奶、甜品，适合早餐、下午茶或饭后甜点。","tags":["外卖"]},{"name":"艾特你买菜(江南景苑北区店)","dist":1932,"cat":"中餐","cats":["中餐"],"sub":"中餐","area":"宁大步行街","addr":"浙江省宁波市鄞州区聚贤街道丹桂路1057号","tel":"","lat":29.89191600002991,"lng":121.631817000034,"desc":"在宁大步行街，骑车约 11 分钟。餐饮小店，适合两三个人点菜。","tags":["聚餐"]},{"name":"老广记合发国民水铺(宁大步行街店)","dist":1935,"cat":"奶茶","cats":["奶茶"],"sub":"茶饮","area":"宁大步行街","addr":"浙江省宁波市镇海区庄市街道宁大步行街7幢1-1室","tel":"","lat":29.918727,"lng":121.632654,"desc":"在宁大步行街，骑车约 11 分钟。茶饮，饭后解腻或下午提神都合适。","tags":["外卖"]},{"name":"徽派烤苕皮豆干生蚝(宁大步行街店)","dist":1944,"cat":"烧烤","cats":["烧烤"],"sub":"烧烤","area":"宁大步行街","addr":"浙江省宁波市镇海区庄市街道中官西路宁波大学北校区步行街中间商铺79号","tel":"13736996649","lat":29.918863,"lng":121.632708,"desc":"在宁大步行街，骑车约 11 分钟。烧烤，晚上来更有氛围，适合夜宵。","tags":["夜宵","聚餐"]},{"name":"回见居酒屋·烧鸟店","dist":1950,"cat":"日韩","cats":["日韩"],"sub":"日式料理","area":"宁大步行街","addr":"浙江省宁波市镇海区庄市街道宁大步行街7幢1-7室","tel":"","lat":29.918849,"lng":121.632593,"desc":"在宁大步行街，骑车约 11 分钟。日式料理，想换换口味时可以来。","tags":["换口味"]},{"name":"黄手艺冒菜(镇海宁大步行街店)","dist":1950,"cat":"快餐小吃","cats":["快餐小吃"],"sub":"小吃快餐","area":"宁大步行街","addr":"浙江省宁波市镇海区庄市街道宁大步行街8幢1-1室","tel":"19905847488","lat":29.918792,"lng":121.632508,"desc":"在宁大步行街，骑车约 11 分钟。冒菜，赶时间时顺路打包很方便。","tags":["一人食"]},{"name":"春子园暖味韩食(宁波大学店)","dist":1953,"cat":"日韩","cats":["日韩"],"sub":"日韩菜","area":"宁大步行街","addr":"浙江省宁波市镇海区庄市街道中官西路辅路宁大步行街","tel":"15657879777","lat":29.918822,"lng":121.632506,"desc":"在宁大步行街，骑车约 11 分钟。日韩料理，想换换口味时可以来。","tags":["换口味"]},{"name":"笨山大叔水晶泡泡锅","dist":1957,"cat":"中餐","cats":["中餐"],"sub":"川菜","area":"宁大步行街","addr":"浙江省宁波市镇海区庄市街道宁大步行街7幢1-6","tel":"","lat":29.918928,"lng":121.632588,"desc":"在宁大步行街，骑车约 11 分钟。川菜，想正经吃一顿时可以来。","tags":["聚餐"]},{"name":"包子叔叔(丹桂路店)","dist":1962,"cat":"快餐小吃","cats":["快餐小吃","面食"],"sub":"小吃快餐","area":"宁大步行街","addr":"浙江省宁波市鄞州区聚贤街道丹桂路1052号江南景苑-南区","tel":"","lat":29.89157200003195,"lng":121.6317910000318,"desc":"在宁大步行街，骑车约 11 分钟。面点小吃，适合一个人快速解决一顿。","tags":["一人食"]},{"name":"酒享你自助烤肉(宁大步行街店)","dist":1962,"cat":"烧烤","cats":["烧烤"],"sub":"烧烤","area":"宁大步行街","addr":"浙江省宁波市镇海区庄市街道宁大步行街7-1-10号商铺","tel":"18606623837","lat":29.918978,"lng":121.632584,"desc":"在宁大步行街，骑车约 11 分钟。烧烤，晚上来更有氛围，适合夜宵。","tags":["夜宵","聚餐"]},{"name":"重庆小面(宁大步行街店)","dist":1964,"cat":"快餐小吃","cats":["快餐小吃","面食"],"sub":"小吃快餐","area":"宁大步行街","addr":"浙江省宁波市镇海区庄市街道宁大步行街8幢1-6","tel":"13958393866","lat":29.918942,"lng":121.632498,"desc":"在宁大步行街，骑车约 11 分钟。重庆小面，赶时间时顺路打包很方便。","tags":["一人食"]},{"name":"麦当劳(宁波智慧园餐厅)","dist":1968,"cat":"快餐小吃","cats":["快餐小吃","食堂"],"sub":"小吃快餐","area":"宁大步行街","addr":"浙江省宁波市鄞州区聚贤街道凤竹路100号1-26","tel":"","lat":29.89824900002795,"lng":121.6261240000347,"desc":"在宁大步行街，骑车约 11 分钟。餐饮小店，适合一个人快速解决一顿。","tags":["连锁","外卖","一人食"]},{"name":"爷爷不泡茶 NOYEYENOTEA(宁波宁大步行街店)","dist":1970,"cat":"奶茶","cats":["奶茶"],"sub":"茶饮","area":"宁大步行街","addr":"浙江省宁波市镇海区庄市街道宁大步行街8幢1-7,1-8","tel":"15968915767","lat":29.919012,"lng":121.632493,"desc":"在宁大步行街，骑车约 11 分钟。茶饮，饭后解腻或下午提神都合适。","tags":["外卖"]},{"name":"麦当劳(宁波宁大步行街餐厅)","dist":1972,"cat":"快餐小吃","cats":["快餐小吃","食堂"],"sub":"小吃快餐","area":"宁大步行街","addr":"浙江省宁波市镇海区庄市街道毓秀路388号宁大步行街8幢2-1步行街","tel":"0574-87379478","lat":29.919169,"lng":121.632687,"desc":"在宁大步行街，骑车约 11 分钟。餐饮小店，赶时间时顺路打包很方便。","tags":["连锁","外卖","一人食"]},{"name":"四海飘香(宁大店)","dist":1973,"cat":"中餐","cats":["中餐"],"sub":"川菜","area":"宁大步行街","addr":"浙江省宁波市镇海区庄市街道宁大步行街8幢1-9,1-10,1-11","tel":"13056926725","lat":29.919041,"lng":121.632491,"desc":"在宁大步行街，骑车约 11 分钟。川菜，想正经吃一顿时可以来。","tags":["聚餐"]},{"name":"徐州林记老奎山米线(宁波首店)","dist":1975,"cat":"快餐小吃","cats":["快餐小吃","面食"],"sub":"米线","area":"宁大步行街","addr":"浙江省宁波市镇海区庄市街道宁大步行街7幢1-13室","tel":"17606849513","lat":29.919128,"lng":121.632574,"desc":"在宁大步行街，骑车约 11 分钟。米线、粉类为主，下课随便吃点很合适。","tags":["一人食"]},{"name":"味汁香老卤砂锅焖面秘汁煲仔饭(嘉盛银座店)","dist":1981,"cat":"快餐小吃","cats":["快餐小吃","面食"],"sub":"煲仔饭","area":"宁大步行街","addr":"浙江省宁波市镇海区中官西路1060号嘉盛银座","tel":"","lat":29.91665500003399,"lng":121.6294510000269,"desc":"在宁大步行街，骑车约 11 分钟。盖饭、米饭快餐，赶时间时顺路打包很方便。","tags":["一人食"]},{"name":"春子园韩式餐厅(宁大店)","dist":1982,"cat":"日韩","cats":["日韩","食堂"],"sub":"韩餐","area":"宁大步行街","addr":"浙江省宁波市镇海区宁大步行街与毓秀路交叉口正北方向309米左右","tel":"15657879777","lat":29.919194,"lng":121.632569,"desc":"在宁大步行街，骑车约 11 分钟。韩餐，想换换口味时可以来。","tags":["换口味"]},{"name":"温州风味小吃(宁大店)","dist":1982,"cat":"快餐小吃","cats":["快餐小吃"],"sub":"小吃快餐","area":"宁大步行街","addr":"浙江省宁波市镇海区庄市街道中官西路宁大步行街7幢1-14室","tel":"13706882960","lat":29.91919800002955,"lng":121.6325690000333,"desc":"在宁大步行街，骑车约 11 分钟。温州糯米饭配瘦肉丸，饭汤分离不泡饭，肉和香菇给得足。","tags":["攻略推荐","一人食"]},{"name":"盛世老关东(宁大步行街店)","dist":1987,"cat":"中餐","cats":["中餐"],"sub":"东北菜","area":"宁大步行街","addr":"浙江省宁波市镇海区庄市街道中官西路宁大步行街8幢1-14","tel":"15246094780;0574-86681389","lat":29.919191,"lng":121.632476,"desc":"在宁大步行街，骑车约 11 分钟。东北菜，人多一点更好点菜。","tags":["聚餐"]},{"name":"雲饨","dist":1992,"cat":"快餐小吃","cats":["快餐小吃"],"sub":"小吃快餐","area":"宁大步行街","addr":"浙江省宁波市镇海区庄市街道毓秀路588号1-10-1","tel":"18268625758","lat":29.91667300003177,"lng":121.629319000034,"desc":"在宁大步行街，骑车约 11 分钟。餐饮小店，下课随便吃点很合适。","tags":["一人食"]},{"name":"南京灌汤包(嘉盛银座店)","dist":1994,"cat":"快餐小吃","cats":["快餐小吃"],"sub":"小吃快餐","area":"宁大步行街","addr":"浙江省宁波市镇海区庄市街道中官西路嘉盛银座68","tel":"","lat":29.91665000003189,"lng":121.6292790000307,"desc":"在宁大步行街，骑车约 11 分钟。餐饮小店，赶时间时顺路打包很方便。","tags":["一人食"]},{"name":"清真麦香牛肉面(翔云北路店)","dist":1998,"cat":"快餐小吃","cats":["快餐小吃","面食"],"sub":"面食","area":"宁大步行街","addr":"浙江省宁波市鄞州区聚贤街道翔云北路99号9号楼1-2室","tel":"","lat":29.90061100003167,"lng":121.6248950000274,"desc":"在宁大步行街，骑车约 11 分钟。面食为主，适合一个人快速解决一顿。","tags":["清真","一人食"]},{"name":"翰庭大食堂(逸夫路店)","dist":2035,"cat":"快餐小吃","cats":["快餐小吃","食堂"],"sub":"小吃快餐","area":"宁大步行街","addr":"浙江省宁波市镇海区庄市街道逸夫路292号","tel":"","lat":29.92301200003134,"lng":121.6412890000269,"desc":"在宁大步行街，骑车约 12 分钟。餐饮小店，赶时间时顺路打包很方便。","tags":["一人食"]},{"name":"饺子传奇(嘉盛银座店)","dist":2040,"cat":"快餐小吃","cats":["快餐小吃","面食"],"sub":"小吃快餐","area":"校内（东校区）","addr":"浙江省宁波市镇海区庄市街道宁波大学北区嘉盛银座(中国银行北郊)","tel":"","lat":29.916693,"lng":121.628687,"desc":"在东校区校内，骑车约 12 分钟。面点小吃，赶时间时顺路打包很方便。","tags":["一人食"]},{"name":"娟姐饺子东北菜馆","dist":2043,"cat":"中餐","cats":["中餐","面食"],"sub":"东北菜","area":"宁大步行街","addr":"浙江省宁波市镇海区嘉盛银座3栋12号","tel":"","lat":29.917041,"lng":121.628995,"desc":"在宁大步行街，骑车约 12 分钟。面点小吃，适合两三个人点菜。","tags":["一人食","聚餐"]},{"name":"湘永自助餐(翰香景庭店)","dist":2045,"cat":"快餐小吃","cats":["快餐小吃"],"sub":"小吃快餐","area":"宁大步行街","addr":"浙江省宁波市镇海区庄市街道翰香景庭逸夫路300号","tel":"","lat":29.92312100003157,"lng":121.6413600000282,"desc":"在宁大步行街，骑车约 12 分钟。餐饮小店，适合一个人快速解决一顿。","tags":["一人食"]},{"name":"味之源烧烤店","dist":2057,"cat":"烧烤","cats":["烧烤"],"sub":"烧烤","area":"宁大步行街","addr":"浙江省宁波市鄞州区高新区梅墟路梅江北苑540号","tel":"","lat":29.889686,"lng":121.656964,"desc":"在宁大步行街，骑车约 12 分钟。烧烤，适合和同学边聊边吃。","tags":["夜宵","聚餐"]},{"name":"日食己餐(深蓝公寓店)","dist":2071,"cat":"日韩","cats":["日韩"],"sub":"日本料理","area":"宁大步行街","addr":"浙江省宁波市鄞州区聚贤街道翔云北路199号深蓝广场6号楼1-17室","tel":"","lat":29.8970140000278,"lng":121.6255940000268,"desc":"在宁大步行街，骑车约 12 分钟。日韩料理，想换换口味时可以来。","tags":["换口味"]},{"name":"町之户鲜生(深蓝店)","dist":2071,"cat":"日韩","cats":["日韩"],"sub":"日本料理","area":"宁大步行街","addr":"浙江省宁波市鄞州区聚贤街道高新区凤竹路66号1-2、68号1-3、70号1-4凤竹里宁波智慧园2期2号楼对面","tel":"","lat":29.8989470000287,"lng":121.6246840000324,"desc":"在宁大步行街，骑车约 12 分钟。日韩料理，想换换口味时可以来。","tags":["换口味"]},{"name":"成功再回守泡椒牛蛙(迪信通店)","dist":2077,"cat":"中餐","cats":["中餐"],"sub":"川菜","area":"宁大步行街","addr":"浙江省宁波市鄞州区聚贤街道翔海路迪信通E10广场203、205号商铺","tel":"","lat":29.895887,"lng":121.626196,"desc":"在宁大步行街，骑车约 12 分钟。川菜，适合两三个人点菜。","tags":["聚餐"]},{"name":"东北饺子王(翔云北路店)","dist":2084,"cat":"快餐小吃","cats":["快餐小吃","面食"],"sub":"小吃快餐","area":"宁大步行街","addr":"浙江省宁波市鄞州区聚贤街道百合路深蓝公寓1-25号","tel":"","lat":29.897251,"lng":121.625319,"desc":"在宁大步行街，骑车约 12 分钟。面点小吃，适合一个人快速解决一顿。","tags":["一人食"]},{"name":"三米粥铺(翔云北路店)","dist":2097,"cat":"快餐小吃","cats":["快餐小吃"],"sub":"小吃快餐","area":"宁大步行街","addr":"浙江省宁波市鄞州区高新区聚贤街道翔云北路199号6号楼1-29","tel":"","lat":29.89734900003088,"lng":121.6251200000326,"desc":"在宁大步行街，骑车约 12 分钟。粥品，下课随便吃点很合适。","tags":["一人食"]},{"name":"好迪餐厅","dist":2100,"cat":"中餐","cats":["中餐","食堂"],"sub":"中餐","area":"宁大步行街","addr":"浙江省宁波市镇海区庄市街道中官西路启迪科技园区B4幢101室","tel":"","lat":29.92295300002808,"lng":121.638244000031,"desc":"在宁大步行街，骑车约 12 分钟。餐饮小店，适合两三个人点菜。","tags":["聚餐"]},{"name":"东北麻辣烫·麻辣拌·热面(深蓝公寓店)","dist":2101,"cat":"快餐小吃","cats":["快餐小吃","火锅","面食"],"sub":"麻辣烫","area":"富力广场 · 地铁站","addr":"浙江省宁波市鄞州区翔云北路199号盎孟港地铁站B口步行470米绿城","tel":"","lat":29.897382,"lng":121.625053,"desc":"在富力广场、宁大地铁站一带，骑车约 12 分钟。麻辣烫自选，赶时间时顺路打包很方便。","tags":["一人食"]},{"name":"汉堡王(启迪科技园店)","dist":2110,"cat":"快餐小吃","cats":["快餐小吃"],"sub":"汉堡","area":"宁大步行街","addr":"浙江省宁波市镇海区庄市街道中官西路1277号(启迪科技园A栋101-104号商铺)","tel":"0574-87647099","lat":29.922547,"lng":121.636661,"desc":"在宁大步行街，骑车约 12 分钟。汉堡快餐，赶时间时顺路打包很方便。","tags":["连锁","外卖","一人食"]},{"name":"蚝翅·海鲜粥·烧烤·羊肉季(高新区智慧园店)","dist":2116,"cat":"烧烤","cats":["烧烤"],"sub":"烧烤","area":"宁大步行街","addr":"浙江省宁波市鄞州区聚贤街道凤竹路60号1-7","tel":"","lat":29.898847,"lng":121.624232,"desc":"在宁大步行街，骑车约 12 分钟。烧烤，晚上来更有氛围，适合夜宵。","tags":["夜宵","聚餐"]},{"name":"隆江猪脚饭(深蓝公寓店)","dist":2116,"cat":"快餐小吃","cats":["快餐小吃"],"sub":"小吃快餐","area":"宁大步行街","addr":"浙江省宁波市鄞州区聚贤街道深蓝公寓3号1-2-1室","tel":"","lat":29.89642200002658,"lng":121.6254070000338,"desc":"在宁大步行街，骑车约 12 分钟。餐饮小店，下课随便吃点很合适。","tags":["一人食"]},{"name":"东北菜馆","dist":2131,"cat":"中餐","cats":["中餐"],"sub":"东北菜","area":"宁大步行街","addr":"浙江省宁波市鄞州区聚贤街道翔云北路199号深蓝公寓6号楼1-5号","tel":"","lat":29.89673,"lng":121.625058,"desc":"在宁大步行街，骑车约 12 分钟。东北菜，适合两三个人点菜。","tags":["聚餐"]},{"name":"郑恩强麻辣烫(深蓝广场店)","dist":2131,"cat":"快餐小吃","cats":["快餐小吃","火锅"],"sub":"麻辣烫","area":"宁大步行街","addr":"浙江省宁波市鄞州区聚贤街道高新区翔云北路199号6号楼1-7","tel":"","lat":29.896627,"lng":121.625116,"desc":"在宁大步行街，骑车约 12 分钟。麻辣烫自选，下课随便吃点很合适。","tags":["一人食"]},{"name":"吴师傅早餐店(梅江北苑店)","dist":2136,"cat":"快餐小吃","cats":["快餐小吃"],"sub":"早餐","area":"宁大步行街","addr":"浙江省宁波市鄞州区梅墟街道梅墟路580号1层","tel":"","lat":29.88900600003125,"lng":121.6572770000286,"desc":"在宁大步行街，骑车约 12 分钟。早餐，适合一个人快速解决一顿。","tags":["一人食"]},{"name":"温州味道(深蓝公寓店)","dist":2152,"cat":"中餐","cats":["中餐"],"sub":"中餐","area":"宁大步行街","addr":"浙江省宁波市鄞州区聚贤街道翔云北路199号8号楼1-8","tel":"","lat":29.89775800003018,"lng":121.6243020000278,"desc":"在宁大步行街，骑车约 12 分钟。餐饮小店，适合两三个人点菜。","tags":["聚餐"]},{"name":"吉祥馄饨(宁波鄞州深蓝大厦店)","dist":2156,"cat":"快餐小吃","cats":["快餐小吃","面食"],"sub":"小吃快餐","area":"宁大步行街","addr":"浙江省宁波市鄞州区聚贤街道高新区翔云北路199号7号1-3","tel":"","lat":29.897012,"lng":121.624623,"desc":"在宁大步行街，骑车约 12 分钟。面点小吃，赶时间时顺路打包很方便。","tags":["一人食"]},{"name":"奉化阿吉生煎馄饨(梅江北苑店)","dist":2192,"cat":"快餐小吃","cats":["快餐小吃","面食"],"sub":"小吃快餐","area":"宁大步行街","addr":"浙江省宁波市鄞州区梅墟路梅江北苑592号","tel":"","lat":29.888508,"lng":121.657464,"desc":"在宁大步行街，骑车约 12 分钟。面点小吃，下课随便吃点很合适。","tags":["一人食"]},{"name":"668烧烤烤鱼龙虾(梅墟路店)","dist":2204,"cat":"烧烤","cats":["烧烤"],"sub":"烤鱼","area":"宁大步行街","addr":"浙江省宁波市鄞州区梅墟街道高新区梅墟路593号","tel":"","lat":29.88866,"lng":121.657942,"desc":"在宁大步行街，骑车约 12 分钟。烤鱼，适合和同学边聊边吃。","tags":["夜宵","聚餐"]},{"name":"早阳肉包(梅江北苑店)","dist":2208,"cat":"快餐小吃","cats":["快餐小吃"],"sub":"小吃快餐","area":"宁大步行街","addr":"浙江省宁波市鄞州区梅墟路588号梅江北苑","tel":"","lat":29.88839200003302,"lng":121.6575530000335,"desc":"在宁大步行街，骑车约 12 分钟。餐饮小店，下课随便吃点很合适。","tags":["一人食"]},{"name":"扬州风味(宁波高新科技广场店)","dist":2245,"cat":"中餐","cats":["中餐"],"sub":"中餐","area":"宁大步行街","addr":"浙江省宁波市鄞州区聚贤路高新科技广场396号","tel":"","lat":29.88718000002973,"lng":121.6340600000264,"desc":"在宁大步行街，骑车约 13 分钟。餐饮小店，人多一点更好点菜。","tags":["聚餐"]},{"name":"三米粥铺(海景华庭店)","dist":2246,"cat":"快餐小吃","cats":["快餐小吃"],"sub":"小吃快餐","area":"宁大步行街","addr":"浙江省宁波市鄞州区海景华庭西南1门旁","tel":"","lat":29.888294,"lng":121.658092,"desc":"在宁大步行街，骑车约 13 分钟。粥品，赶时间时顺路打包很方便。","tags":["一人食"]},{"name":"梅墟阿坤棒冰批发部(梅江东苑北区店)","dist":2251,"cat":"奶茶","cats":["奶茶"],"sub":"茶饮","area":"宁大步行街","addr":"浙江省宁波市鄞州区梅墟街道高新区梅景路725-2号","tel":"","lat":29.891449,"lng":121.662347,"desc":"在宁大步行街，骑车约 13 分钟。茶饮，饭后解腻或下午提神都合适。","tags":["外卖"]},{"name":"绿姿鲜奶烘焙(梅景花苑店)","dist":2252,"cat":"甜品","cats":["甜品"],"sub":"烘焙甜品","area":"宁大步行街","addr":"浙江省宁波市鄞州区梅墟路613号","tel":"","lat":29.88824,"lng":121.658118,"desc":"在宁大步行街，骑车约 13 分钟。烘焙甜品，适合早餐、下午茶或饭后甜点。","tags":["外卖"]},{"name":"宁海食府(江南小鲜店)","dist":2263,"cat":"海鲜","cats":["海鲜"],"sub":"海鲜","area":"富力广场 · 地铁站","addr":"浙江省宁波市鄞州区聚贤街道江南路1482号科技广场1幢1-3层26号地铁6号线聚贤站C出口","tel":"","lat":29.88783000003291,"lng":121.6323880000318,"desc":"在富力广场、宁大地铁站一带，骑车约 13 分钟。海鲜，适合人多一点聚餐。","tags":["聚餐"]},{"name":"玖月寿司煎饼饭团","dist":2278,"cat":"日韩","cats":["日韩","面食"],"sub":"寿司","area":"宁大步行街","addr":"浙江省宁波市鄞州区梅墟街道梅景路728号","tel":"","lat":29.89119400003176,"lng":121.6624640000309,"desc":"在宁大步行街，骑车约 13 分钟。寿司，想换换口味时可以来。","tags":["换口味"]},{"name":"LOKSY洛可希·新加坡奶茶(研发园店)","dist":2314,"cat":"奶茶","cats":["奶茶"],"sub":"茶饮","area":"宁大步行街","addr":"浙江省宁波市鄞州区聚贤街道扬帆路999弄研发园B区1幢","tel":"","lat":29.884857,"lng":121.638981,"desc":"在宁大步行街，骑车约 13 分钟。茶饮，路过带一杯很方便。","tags":["外卖"]},{"name":"ARTEASG啊T·新加坡奶茶(研发园店)","dist":2316,"cat":"奶茶","cats":["奶茶"],"sub":"茶饮","area":"宁大步行街","addr":"浙江省宁波市鄞州区聚贤街道研发园B区5幢1-43(B区)","tel":"","lat":29.884985,"lng":121.638345,"desc":"在宁大步行街，骑车约 13 分钟。茶饮，路过带一杯很方便。","tags":["外卖"]},{"name":"福建千里香馄饨店(梅景路店)","dist":2320,"cat":"快餐小吃","cats":["快餐小吃","面食"],"sub":"小吃快餐","area":"宁大步行街","addr":"浙江省宁波市鄞州区梅墟街道高新区梅景路584-3号","tel":"","lat":29.88841,"lng":121.659598,"desc":"在宁大步行街，骑车约 13 分钟。面点小吃，赶时间时顺路打包很方便。","tags":["一人食"]},{"name":"兰州正宗牛肉拉面(梅墟路店)","dist":2370,"cat":"快餐小吃","cats":["快餐小吃","面食"],"sub":"面食","area":"宁大步行街","addr":"浙江省宁波市鄞州区梅墟街道高新区梅墟路644号","tel":"","lat":29.887017,"lng":121.658198,"desc":"在宁大步行街，骑车约 13 分钟。面食为主，适合一个人快速解决一顿。","tags":["一人食"]},{"name":"晓波东北菜馆(梅墟店)","dist":2374,"cat":"中餐","cats":["中餐"],"sub":"东北菜","area":"宁大步行街","addr":"浙江省宁波市鄞州区梅墟街道梅墟路646号","tel":"","lat":29.886986,"lng":121.658224,"desc":"在宁大步行街，骑车约 13 分钟。东北菜，人多一点更好点菜。","tags":["聚餐"]},{"name":"民间小吃(梅江西苑店)","dist":2375,"cat":"快餐小吃","cats":["快餐小吃"],"sub":"小吃快餐","area":"宁大步行街","addr":"浙江省宁波市鄞州区梅墟路与梅景路交叉口正南方向50米左右","tel":"","lat":29.886977,"lng":121.658228,"desc":"在宁大步行街，骑车约 13 分钟。餐饮小店，适合一个人快速解决一顿。","tags":["一人食"]},{"name":"秋之绪自选寿司","dist":2464,"cat":"日韩","cats":["日韩"],"sub":"寿司","area":"宁大步行街","addr":"浙江省宁波市鄞州区梅墟街道云杉路梅江南苑","tel":"","lat":29.888590000031,"lng":121.66218100003,"desc":"在宁大步行街，骑车约 14 分钟。寿司，想换换口味时可以来。","tags":["换口味"]},{"name":"肯德基(三官堂缤虹里店)","dist":2491,"cat":"快餐小吃","cats":["快餐小吃"],"sub":"小吃快餐","area":"宁大步行街","addr":"浙江省宁波市镇海区风华路429号1-20风华路427号1-21","tel":"","lat":29.912023,"lng":121.620464,"desc":"在宁大步行街，骑车约 14 分钟。餐饮小店，下课随便吃点很合适。","tags":["连锁","外卖","一人食"]},{"name":"食光里","dist":2491,"cat":"快餐小吃","cats":["快餐小吃"],"sub":"小吃快餐","area":"宁大步行街","addr":"浙江省宁波市鄞州区聚贤街道紫荆路时光里","tel":"","lat":29.893042,"lng":121.623153,"desc":"在宁大步行街，骑车约 14 分钟。餐饮小店，下课随便吃点很合适。","tags":["一人食"]},{"name":"吉米寿司(镇海店)","dist":2517,"cat":"日韩","cats":["日韩"],"sub":"寿司","area":"宁大步行街","addr":"浙江省宁波市镇海区庄市街道清泉路79号","tel":"","lat":29.91951300002835,"lng":121.624963000033,"desc":"在宁大步行街，骑车约 14 分钟。寿司，想换换口味时可以来。","tags":["换口味"]},{"name":"袁记云饺(鄞州区齐和家园店)","dist":2529,"cat":"快餐小吃","cats":["快餐小吃","面食"],"sub":"小吃快餐","area":"宁大步行街","addr":"浙江省宁波市鄞州区聚贤街道翔云北路327号1一4、2一4","tel":"","lat":29.890956,"lng":121.624369,"desc":"在宁大步行街，骑车约 14 分钟。云吞/饺子类，现包现煮，一人食友好。","tags":["连锁","外卖","一人食"]},{"name":"千里香馄饨王(齐和家园店)","dist":2532,"cat":"快餐小吃","cats":["快餐小吃","面食"],"sub":"小吃快餐","area":"宁大步行街","addr":"浙江省宁波市鄞州区聚贤街道齐和家园37号","tel":"","lat":29.889891,"lng":121.625342,"desc":"在宁大步行街，骑车约 14 分钟。面点小吃，赶时间时顺路打包很方便。","tags":["一人食"]},{"name":"开鑫鱼厂·象山海鲜家常菜(高新区店)","dist":2588,"cat":"海鲜","cats":["海鲜"],"sub":"海鲜","area":"宁大步行街","addr":"浙江省宁波市鄞州区聚贤街道聚贤路706号1-5","tel":"","lat":29.882627,"lng":121.637602,"desc":"在宁大步行街，骑车约 15 分钟。海鲜，适合人多一点聚餐。","tags":["聚餐"]},{"name":"东北人家(聚贤路店)","dist":2598,"cat":"中餐","cats":["中餐"],"sub":"东北菜","area":"宁大步行街","addr":"浙江省宁波市鄞州区高新区聚贤路710号","tel":"","lat":29.882516,"lng":121.637675,"desc":"在宁大步行街，骑车约 15 分钟。东北菜，想正经吃一顿时可以来。","tags":["聚餐"]},{"name":"洪老大海鲜楼(皇冠店)","dist":2618,"cat":"海鲜","cats":["海鲜"],"sub":"海鲜","area":"宁大步行街","addr":"浙江省宁波市鄞州区聚贤街道广贤路291号皇冠花园1期北大门对面(宝韵幼儿园背面)","tel":"","lat":29.886723,"lng":121.627885,"desc":"在宁大步行街，骑车约 15 分钟。海鲜，适合人多一点聚餐。","tags":["聚餐"]},{"name":"宁波高新区景晞奶茶店","dist":2703,"cat":"奶茶","cats":["奶茶"],"sub":"茶饮","area":"宁大步行街","addr":"浙江省宁波市鄞州区文智路260号1-13","tel":"","lat":29.881427,"lng":121.638153,"desc":"在宁大步行街，骑车约 15 分钟。茶饮，路过带一杯很方便。","tags":["外卖"]},{"name":"东北菜馆(公元世家3期店)","dist":2708,"cat":"中餐","cats":["中餐"],"sub":"东北菜","area":"宁大步行街","addr":"浙江省宁波市镇海区同源路88号公元世家3期","tel":"","lat":29.919247,"lng":121.622213,"desc":"在宁大步行街，骑车约 15 分钟。东北菜，适合两三个人点菜。","tags":["聚餐"]},{"name":"仟里缘泡椒牛蛙(春江路店)","dist":2717,"cat":"中餐","cats":["中餐"],"sub":"川菜","area":"宁大步行街","addr":"浙江省宁波市鄞州区聚贤街道春江路前程智慧城155号1-4、2-4","tel":"","lat":29.881865,"lng":121.635935,"desc":"在宁大步行街，骑车约 15 分钟。川菜，适合两三个人点菜。","tags":["聚餐"]},{"name":"壹碗手工水饺馄饨铺","dist":2722,"cat":"快餐小吃","cats":["快餐小吃","面食"],"sub":"小吃快餐","area":"宁大步行街","addr":"浙江省宁波市鄞州区聚贤街道文智路248号1-7","tel":"","lat":29.881313,"lng":121.637891,"desc":"在宁大步行街，骑车约 15 分钟。面点小吃，赶时间时顺路打包很方便。","tags":["一人食"]},{"name":"熊本家·日本料理(高新宝龙店)","dist":2731,"cat":"日韩","cats":["日韩"],"sub":"日本料理","area":"宁大步行街","addr":"浙江省宁波市鄞州区聚贤街道创苑路652号宝龙广场一楼(肯德基旁)","tel":"","lat":29.883744,"lng":121.630799,"desc":"在宁大步行街，骑车约 15 分钟。日韩料理，想换换口味时可以来。","tags":["换口味"]},{"name":"蜜雪冰城(高新宝龙店)","dist":2748,"cat":"奶茶","cats":["奶茶"],"sub":"茶饮","area":"宁大步行街","addr":"浙江省宁波市鄞州区聚贤街道创苑路652号高新宝龙广场3楼M1-L3-025号","tel":"","lat":29.883528,"lng":121.63088,"desc":"在宁大步行街，骑车约 16 分钟。平价茶饮，冰淇淋和柠檬水是常点的选择。","tags":["连锁","外卖"]},{"name":"湘记烧烤(藏珑店)","dist":2764,"cat":"烧烤","cats":["烧烤"],"sub":"烧烤","area":"宁大步行街","addr":"浙江省宁波市鄞州区藏珑御江府东门旁","tel":"","lat":29.881328,"lng":121.636244,"desc":"在宁大步行街，骑车约 16 分钟。烧烤，适合和同学边聊边吃。","tags":["夜宵","聚餐"]},{"name":"新四方美食城(皇冠店)","dist":2768,"cat":"快餐小吃","cats":["快餐小吃","食堂"],"sub":"小吃快餐","area":"富力广场 · 地铁站","addr":"浙江省宁波市鄞州区院士路地铁站E口步行400米","tel":"","lat":29.887508,"lng":121.624575,"desc":"在富力广场、宁大地铁站一带，骑车约 16 分钟。餐饮小店，适合一个人快速解决一顿。","tags":["一人食"]},{"name":"郭桥米线","dist":2770,"cat":"快餐小吃","cats":["快餐小吃","面食"],"sub":"米线","area":"宁大步行街","addr":"浙江省宁波市鄞州区新梅路518号奥创公寓","tel":"","lat":29.881534,"lng":121.654641,"desc":"在宁大步行街，骑车约 16 分钟。米线、粉类为主，赶时间时顺路打包很方便。","tags":["一人食"]},{"name":"沈记手工水饺","dist":2830,"cat":"快餐小吃","cats":["快餐小吃","面食"],"sub":"小吃快餐","area":"宁大步行街","addr":"浙江省宁波市鄞州区梅墟街道绿城·芯望中心39号","tel":"","lat":29.883086,"lng":121.659933,"desc":"在宁大步行街，骑车约 16 分钟。餐饮小店，赶时间时顺路打包很方便。","tags":["一人食"]},{"name":"酒鲟居酒屋·焼き鸟専门店(镇海开元广场店)","dist":2871,"cat":"日韩","cats":["日韩"],"sub":"日式料理","area":"宁大步行街","addr":"浙江省宁波市镇海区庄市街道同心路888号9号楼1层中国黄金后面","tel":"","lat":29.92373300002967,"lng":121.6245030000309,"desc":"在宁大步行街，骑车约 16 分钟。日式料理，想换换口味时可以来。","tags":["换口味"]},{"name":"大鼓米线(浙江宁波高新宝龙DM)","dist":2877,"cat":"快餐小吃","cats":["快餐小吃","面食"],"sub":"米线","area":"宁大步行街","addr":"浙江省宁波市鄞州区聚贤街道文康路515号宁波高新宝龙广场三楼","tel":"","lat":29.882491,"lng":121.630275,"desc":"在宁大步行街，骑车约 16 分钟。米线、粉类为主，赶时间时顺路打包很方便。","tags":["一人食"]},{"name":"金川屋日式料理(开元广场店)","dist":2965,"cat":"日韩","cats":["日韩"],"sub":"日式料理","area":"宁大步行街","addr":"浙江省宁波市镇海区庄市街道同心路888号(开元广场)二层2045室","tel":"","lat":29.924048,"lng":121.623469,"desc":"在宁大步行街，骑车约 17 分钟。日式料理，想换换口味时可以来。","tags":["换口味"]},{"name":"大头食堂（天一广场）","dist":9000,"cat":"中餐","cats":["中餐"],"sub":"温州菜","area":"外卖 / 稍远","addr":"天一广场","tel":"","lat":"","lng":"","desc":"温州的糯米饭和拌面都很正宗，想认真吃一顿可以专程跑一趟。","tags":["攻略推荐"]},{"name":"乔小贺铁锅炖（天一广场）","dist":9200,"cat":"中餐","cats":["中餐"],"sub":"东北菜","area":"外卖 / 稍远","addr":"天一广场","tel":"","lat":"","lng":"","desc":"铁锅炖和东北菜都有，炖排骨、大拉皮适合多人分享。","tags":["攻略推荐"]},{"name":"guantou（外卖）","dist":0,"cat":"快餐小吃","cats":["快餐小吃","外卖"],"sub":"外卖","area":"外卖 / 稍远","addr":"可点外卖","tel":"","lat":"","lng":"","desc":"泡菜肥牛锅和拌饭是常点的组合，适合懒得出门的时候。","tags":["攻略推荐","外卖"]},{"name":"我们的时光沙拉（外卖）","dist":0,"cat":"快餐小吃","cats":["快餐小吃","外卖"],"sub":"外卖","area":"外卖 / 稍远","addr":"可点外卖","tel":"","lat":"","lng":"","desc":"分量大、酱汁选择多，减脂期也能吃得比较满足。","tags":["攻略推荐","外卖"]}];
 
-const DIST_BANDS = [
-  { k:"300",  t:"300m 内",      max:300 },
-  { k:"800",  t:"800m 内",      max:800 },
-  { k:"1500", t:"1.5km 内",     max:1500 },
-  { k:"3000", t:"3km 内",       max:3000 },
-  { k:"all",  t:"不限距离",      max:1e9 }
-];
-const CATS = [
-  { k:"食堂",   t:"🍚 食堂" },
-  { k:"快餐小吃", t:"🍟 快餐小吃" },
-  { k:"中餐",   t:"🥘 中餐炒菜" },
-  { k:"面食",   t:"🍜 面 / 粉 / 米线" },
-  { k:"火锅",   t:"🍲 火锅 / 麻辣烫" },
-  { k:"烧烤",   t:"🍢 烧烤 / 夜宵" },
-  { k:"奶茶",   t:"🧋 奶茶咖啡" },
-  { k:"甜品",   t:"🍰 甜品烘焙" },
-  { k:"西餐",   t:"🍕 西餐披萨" },
-  { k:"日韩",   t:"🍣 日韩料理" },
-  { k:"海鲜",   t:"🦐 海鲜" },
-  { k:"外卖",   t:"🛵 可点外卖" }
-];
-
-const state = { dist:"800", cats:new Set(), q:"" };
-const store = {
-  banned: new Set(JSON.parse(localStorage.getItem("nbd2_banned") || "[]")),
-  picked: localStorage.getItem("nbd2_picked") || null
+const CAT_META = {
+  "食堂":     { ico:"🍚", color:"#4f7f5a" },
+  "快餐小吃": { ico:"🍟", color:"#d97a33" },
+  "中餐":     { ico:"🥘", color:"#b04a3a" },
+  "面食":     { ico:"🍜", color:"#c9974a" },
+  "火锅":     { ico:"🍲", color:"#d94f4f" },
+  "烧烤":     { ico:"🍢", color:"#8a5a3b" },
+  "奶茶":     { ico:"🧋", color:"#c06a8a" },
+  "甜品":     { ico:"🍰", color:"#d9a441" },
+  "西餐":     { ico:"🍕", color:"#8a6fbf" },
+  "日韩":     { ico:"🍣", color:"#5f7fbf" },
+  "海鲜":     { ico:"🦐", color:"#3f8fa8" },
+  "外卖":     { ico:"🛵", color:"#6f8f4f" }
 };
-let current = null, rolling = false;
+const AREA_ORDER = [
+  "甬江商贸区 · 楼下",
+  "甬江餐厅 · 三楼",
+  "校内（东校区）",
+  "云创小镇",
+  "外夏村 / 甬江村",
+  "富力广场 · 地铁站",
+  "宁大步行街",
+  "庄市周边",
+  "外卖 / 稍远"
+];
+const DISTS = [
+  { k:"250", t:"250m 内", max:250 },
+  { k:"800", t:"800m 内", max:800 },
+  { k:"1500", t:"1.5km 内", max:1500 },
+  { k:"3000", t:"3km 内", max:3000 },
+  { k:"all", t:"不限", max:1e9 }
+];
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const distText = m => m < 1000 ? m + "m" : (m/1000).toFixed(1) + "km";
+const distText = m => m < 1000 ? Math.round(m) + "m" : (m/1000).toFixed(1) + "km";
+const walkText = m => {
+  if (m <= 0) return "外卖可点";
+  if (m <= 1300) return "步行约 " + Math.max(1, Math.round(m * 1.3 / 78)) + " 分钟";
+  return "骑车约 " + Math.max(2, Math.round(m * 1.3 / 230)) + " 分钟";
+};
+
+const store = {
+  banned: new Set(JSON.parse(localStorage.getItem("nbd3_banned") || "[]")),
+  fav: new Set(JSON.parse(localStorage.getItem("nbd3_fav") || "[]")),
+  picked: localStorage.getItem("nbd3_picked") || null
+};
+const state = { dist:"800", cats:new Set(), q:"", sort:"dist", curated:false, phone:false };
+let current = null, rolling = false;
 
 function pool(){
-  const band = DIST_BANDS.find(b => b.k === state.dist) || DIST_BANDS[1];
+  const band = DISTS.find(d => d.k === state.dist) || DISTS[1];
   const q = state.q.trim().toLowerCase();
-  return DISHES.filter(d => {
+  return DATA.filter(d => {
     if (store.banned.has(d.name)) return false;
     if (d.dist > band.max) return false;
     if (state.cats.size && ![...state.cats].some(c => d.cats.includes(c))) return false;
-    if (q && !(d.name.toLowerCase().includes(q) || (d.addr || "").toLowerCase().includes(q) || d.cat.includes(q)
-               || (d.note || "").toLowerCase().includes(q))) return false;
+    if (state.curated && !d.tags.includes("攻略推荐")) return false;
+    if (state.phone && !d.tel) return false;
+    if (q && !(d.name.toLowerCase().includes(q) || d.desc.toLowerCase().includes(q) ||
+               (d.addr || "").toLowerCase().includes(q) || d.sub.toLowerCase().includes(q))) return false;
     return true;
   });
 }
 
-function renderChips(){
-  $("distRow").innerHTML = DIST_BANDS.map(b =>
-    `<button class="chip ${state.dist===b.k?"on":""}" data-dist="${b.k}">${b.t}</button>`).join("");
-  $("catRow").innerHTML = CATS.map(c =>
-    `<button class="chip ${state.cats.has(c.k)?"on":""}" data-cat="${c.k}">${c.t}</button>`).join("");
+function sorted(list){
+  const arr = list.slice();
+  if (state.sort === "name") arr.sort((a,b) => a.name.localeCompare(b.name, "zh"));
+  else if (state.sort === "curated") arr.sort((a,b) => (b.tags.includes("攻略推荐") - a.tags.includes("攻略推荐")) || a.dist - b.dist);
+  else arr.sort((a,b) => a.dist - b.dist);
+  return arr;
+}
 
-  $("distRow").querySelectorAll("[data-dist]").forEach(b => b.onclick = () => { state.dist = b.dataset.dist; refresh(); });
+function renderFilters(){
+  $("distRow").innerHTML = `<div class="seg">${DISTS.map(d =>
+    `<button data-dist="${d.k}" class="${state.dist===d.k?"on":""}">${d.t}</button>`).join("")}</div>`;
+  const counts = {};
+  DATA.forEach(d => d.cats.forEach(c => counts[c] = (counts[c]||0)+1));
+  const cats = Object.keys(CAT_META).filter(c => counts[c]);
+  $("catRow").innerHTML = cats.map(c =>
+    `<button class="chip ${state.cats.has(c)?"on":""}" data-cat="${c}">${CAT_META[c].ico} ${c}<span class="n">${counts[c]}</span></button>`).join("");
+
+  $("distRow").querySelectorAll("[data-dist]").forEach(b => b.onclick = () => { state.dist = b.dataset.dist; render(); });
   $("catRow").querySelectorAll("[data-cat]").forEach(b => b.onclick = () => {
-    const k = b.dataset.cat;
-    state.cats.has(k) ? state.cats.delete(k) : state.cats.add(k);
-    refresh();
+    const c = b.dataset.cat;
+    state.cats.has(c) ? state.cats.delete(c) : state.cats.add(c);
+    render();
   });
 }
 
-function card(d){
+function card(d, idx){
+  const cm = CAT_META[d.cat] || { ico:"🍽", color:"#999" };
   const picked = store.picked === d.name;
-  const tags = [
-    `<span class="tag dist">${d.dist > 0 ? distText(d.dist) : "外卖"}</span>`,
-    `<span class="tag">${esc(d.cat)}</span>`,
-    ...(d.tags || []).slice(0, 4).map(t => `<span class="tag${t === "攻略推荐" ? " hot" : ""}">${esc(t)}</span>`)
-  ].join("");
-  return `<article class="dish ${picked ? "picked" : ""}" data-name="${esc(d.name)}">
-    <button class="pickbtn">${picked ? "已选" : "选它"}</button>
-    <div class="name">${esc(d.name)}</div>
-    <div class="meta">${esc(d.area)} · ${d.tel ? "☎ " + esc(d.tel.split(";")[0]) : "无电话"}</div>
-    ${d.addr ? `<div class="addr">${esc(d.addr)}</div>` : ""}
-    ${d.note ? `<div class="note">${esc(d.note)}</div>` : ""}
+  const fav = store.fav.has(d.name);
+  const tags = d.tags.map(t => {
+    const cls = t === "攻略推荐" ? "tag hot" : (t === "清真" ? "tag green" : (t === "外卖" ? "tag blue" : "tag"));
+    return `<span class="${cls}">${esc(t)}</span>`;
+  }).join("");
+  return `<article class="card ${picked?"picked":""}" data-name="${esc(d.name)}" style="animation-delay:${Math.min(idx*18, 260)}ms">
+    <div class="card-top">
+      <div class="ico" style="background:${cm.color}18;color:${cm.color}">${cm.ico}</div>
+      <div class="card-title">
+        <h3>${esc(d.name)}</h3>
+        <div class="meta">${esc(d.sub)} · ${esc(d.area)}</div>
+      </div>
+      <span class="dist">${d.dist > 0 ? distText(d.dist) : "外卖"}</span>
+    </div>
+    <p class="desc">${esc(d.desc)}</p>
     <div class="tags">${tags}</div>
+    <div class="card-actions">
+      <button class="pick">${picked ? "已选这家" : "就吃这家"}</button>
+      <button class="save ${fav?"on":""}" title="收藏">${fav ? "★" : "☆"}</button>
+    </div>
   </article>`;
 }
 
-function renderList(){
-  const list = pool().sort((a,b) => a.dist - b.dist);
+function render(){
+  renderFilters();
+  const list = sorted(pool());
+  $("resultCount").textContent = `当前 ${list.length} 家 · 共 ${DATA.length} 家`;
   const groups = {};
-  list.forEach(d => { (groups[d.area] = groups[d.area] || []).push(d); });
-  const order = ["甬江公寓楼下","校内（东校区）","云创小镇","宁大步行街","富力广场 / 地铁站","周边其他","外卖 / 稍远"];
+  list.forEach(d => (groups[d.area] = groups[d.area] || []).push(d));
   let html = "";
-  order.forEach(k => {
-    const arr = groups[k];
+  let idx = 0;
+  AREA_ORDER.forEach(area => {
+    const arr = groups[area];
     if (!arr || !arr.length) return;
-    const near = arr[0].dist === 0 ? "" : `（最近 ${distText(arr[0].dist)}）`;
     html += `<section class="group">
-      <h2 class="grouptitle">${esc(k)} · ${arr.length} 家${near}</h2>
-      <div class="cards">${arr.map(card).join("")}</div>
+      <div class="group-head"><h2>${esc(area)}</h2><span class="sub">${arr.length} 家</span><span class="line"></span></div>
+      <div class="grid">${arr.map(d => card(d, idx++)).join("")}</div>
     </section>`;
   });
-  $("list").innerHTML = html || `<p style="color:var(--dim);text-align:center;padding:26px 0">没有符合条件的店了 😅 放宽距离或清空类型筛选试试。</p>`;
+  if (!html) html = `<div class="empty">没有符合条件的店。试试放宽距离、清空类型，或者取消「只看攻略推荐」。</div>`;
+  $("list").innerHTML = html;
 
-  $("list").querySelectorAll(".dish").forEach(el => {
+  $("list").querySelectorAll(".card").forEach(el => {
     const name = el.dataset.name;
-    el.onclick = e => { if (e.target.closest(".pickbtn")) return; showWhere(name); };
-    el.querySelector(".pickbtn").onclick = e => { e.stopPropagation(); setPicked(name); };
+    el.onclick = e => { if (e.target.closest("button")) return; openModal(name); };
+    el.querySelector(".pick").onclick = e => { e.stopPropagation(); pick(name); };
+    el.querySelector(".save").onclick = e => { e.stopPropagation(); toggleFav(name); };
   });
-  $("count").innerHTML = `当前候选：<b>${list.length}</b> / ${DISHES.length} 家` +
-    (store.banned.size ? `（已排除 ${store.banned.size} 家）` : "");
+  updateButtons();
 }
 
-function refresh(){ renderChips(); renderList(); updateButtons(); }
+function heroStats(){
+  const n = DATA.length;
+  const near = DATA.filter(d => d.dist > 0 && d.dist <= 300).length;
+  const curated = DATA.filter(d => d.tags.includes("攻略推荐")).length;
+  const walk = DATA.filter(d => d.area === "宁大步行街").length;
+  $("heroStats").innerHTML = `
+    <div class="stat"><b>${n}</b><span>周边餐饮</span></div>
+    <div class="stat"><b>${near}</b><span>300m 内</span></div>
+    <div class="stat"><b>${curated}</b><span>攻略推荐</span></div>
+    <div class="stat"><b>${walk}</b><span>步行街小店</span></div>`;
+}
+
+function pick(name){
+  store.picked = name;
+  localStorage.setItem("nbd3_picked", name);
+  const d = DATA.find(x => x.name === name);
+  if (d) setResult(d);
+  render();
+  closeModal();
+  toast(`今晚就吃：${name} 🎉`);
+}
+
+function setResult(d){
+  current = d;
+  $("pickKicker").textContent = "TONIGHT'S PICK";
+  $("pickName").textContent = d.name;
+  $("pickMeta").textContent = `${d.sub} · ${d.area}${d.dist>0 ? " · " + distText(d.dist) : ""}`;
+}
 
 function spin(){
   if (rolling) return;
   const list = pool();
-  if (!list.length) { toast("候选为空，先放宽筛选吧 🙈"); return; }
+  if (!list.length) { toast("当前筛选里没有店，先放宽条件吧"); return; }
   rolling = true;
-  setPicked(null, true);
   $("spin").disabled = true;
-  $("slot").classList.remove("done");
-  $("slot").classList.add("rolling");
-  const t0 = Date.now(), total = 1500;
-  const tick = () => {
-    $("slot").textContent = list[Math.floor(Math.random()*list.length)].name;
-    const el = Date.now() - t0;
-    if (el < total) { setTimeout(tick, 55 + Math.pow(el/total, 2.2) * 150); return; }
-    const win = list[Math.floor(Math.random()*list.length)];
-    $("slot").classList.remove("rolling");
-    $("slot").classList.add("done");
-    $("slot").textContent = win.name;
-    $("subline").textContent = `${win.area}${win.dist > 0 ? " · 距离约 " + distText(win.dist) : " · 外卖可点"}${win.tel ? " · ☎ " + win.tel.split(";")[0] : ""}\n${win.addr || ""}`;
-    current = win;
-    setPicked(win.name, true);
-    rolling = false;
-    $("spin").disabled = false;
-    toast(`今晚就它了：${win.name} 🎉`);
-    updateButtons();
-  };
-  tick();
-}
-
-function setPicked(name, keepSlot){
-  store.picked = name;
-  if (name) localStorage.setItem("nbd2_picked", name); else localStorage.removeItem("nbd2_picked");
-  if (name){
-    const d = DISHES.find(x => x.name === name);
-    if (d){
-      if (!keepSlot){
-        $("slot").classList.remove("rolling");
-        $("slot").classList.add("done");
-        $("slot").textContent = d.name;
-      }
-      $("subline").textContent = `${d.area}${d.dist > 0 ? " · 距离约 " + distText(d.dist) : " · 外卖可点"}${d.tel ? " · ☎ " + d.tel.split(";")[0] : ""}\n${d.addr || ""}`;
-      current = d;
+  $("plate").classList.remove("spinning");
+  void $("plate").offsetWidth;
+  $("plate").classList.add("spinning");
+  $("pickKicker").textContent = "正在翻菜单…";
+  const t0 = Date.now();
+  const timer = setInterval(() => {
+    const r = list[Math.floor(Math.random() * list.length)];
+    $("pickName").textContent = r.name;
+    $("pickMeta").textContent = `${r.sub} · ${r.area}`;
+    if (Date.now() - t0 > 1200) {
+      clearInterval(timer);
+      const win = list[Math.floor(Math.random() * list.length)];
+      setResult(win);
+      pick(win.name);
+      rolling = false;
+      $("spin").disabled = false;
+      updateButtons();
     }
-  }
-  renderList(); updateButtons();
+  }, 70);
 }
 
-function showWhere(name){
-  const d = DISHES.find(x => x.name === name);
-  if (!d) return;
-  toast(`📍 ${d.name}｜${d.area}｜${d.addr || "地址未收录"}${d.tel ? "｜☎ " + d.tel.split(";")[0] : ""}`);
+function toggleFav(name){
+  if (store.fav.has(name)) store.fav.delete(name); else store.fav.add(name);
+  localStorage.setItem("nbd3_fav", JSON.stringify([...store.fav]));
+  render();
 }
 
 function updateButtons(){
@@ -358,46 +603,84 @@ function updateButtons(){
   $("where").disabled = !has || rolling;
 }
 
+function openModal(name){
+  const d = DATA.find(x => x.name === name);
+  if (!d) return;
+  current = d;
+  const cm = CAT_META[d.cat] || { ico:"🍽", color:"#999" };
+  $("mIco").textContent = cm.ico;
+  $("mIco").style.background = cm.color + "18";
+  $("mName").textContent = d.name;
+  $("mMeta").textContent = `${d.sub} · ${d.area}`;
+  $("mDesc").textContent = d.desc;
+  $("mAddr").textContent = d.addr || "地址未收录";
+  $("mTel").textContent = d.tel || "暂无电话";
+  $("mDist").textContent = d.dist > 0 ? `${Math.round(d.dist)} 米（直线） · ${walkText(d.dist)}` : "外卖可点";
+  $("mPick").onclick = () => pick(d.name);
+  $("mMap").href = (d.lat && d.lng)
+    ? `https://uri.amap.com/marker?position=${d.lng},${d.lat}&name=${encodeURIComponent(d.name)}&src=web&coordinate=gaode&callnative=0`
+    : `https://uri.amap.com/search?keyword=${encodeURIComponent(d.name)}&center=121.6450,29.9050&city=330200&src=web`;
+  $("modal").classList.add("open");
+  document.body.style.overflow = "hidden";
+  updateButtons();
+}
+
+function closeModal(){
+  $("modal").classList.remove("open");
+  document.body.style.overflow = "";
+}
+
+let toastTimer;
+function toast(msg){
+  const el = $("toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+}
+
 $("spin").onclick = spin;
 $("again").onclick = spin;
 $("ban").onclick = () => {
   if (!current) return;
   store.banned.add(current.name);
-  localStorage.setItem("nbd2_banned", JSON.stringify([...store.banned]));
+  localStorage.setItem("nbd3_banned", JSON.stringify([...store.banned]));
   toast(`已排除「${current.name}」`);
-  current = null; setPicked(null); refresh(); spin();
+  current = null;
+  render();
+  spin();
 };
-$("where").onclick = () => { if (current) showWhere(current.name); };
+$("where").onclick = () => { if (current) openModal(current.name); };
 $("reset").onclick = () => {
-  store.banned.clear(); localStorage.removeItem("nbd2_banned");
-  state.dist = "800"; state.cats.clear(); state.q = ""; $("q").value = "";
-  setPicked(null); refresh(); toast("已恢复全部选项");
+  store.banned.clear();
+  localStorage.removeItem("nbd3_banned");
+  state.dist = "800"; state.cats.clear(); state.q = ""; state.curated = false;
+  $("q").value = ""; $("onlyCurated").checked = false;
+  store.picked = null; localStorage.removeItem("nbd3_picked");
+  $("pickName").textContent = "让命运替你点菜";
+  $("pickMeta").textContent = "点下面的按钮，从当前筛选里随机选一家";
+  current = null;
+  render();
+  toast("已恢复全部选项");
 };
-$("q").oninput = e => { state.q = e.target.value; renderList(); };
+$("q").oninput = e => { state.q = e.target.value; render(); };
+$("onlyCurated").onchange = e => { state.curated = e.target.checked; render(); };
+$("sort").onchange = e => { state.sort = e.target.value; render(); };
+$("modalClose").onclick = closeModal;
+$("modal").onclick = e => { if (e.target === $("modal")) closeModal(); };
 document.addEventListener("keydown", e => {
-  if (e.code === "Space" && !e.repeat && document.activeElement !== $("q")){ e.preventDefault(); spin(); }
+  if (e.key === "Escape") closeModal();
+  if (e.code === "Space" && !e.repeat && document.activeElement.tagName !== "INPUT" && document.activeElement.tagName !== "SELECT") {
+    e.preventDefault(); spin();
+  }
 });
 
-let toastTimer;
-function toast(msg){
-  const el = $("toast");
-  el.textContent = msg; el.classList.add("show");
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => el.classList.remove("show"), 3200);
+heroStats();
+if (store.picked) {
+  const d = DATA.find(x => x.name === store.picked);
+  if (d) setResult(d);
 }
-
-$("stats").innerHTML = `
-  <span class="stat">收录 <b>${DISHES.length}</b> 家</span>
-  <span class="stat">800m 内 <b>${DISHES.filter(d => d.dist <= 800).length}</b> 家</span>
-  <span class="stat">1.5km 内 <b>${DISHES.filter(d => d.dist <= 1500).length}</b> 家</span>
-  <span class="stat">3km 内 <b>${DISHES.filter(d => d.dist <= 3000).length}</b> 家</span>`;
-
-if (store.picked){
-  const d = DISHES.find(x => x.name === store.picked);
-  if (d){ current = d; $("slot").textContent = d.name; $("slot").classList.add("done");
-          $("subline").textContent = `${d.area}${d.dist > 0 ? " · 距离约 " + distText(d.dist) : " · 外卖可点"}\n${d.addr || ""}`; }
-}
-refresh();
+render();
 </script>
 </body>
 </html>
